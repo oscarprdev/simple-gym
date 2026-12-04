@@ -11,10 +11,10 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import type { CatalogGroup } from "../_types";
-import { useActionForm } from "../_hooks/use-action-form";
+import { useActionForm } from "@/hooks/use-action-form";
 import { useExerciseSearch } from "../_hooks/use-exercise-search";
 import { addExercises } from "../actions";
-import { FormError } from "./form-error";
+import { FormError } from "@/components/ui/form-error";
 
 type PickerFormProps = {
   dayId: string;

@@ -11,9 +11,9 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { useActionForm } from "../_hooks/use-action-form";
+import { useActionForm } from "@/hooks/use-action-form";
 import { deleteDay } from "../actions";
-import { FormError } from "./form-error";
+import { FormError } from "@/components/ui/form-error";
 
 function DeleteDayForm({ dayId, onDone }: { dayId: string; onDone: () => void }) {
   const { error, formAction, pending } = useActionForm(deleteDay, onDone);

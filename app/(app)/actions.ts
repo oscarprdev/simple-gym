@@ -6,10 +6,15 @@ import { redirect } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { routineDays, workouts } from "@/db/schema";
+import {
+  failed,
+  invalidRequest,
+  parseId,
+  type ActionState,
+} from "@/lib/actions";
 import { auth } from "@/lib/auth";
 import { todayInAppTimezone } from "@/lib/date";
 import { requireSession } from "@/lib/session";
-import { parseId, type ActionState } from "./_types";
 
 export async function signOut() {
   await auth.api.signOut({ headers: await headers() });
@@ -26,7 +31,7 @@ export async function startWorkout(
 ): Promise<ActionState> {
   await requireSession();
   const dayId = parseId(formData.get("dayId"));
-  if (!dayId) return { error: "Something went wrong. Please try again." };
+  if (!dayId) return invalidRequest;
 
   let workoutId: string;
   try {
@@ -52,7 +57,7 @@ export async function startWorkout(
       workoutId = created.id;
     }
   } catch {
-    return { error: "Something went wrong. Try again." };
+    return failed;
   }
 
   revalidatePath("/");

@@ -4,12 +4,16 @@ import { revalidatePath } from "next/cache";
 import { eq, max } from "drizzle-orm";
 import { db } from "@/db";
 import { routineDayExercises, routineDays } from "@/db/schema";
+import {
+  done,
+  invalidRequest,
+  parseId,
+  run,
+  type ActionState,
+} from "@/lib/actions";
 import { requireSession } from "@/lib/session";
 
-export type ActionState = { error: string | null };
-
 const NAME_MAX_LENGTH = 40;
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function parseName(value: FormDataEntryValue | null): string | null {
   if (typeof value !== "string") return null;
@@ -17,28 +21,17 @@ function parseName(value: FormDataEntryValue | null): string | null {
   return name.length > 0 && name.length <= NAME_MAX_LENGTH ? name : null;
 }
 
-function parseId(value: FormDataEntryValue | null): string | null {
-  return typeof value === "string" && UUID_PATTERN.test(value) ? value : null;
-}
-
 const invalidName = {
   error: `Enter a name up to ${NAME_MAX_LENGTH} characters.`,
 };
-const invalidRequest = { error: "Something went wrong. Please try again." };
 const dayMissing = { error: "This day no longer exists." };
-const failed = { error: "Something went wrong. Try again." };
-const done: ActionState = { error: null };
 
-/** Runs DB work and maps a thrown error to an inline ActionState error. */
-async function run(
+/** Runs DB work, then refreshes the routine page unless it reported an error. */
+async function mutateRoutine(
   work: () => Promise<ActionState | void>,
 ): Promise<ActionState> {
-  try {
-    const result = await work();
-    if (result) return result;
-  } catch {
-    return failed;
-  }
+  const result = await run(work);
+  if (result.error) return result;
   revalidatePath("/routine");
   return done;
 }
@@ -51,7 +44,7 @@ export async function addDay(
   const name = parseName(formData.get("name"));
   if (!name) return invalidName;
 
-  return run(async () => {
+  return mutateRoutine(async () => {
     const [{ last }] = await db
       .select({ last: max(routineDays.position) })
       .from(routineDays);
@@ -69,7 +62,7 @@ export async function renameDay(
   if (!dayId) return invalidRequest;
   if (!name) return invalidName;
 
-  return run(async () => {
+  return mutateRoutine(async () => {
     const rows = await db
       .update(routineDays)
       .set({ name })
@@ -87,7 +80,7 @@ export async function deleteDay(
   const dayId = parseId(formData.get("dayId"));
   if (!dayId) return invalidRequest;
 
-  return run(async () => {
+  return mutateRoutine(async () => {
     const rows = await db
       .delete(routineDays)
       .where(eq(routineDays.id, dayId))
@@ -144,7 +137,7 @@ export async function removeExercise(
   const entryId = parseId(formData.get("entryId"));
   if (!entryId) return invalidRequest;
 
-  return run(async () => {
+  return mutateRoutine(async () => {
     const rows = await db
       .delete(routineDayExercises)
       .where(eq(routineDayExercises.id, entryId))

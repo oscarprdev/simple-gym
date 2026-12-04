@@ -3,8 +3,8 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { addDay } from "../actions";
-import { useActionForm } from "../_hooks/use-action-form";
-import { FormError } from "./form-error";
+import { useActionForm } from "@/hooks/use-action-form";
+import { FormError } from "@/components/ui/form-error";
 
 export function AddDayForm() {
   const { error, formAction, pending } = useActionForm(addDay);

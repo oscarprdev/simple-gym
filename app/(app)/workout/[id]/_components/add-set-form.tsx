@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { FormError } from "../../../_components/form-error";
+import { FormError } from "@/components/ui/form-error";
 import { useAddSetForm } from "../_hooks/use-add-set-form";
 
 export function AddSetForm({

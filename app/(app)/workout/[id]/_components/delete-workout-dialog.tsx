@@ -9,8 +9,8 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { FormError } from "../../../_components/form-error";
-import { useActionForm } from "../../../_hooks/use-action-form";
+import { FormError } from "@/components/ui/form-error";
+import { useActionForm } from "@/hooks/use-action-form";
 import { deleteWorkout } from "../actions";
 
 function DeleteWorkoutForm({ workoutId }: { workoutId: string }) {

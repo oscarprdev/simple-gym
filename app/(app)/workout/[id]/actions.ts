@@ -5,17 +5,19 @@ import { redirect } from "next/navigation";
 import { and, eq, max } from "drizzle-orm";
 import { db } from "@/db";
 import { workoutSets, workouts } from "@/db/schema";
+import {
+  done,
+  invalidRequest,
+  parseId,
+  run,
+  type ActionState,
+} from "@/lib/actions";
 import { requireSession } from "@/lib/session";
-import { parseId, type ActionState } from "../../_types";
 
 const REPS_PATTERN = /^\d{1,3}$/;
 const WEIGHT_PATTERN = /^\d{1,4}([.,]\d{1,2})?$/;
 const REPS_MAX = 100;
 const WEIGHT_MAX = 1000;
-
-const invalidRequest = { error: "Something went wrong. Please try again." };
-const failed = { error: "Something went wrong. Try again." };
-const done: ActionState = { error: null };
 
 function parseReps(value: FormDataEntryValue | null): number | null {
   if (typeof value !== "string") return null;
@@ -53,7 +55,7 @@ export async function addSet(
     };
   }
 
-  try {
+  const result = await run(async () => {
     const [{ last }] = await db
       .select({ last: max(workoutSets.position) })
       .from(workoutSets)
@@ -70,10 +72,9 @@ export async function addSet(
       reps,
       weight,
     });
-  } catch {
-    // Unknown workout or exercise id violates a foreign key, or the DB failed.
-    return failed;
-  }
+  });
+  // Unknown workout or exercise id violates a foreign key, or the DB failed.
+  if (result.error) return result;
 
   revalidatePath(`/workout/${workoutId}`);
   return done;
@@ -87,16 +88,18 @@ export async function deleteSet(
   const setId = parseId(formData.get("setId"));
   if (!setId) return invalidRequest;
 
-  try {
+  let workoutId = "";
+  const result = await run(async () => {
     const rows = await db
       .delete(workoutSets)
       .where(eq(workoutSets.id, setId))
       .returning({ workoutId: workoutSets.workoutId });
     if (rows.length === 0) return { error: "This set no longer exists." };
-    revalidatePath(`/workout/${rows[0].workoutId}`);
-  } catch {
-    return failed;
-  }
+    workoutId = rows[0].workoutId;
+  });
+  if (result.error) return result;
+
+  revalidatePath(`/workout/${workoutId}`);
   return done;
 }
 
@@ -108,15 +111,14 @@ export async function deleteWorkout(
   const workoutId = parseId(formData.get("workoutId"));
   if (!workoutId) return invalidRequest;
 
-  try {
+  const result = await run(async () => {
     const rows = await db
       .delete(workouts)
       .where(eq(workouts.id, workoutId))
       .returning({ id: workouts.id });
     if (rows.length === 0) return { error: "This workout no longer exists." };
-  } catch {
-    return failed;
-  }
+  });
+  if (result.error) return result;
 
   revalidatePath("/");
   redirect("/");

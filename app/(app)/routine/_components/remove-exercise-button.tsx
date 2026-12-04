@@ -2,9 +2,9 @@
 
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useActionForm } from "../_hooks/use-action-form";
+import { useActionForm } from "@/hooks/use-action-form";
 import { removeExercise } from "../actions";
-import { FormError } from "./form-error";
+import { FormError } from "@/components/ui/form-error";
 
 export function RemoveExerciseButton({
   entryId,

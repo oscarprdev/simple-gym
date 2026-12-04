@@ -10,9 +10,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { useActionForm } from "../_hooks/use-action-form";
+import { useActionForm } from "@/hooks/use-action-form";
 import { renameDay } from "../actions";
-import { FormError } from "./form-error";
+import { FormError } from "@/components/ui/form-error";
 
 function RenameDayForm({
   dayId,

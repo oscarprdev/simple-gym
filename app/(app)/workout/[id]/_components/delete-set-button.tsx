@@ -2,7 +2,7 @@
 
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FormError } from "../../../_components/form-error";
+import { FormError } from "@/components/ui/form-error";
 import { useDeleteSetForm } from "../_hooks/use-delete-set-form";
 
 export function DeleteSetButton({

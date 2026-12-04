@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import type { ActionState } from "../_types";
+import type { ActionState } from "@/lib/actions";
 
 const initialState: ActionState = { error: null };
 

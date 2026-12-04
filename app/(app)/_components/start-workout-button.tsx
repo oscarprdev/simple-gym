@@ -1,9 +1,9 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { useActionForm } from "../_hooks/use-action-form";
+import { useActionForm } from "@/hooks/use-action-form";
 import { startWorkout } from "../actions";
-import { FormError } from "./form-error";
+import { FormError } from "@/components/ui/form-error";
 
 export function StartWorkoutButton({ dayId }: { dayId: string }) {
   const { error, formAction, pending } = useActionForm(startWorkout);
