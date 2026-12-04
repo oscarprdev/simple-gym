@@ -1,0 +1,1 @@
+ALTER TABLE "workouts" ADD CONSTRAINT "workouts_day_id_date_unique" UNIQUE("day_id","date");

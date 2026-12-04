@@ -108,20 +108,25 @@ export const routineDayExercises = pgTable(
   (table) => [unique().on(table.dayId, table.exerciseId)],
 );
 
-export const workouts = pgTable("workouts", {
-  id: text("id")
-    .primaryKey()
-    .$defaultFn(() => crypto.randomUUID()),
-  // Nullable so history survives deleting the routine day.
-  dayId: text("day_id").references(() => routineDays.id, {
-    onDelete: "set null",
-  }),
-  // Snapshot of the day name at the time the workout started.
-  dayName: text("day_name").notNull(),
-  // 'YYYY-MM-DD' in the app timezone (see lib/date.ts).
-  date: date("date", { mode: "string" }).notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-});
+export const workouts = pgTable(
+  "workouts",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    // Nullable so history survives deleting the routine day.
+    dayId: text("day_id").references(() => routineDays.id, {
+      onDelete: "set null",
+    }),
+    // Snapshot of the day name at the time the workout started.
+    dayName: text("day_name").notNull(),
+    // 'YYYY-MM-DD' in the app timezone (see lib/date.ts).
+    date: date("date", { mode: "string" }).notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  // One workout per day per date; blocks double-submit duplicates.
+  (table) => [unique("workouts_day_id_date_unique").on(table.dayId, table.date)],
+);
 
 export const workoutSets = pgTable(
   "workout_sets",
