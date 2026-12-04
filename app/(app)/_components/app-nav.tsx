@@ -4,13 +4,14 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarDays, House, ListChecks, TrendingUp } from "lucide-react";
+import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "/", label: "Home", Icon: House },
-  { href: "/routine", label: "Routine", Icon: ListChecks },
-  { href: "/calendar", label: "Calendar", Icon: CalendarDays },
-  { href: "/progress", label: "Progress", Icon: TrendingUp },
+  { href: "/", labelKey: "nav.home", Icon: House },
+  { href: "/routine", labelKey: "nav.routine", Icon: ListChecks },
+  { href: "/calendar", labelKey: "nav.calendar", Icon: CalendarDays },
+  { href: "/progress", labelKey: "nav.progress", Icon: TrendingUp },
 ] as const;
 
 function isActive(href: string, pathname: string) {
@@ -26,7 +27,7 @@ export function AppNav() {
 
   return (
     <nav
-      aria-label="Main"
+      aria-label={t("nav.label")}
       className="fixed inset-x-0 bottom-0 z-30 bg-background pb-[env(safe-area-inset-bottom)]"
     >
       <div
@@ -46,11 +47,11 @@ export function AppNav() {
           />
         </span>
         <ul className="relative grid grid-flow-col auto-cols-fr">
-          {LINKS.map(({ href, label, Icon }, index) => (
+          {LINKS.map(({ href, labelKey, Icon }, index) => (
             <li key={href}>
               <Link
                 href={href}
-                aria-label={label}
+                aria-label={t(labelKey)}
                 aria-current={index === activeIndex ? "page" : undefined}
                 className={cn(
                   "flex min-h-14 items-center justify-center rounded-full text-muted-foreground transition-[color,scale] duration-(--motion-press) outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95",

@@ -1,3 +1,5 @@
+import { APP_LOCALE } from "./format";
+
 /** Timezone the user trains in. "Today" is always computed here. */
 export const APP_TIMEZONE = "Europe/Madrid";
 
@@ -11,19 +13,22 @@ export function todayInAppTimezone(): string {
   }).format(new Date());
 }
 
-/** Formats a 'YYYY-MM-DD' string as e.g. "Thu 4 Dec" without timezone drift. */
+/** Formats a 'YYYY-MM-DD' string as e.g. "vie 4 dic" without timezone drift. */
 export function formatDateLabel(isoDate: string): string {
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat(APP_LOCALE, {
     timeZone: "UTC",
     weekday: "short",
     day: "numeric",
     month: "short",
-  }).format(new Date(`${isoDate}T00:00:00Z`));
+  })
+    .format(new Date(`${isoDate}T00:00:00Z`))
+    // es-ES inserts a comma after the weekday ("vie, 4 dic").
+    .replace(",", "");
 }
 
-/** Formats a 'YYYY-MM-DD' string as e.g. "4 Dec" without timezone drift. */
+/** Formats a 'YYYY-MM-DD' string as e.g. "4 dic" without timezone drift. */
 export function formatDayMonth(isoDate: string): string {
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat(APP_LOCALE, {
     timeZone: "UTC",
     day: "numeric",
     month: "short",

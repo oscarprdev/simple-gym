@@ -1,7 +1,7 @@
 import { BentoCard } from "@/components/ui/bento";
 import { formatDayMonth } from "@/lib/date";
-import { pluralize } from "@/lib/format";
 import type { WeekBucket } from "@/lib/stats";
+import { t, tn } from "@/lib/texts";
 import { TileLabel } from "./tile-label";
 import { CHART_AXIS_TEXT, CHART_BAR_AREA, CHART_COLUMN, CHART_GRID } from "./tile-layout";
 
@@ -14,9 +14,9 @@ export function WeeklySetsChart({ weeks }: { weeks: WeekBucket[] }) {
   return (
     <BentoCard as="section" aria-labelledby="chart-label" size="compact">
       <div className="flex items-baseline justify-between gap-3">
-        <TileLabel id="chart-label">Weekly sets</TileLabel>
+        <TileLabel id="chart-label">{t("dashboard.weeklySets.label")}</TileLabel>
         <p className="text-sm text-muted-foreground tabular-nums">
-          {pluralize(current?.sets ?? 0, "set")} this week
+          {tn("dashboard.weeklySets.thisWeek", current?.sets ?? 0)}
         </p>
       </div>
 
@@ -53,12 +53,12 @@ export function WeeklySetsChart({ weeks }: { weeks: WeekBucket[] }) {
       </div>
 
       <table className="sr-only">
-        <caption>Sets logged per week, last {weeks.length} weeks</caption>
+        <caption>{t("dashboard.weeklySets.caption", { weeks: weeks.length })}</caption>
         <thead>
           <tr>
-            <th scope="col">Week starting</th>
-            <th scope="col">Sets</th>
-            <th scope="col">Sessions</th>
+            <th scope="col">{t("dashboard.weeklySets.weekStarting")}</th>
+            <th scope="col">{t("dashboard.weeklySets.sets")}</th>
+            <th scope="col">{t("dashboard.weeklySets.sessions")}</th>
           </tr>
         </thead>
         <tbody>

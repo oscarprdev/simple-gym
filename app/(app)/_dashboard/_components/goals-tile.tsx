@@ -1,6 +1,8 @@
 import { Target } from "lucide-react";
 import { BentoCard } from "@/components/ui/bento";
 import { ProgressBar } from "@/components/ui/progress-bar";
+import { formatDecimal } from "@/lib/format";
+import { t } from "@/lib/texts";
 import type { DashboardGoal } from "../_queries";
 import { TileLabel } from "./tile-label";
 import { GOAL_ITEM, GOAL_LIST, ROW_PRIMARY_TEXT, ROW_SECONDARY_TEXT, TILE_HEADER } from "./tile-layout";
@@ -16,12 +18,12 @@ export function GoalsTile({
   return (
     <BentoCard as="section" span="stack" size="compact" aria-labelledby="goals-label">
       <div className={TILE_HEADER}>
-        <TileLabel id="goals-label">Next goals</TileLabel>
+        <TileLabel id="goals-label">{t("dashboard.goals.label")}</TileLabel>
         <Target className="size-5 text-muted-foreground" aria-hidden />
       </div>
       {goals.length === 0 ? (
         <p className="text-sm text-pretty text-muted-foreground">
-          {total === 0 ? "Set goals in a workout." : "Every goal is reached. Time for new ones."}
+          {total === 0 ? t("dashboard.goals.none") : t("dashboard.goals.allReached")}
         </p>
       ) : (
         <ul className={GOAL_LIST}>
@@ -30,15 +32,23 @@ export function GoalsTile({
               <div className="flex items-baseline justify-between gap-3">
                 <span className={`truncate ${ROW_PRIMARY_TEXT}`}>{goal.name}</span>
                 <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
-                  {goal.reps} × {goal.weight} kg
+                  {t("dashboard.goals.target", { reps: goal.reps, weight: formatDecimal(goal.weight) })}
                 </span>
               </div>
               <ProgressBar percent={goal.progress.percent} />
               <span className={`${ROW_SECONDARY_TEXT} text-muted-foreground tabular-nums`}>
-                {goal.progress.percent}%
-                {goal.progress.best === null
-                  ? " · not started"
-                  : ` · best ${goal.progress.best} kg${goal.progress.repsReached ? "" : ` (under ${goal.reps} reps)`}`}
+                {t("dashboard.goals.progress", {
+                  percent: goal.progress.percent,
+                  detail:
+                    goal.progress.best === null
+                      ? t("dashboard.goals.notStarted")
+                      : goal.progress.repsReached
+                        ? t("dashboard.goals.best", { weight: formatDecimal(goal.progress.best) })
+                        : t("dashboard.goals.bestUnderReps", {
+                            weight: formatDecimal(goal.progress.best),
+                            reps: goal.reps,
+                          }),
+                })}
               </span>
             </li>
           ))}

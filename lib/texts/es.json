@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "title": "Simple Gym",
+    "description": "Tu diario personal de entrenamiento"
+  },
+  "common": {
+    "loading": "Cargando",
+    "cancel": "Cancelar",
+    "setsAndExercises": "{sets} · {exercises}"
+  },
+  "units": {
+    "set": { "one": "{count} serie", "other": "{count} series" },
+    "exercise": { "one": "{count} ejercicio", "other": "{count} ejercicios" },
+    "exerciseDone": {
+      "one": "{count} ejercicio hecho",
+      "other": "{count} ejercicios hechos"
+    },
+    "week": { "one": "{count} semana", "other": "{count} semanas" }
+  },
+  "nav": {
+    "label": "Principal",
+    "home": "Inicio",
+    "routine": "Rutina",
+    "calendar": "Calendario",
+    "progress": "Progreso"
+  },
+  "auth": {
+    "login": {
+      "description": "Inicia sesión para registrar tu entrenamiento.",
+      "username": "Usuario",
+      "password": "Contraseña",
+      "submit": "Iniciar sesión",
+      "submitting": "Iniciando sesión",
+      "missingCredentials": "Introduce tu usuario y contraseña.",
+      "invalidCredentials": "Usuario o contraseña incorrectos."
+    }
+  },
+  "errors": {
+    "generic": "Algo ha salido mal. Inténtalo de nuevo.",
+    "dayNotFound": "Este día ya no existe.",
+    "workoutAlreadyCompleted": "El entrenamiento de hoy ya está completo. Empieza uno nuevo.",
+    "sameDay": "Ya estás entrenando este día."
+  },
+  "a11y": {
+    "signOut": "Cerrar sesión",
+    "dayToTrain": "Día a entrenar"
+  },
+  "home": {
+    "title": "Inicio",
+    "today": "Hoy",
+    "noDays": "Aún no tienes días de entrenamiento.",
+    "planRoutine": "Planifica tu rutina",
+    "startWorkout": "Empezar entrenamiento",
+    "continueWorkout": "Continuar entrenamiento",
+    "viewWorkout": "Ver entrenamiento",
+    "changeWorkout": "Cambiar entrenamiento",
+    "trainAnotherDay": "Entrenar otro día",
+    "completed": "Completado",
+    "exercisesDone": {
+      "one": "{completed}/{count} ejercicio hecho",
+      "other": "{completed}/{count} ejercicios hechos"
+    },
+    "switch": {
+      "title": "¿Cambiar de entrenamiento?",
+      "description": {
+        "one": "Si cambias a {target}, se descartará el progreso de hoy en {current} ({count} serie registrada).",
+        "other": "Si cambias a {target}, se descartará el progreso de hoy en {current} ({count} series registradas)."
+      },
+      "confirm": "Descartar y cambiar"
+    }
+  },
+  "dashboard": {
+    "summary": "Resumen",
+    "loadingSummary": "Cargando resumen",
+    "unavailable": "Tu resumen no está disponible ahora mismo. Inténtalo de nuevo en un momento.",
+    "rings": {
+      "label": "Esta semana",
+      "sessions": "Sesiones",
+      "setsThisWeek": "Series esta semana",
+      "setsVsLastWeek": "Series, {delta} vs. semana pasada",
+      "goalsReached": "Objetivos logrados",
+      "setGoals": "Fija objetivos en un entrenamiento",
+      "describe": "Anillos de actividad: {parts}.",
+      "sessionsOfTotal": {
+        "one": "{done} de {count} sesión esta semana",
+        "other": "{done} de {count} sesiones esta semana"
+      },
+      "sessionsOnly": {
+        "one": "{count} sesión esta semana",
+        "other": "{count} sesiones esta semana"
+      },
+      "setsNoBaseline": {
+        "one": "{count} serie esta semana, sin series la semana pasada para comparar",
+        "other": "{count} series esta semana, sin series la semana pasada para comparar"
+      },
+      "setsPercent": "series al {percent}% de la semana pasada",
+      "goalsOfTotal": {
+        "one": "{reached} de {count} objetivo logrado",
+        "other": "{reached} de {count} objetivos logrados"
+      },
+      "noGoals": "sin objetivos fijados"
+    },
+    "streak": {
+      "label": "Racha",
+      "unit": { "one": "semana", "other": "semanas" },
+      "start": "Entrena para empezar una",
+      "best": {
+        "one": "Mejor: {count} semana",
+        "other": "Mejor: {count} semanas"
+      }
+    },
+    "lastWorkout": {
+      "label": "Último entrenamiento",
+      "empty": "Aún no hay nada registrado. Empieza una sesión arriba."
+    },
+    "weeklySets": {
+      "label": "Series semanales",
+      "thisWeek": {
+        "one": "{count} serie esta semana",
+        "other": "{count} series esta semana"
+      },
+      "caption": "Series registradas por semana, últimas {weeks} semanas",
+      "weekStarting": "Semana del",
+      "sets": "Series",
+      "sessions": "Sesiones"
+    },
+    "muscles": {
+      "label": "Series por músculo",
+      "thisWeek": "Esta semana",
+      "empty": "Aún no hay series esta semana. Registra una en el entrenamiento de hoy.",
+      "caption": "Series por grupo muscular esta semana, comparadas con la semana pasada",
+      "muscle": "Músculo",
+      "sets": "Series",
+      "lastWeek": "Semana pasada",
+      "change": "Cambio",
+      "noChange": "Sin cambios",
+      "hint": "El pecho también suma ½ al tríceps y la espalda ½ al bíceps."
+    },
+    "records": {
+      "label": "Últimos récords",
+      "empty": "Sin récords nuevos en los últimos 30 días.",
+      "weight": "{weight} kg"
+    },
+    "goals": {
+      "label": "Próximos objetivos",
+      "none": "Fija objetivos en un entrenamiento.",
+      "allReached": "Has logrado todos tus objetivos. Es hora de fijar otros.",
+      "target": "{reps} × {weight} kg",
+      "progress": "{percent}% · {detail}",
+      "notStarted": "sin empezar",
+      "best": "mejor marca {weight} kg",
+      "bestUnderReps": "mejor marca {weight} kg (menos de {reps} reps)"
+    }
+  }
+}

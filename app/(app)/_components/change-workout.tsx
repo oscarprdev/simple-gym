@@ -20,7 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useActionForm } from "@/hooks/use-action-form";
-import { pluralize } from "@/lib/format";
+import { t, tn } from "@/lib/texts";
 import type { HomeDay } from "../_queries";
 import { switchWorkout } from "../actions";
 import { DayOption } from "./day-option";
@@ -37,10 +37,10 @@ function SwitchForm({ dayId }: { dayId: string }) {
       <div className="flex flex-col gap-3">
         <Button type="submit" variant="destructive" disabled={pending}>
           <Trash2 aria-hidden />
-          Discard and switch
+          {t("home.switch.confirm")}
         </Button>
         <AlertDialogClose render={<Button variant="secondary" />}>
-          Cancel
+          {t("common.cancel")}
         </AlertDialogClose>
       </div>
     </form>
@@ -76,10 +76,10 @@ export function ChangeWorkout({
         }}
       >
         <SelectTrigger
-          aria-label="Change workout"
+          aria-label={t("home.changeWorkout")}
           className="rounded-full bg-secondary"
         >
-          <SelectValue placeholder="Change workout" />
+          <SelectValue placeholder={t("home.changeWorkout")} />
         </SelectTrigger>
         <SelectContent>
           {days.map((day) => (
@@ -99,10 +99,12 @@ export function ChangeWorkout({
       >
         <AlertDialogContent>
           <div className="flex flex-col gap-2">
-            <AlertDialogTitle>Switch workout?</AlertDialogTitle>
+            <AlertDialogTitle>{t("home.switch.title")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Switching to {target?.day.name} will discard today&apos;s progress
-              in {currentName} ({pluralize(sets, "set")} logged).
+              {tn("home.switch.description", sets, {
+                target: target?.day.name ?? "",
+                current: currentName,
+              })}
             </AlertDialogDescription>
           </div>
           {target ? <SwitchForm dayId={target.day.id} /> : null}

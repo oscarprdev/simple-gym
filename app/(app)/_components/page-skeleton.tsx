@@ -2,6 +2,7 @@ import { Bento, BentoCard } from "@/components/ui/bento";
 import { BUTTON_HEIGHT } from "@/components/ui/control-sizes";
 import { Page, PageHeader } from "@/components/ui/page";
 import { Skeleton } from "@/components/ui/skeleton";
+import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 
 /**
@@ -14,7 +15,7 @@ import { cn } from "@/lib/utils";
 export function PageSkeleton() {
   return (
     <Page role="status" aria-busy="true">
-      <span className="sr-only">Loading</span>
+      <span className="sr-only">{t("common.loading")}</span>
       <PageHeader title={<Skeleton className="h-lh w-2/3" />} />
       <Bento as="ul">
         {[0, 1].map((key) => (

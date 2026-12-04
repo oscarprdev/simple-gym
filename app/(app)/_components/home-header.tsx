@@ -1,4 +1,5 @@
 import { getInitial } from "@/lib/format";
+import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 import { USER_BUBBLE } from "./home-header-layout";
 import { SignOutButton } from "./sign-out-button";
@@ -7,7 +8,7 @@ import { SignOutButton } from "./sign-out-button";
 export function HomeHeader({ name }: { name: string }) {
   return (
     <header className="animate-enter flex items-center justify-between gap-4">
-      <h1 className="sr-only">Home</h1>
+      <h1 className="sr-only">{t("home.title")}</h1>
       <span
         role="img"
         aria-label={name}

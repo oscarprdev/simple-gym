@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useActionForm } from "@/hooks/use-action-form";
+import { t } from "@/lib/texts";
 import type { HomeDay } from "../_queries";
 import { startWorkout } from "../actions";
 import { DayOption } from "./day-option";
@@ -36,7 +37,7 @@ export function StartDayForm({
   return (
     <form action={formAction} className={START_FORM_LAYOUT}>
       <Select name="dayId" defaultValue={defaultDayId} items={items}>
-        <SelectTrigger aria-label="Day to train">
+        <SelectTrigger aria-label={t("a11y.dayToTrain")}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -51,7 +52,7 @@ export function StartDayForm({
       </Select>
       <Button type="submit" variant={variant} disabled={pending}>
         <Play aria-hidden />
-        Start workout
+        {t("home.startWorkout")}
       </Button>
       {error && <FormError message={error} />}
     </form>

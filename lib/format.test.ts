@@ -1,11 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { formatNumber, getInitial, pluralize } from "./format";
+import { formatDecimal, formatNumber, getInitial, pluralize } from "./format";
 
 describe("formatNumber", () => {
   it("rounds and groups thousands", () => {
-    expect(formatNumber(12450.4)).toBe("12,450");
-    expect(formatNumber(999.5)).toBe("1,000");
+    expect(formatNumber(12450.4)).toBe("12.450");
+    expect(formatNumber(999.5)).toBe("1000");
     expect(formatNumber(0)).toBe("0");
+  });
+});
+
+describe("formatDecimal", () => {
+  it("uses the Spanish decimal comma and drops useless decimals", () => {
+    expect(formatDecimal(52.5)).toBe("52,5");
+    expect(formatDecimal(60)).toBe("60");
+    expect(formatDecimal(12.345)).toBe("12,35");
+  });
+
+  it("honours a custom number of fraction digits", () => {
+    expect(formatDecimal(12.45, 1)).toBe("12,5");
   });
 });
 

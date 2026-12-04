@@ -1,3 +1,5 @@
+import { t } from "@/lib/texts";
+
 export type ActionState = {
   error: string | null;
   /** Submitted text fields, echoed on error so the form can keep what was typed. */
@@ -9,7 +11,7 @@ const UUID_PATTERN =
 
 export const done: ActionState = { error: null };
 export const invalidRequest: ActionState = {
-  error: "Something went wrong. Try again.",
+  error: t("errors.generic"),
 };
 
 export function parseId(value: FormDataEntryValue | null): string | null {

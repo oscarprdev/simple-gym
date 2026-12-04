@@ -27,7 +27,10 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - Home leads with ONE `TodayCard` (see Today card below); there is no list of days.
 - Icons: `lucide-react` named imports only. 20px (`size-5`, Buttons set it themselves), stroke 1.75 set globally in `globals.css`. Decorative icons get `aria-hidden`; icon-only buttons need `aria-label`. Trash2 deletes data, X removes an item from a list.
 - Mobile-first (design at 390px): touch targets >= 44px (`Button` has no smaller size), inputs >= 16px, `dvh` never `vh`, fixed elements respect `env(safe-area-inset-*)` (root `viewport` uses `viewportFit: "cover"`), dialogs are full-width bottom sheets below `sm`.
-- Code, comments and UI copy in English. Exercise names stay Spanish (data).
+- Code, comments and commits in English. ALL user-visible copy is Spanish (castellano, tuteo) and lives in `lib/texts/es.json` (nested by area, English camelCase keys), read through `t(key, vars?)` / `tn(baseKey, count, vars?)` from `@/lib/texts` (typed keys: a wrong key fails `tsc`; works in server, client and `"use server"` files). Never hard-code JSX text, `aria-label`, `placeholder`, `title`, sr-only text, action error messages or metadata. Exercise names and muscle labels stay Spanish data in `db/exercises.ts` (not in the JSON).
+- Adding a string: (1) add the leaf to the right area in `es.json`; plurals are sibling `one`/`other` keys with `{count}` (1 = one, 0 and the rest = other; both must use the same placeholders); (2) use `t`/`tn`; (3) `lib/texts/index.test.ts` rejects empty strings and mismatched plural placeholders.
+- Numbers and dates use `es-ES` (`APP_LOCALE` in `lib/format.ts`): decimal comma via `formatDecimal` (`52,5 kg`), dates via `lib/date.ts` (`vie 4 dic`). No i18n library, no locale switching.
+- i18n status: translated = app shell, auth, Home (Today card, dashboard) and `components/ui`. Pending (still English): `routine/`, `workout/`, `calendar/`, `progress/`, `lib/calendar.ts`, `lib/progress.ts`, `lib/exercise-search.ts`; the English `pluralize` helper stays until they move to `tn`.
 - Conventional commits, no AI attribution.
 
 ## Environment variables
@@ -55,7 +58,7 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 ## Routine ordering
 
 - Exercises in a day reorder with `@dnd-kit` (`core`, `sortable`, `utilities`; native HTML5 DnD does not work on touch). Only `routine/_components/sortable-exercise-list.tsx` is client-side dnd; the day tile stays a server component.
-- Drag starts ONLY from the left grip handle (`touch-none` on the handle alone, so finger scrolling works elsewhere). Sensors: Pointer (distance 6) + Keyboard (`sortableKeyboardCoordinates`); announcements are custom English using exercise names; reduced motion disables the sort transition.
+- Drag starts ONLY from the left grip handle (`touch-none` on the handle alone, so finger scrolling works elsewhere). Sensors: Pointer (distance 6) + Keyboard (`sortableKeyboardCoordinates`); announcements are custom (still English until the routine batch) using exercise names; reduced motion disables the sort transition.
 - `reorderExercises(dayId, orderedEntryIds)` in `routine/actions.ts` takes `routine_day_exercises.id` values, requires the set to equal the day's current set, and writes all positions in ONE `UPDATE ... FROM (VALUES ...)` (neon-http has no transactions). Revalidates `/routine` and `/workout/[id]`.
 - Client state is `useOptimistic` + `useTransition` in `_hooks/use-reorder-exercises.ts`: instant reorder, automatic rollback on failure, inline error. New exercises still append (max position + 1).
 

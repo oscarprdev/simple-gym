@@ -1,4 +1,5 @@
 import { Bento, BentoCard, BentoLabel } from "@/components/ui/bento";
+import { t } from "@/lib/texts";
 import type { DashboardData } from "../_queries";
 import { ActivityRings } from "./activity-rings";
 import { GoalsTile } from "./goals-tile";
@@ -23,7 +24,7 @@ export async function Dashboard({
       <Bento>
         <BentoCard as="section" size="compact">
           <p className="text-sm text-pretty text-muted-foreground">
-            Your summary is unavailable right now. Try again in a moment.
+            {t("dashboard.unavailable")}
           </p>
         </BentoCard>
       </Bento>
@@ -33,7 +34,7 @@ export async function Dashboard({
 
   return (
     <section aria-labelledby="summary-heading" className="flex flex-col gap-3">
-      <BentoLabel id="summary-heading">Summary</BentoLabel>
+      <BentoLabel id="summary-heading">{t("dashboard.summary")}</BentoLabel>
       <Bento>
         <ActivityRings rings={rings} />
         <StreakTile streak={streak} />

@@ -3,7 +3,7 @@ import { ArrowRight, Check, ListChecks } from "lucide-react";
 import { BentoCard, BentoLabel } from "@/components/ui/bento";
 import { buttonVariants } from "@/components/ui/button";
 import { ProgressBar } from "@/components/ui/progress-bar";
-import { pluralize } from "@/lib/format";
+import { t, tn } from "@/lib/texts";
 import type { HomeCardData } from "../_queries";
 import { getDefaultDayId, getTodayCardState } from "../_utils";
 import { ChangeWorkout } from "./change-workout";
@@ -18,14 +18,14 @@ export function TodayCard({ data }: { data: HomeCardData }) {
     return (
       <BentoCard as="section" aria-labelledby="today-heading" size="tall">
         <div className="flex flex-col gap-3">
-          <BentoLabel id="today-heading">Today</BentoLabel>
+          <BentoLabel id="today-heading">{t("home.today")}</BentoLabel>
           <ListChecks className="size-5 text-muted-foreground" aria-hidden />
           <p className="text-base text-pretty text-muted-foreground">
-            No training days yet.
+            {t("home.noDays")}
           </p>
         </div>
         <Link href="/routine" className={buttonVariants()}>
-          Plan your routine
+          {t("home.planRoutine")}
         </Link>
       </BentoCard>
     );
@@ -39,7 +39,7 @@ export function TodayCard({ data }: { data: HomeCardData }) {
       ) ?? days[0].id;
     return (
       <BentoCard as="section" aria-labelledby="today-heading">
-        <BentoLabel id="today-heading">Today</BentoLabel>
+        <BentoLabel id="today-heading">{t("home.today")}</BentoLabel>
         <StartDayForm days={days} defaultDayId={defaultDayId} />
       </BentoCard>
     );
@@ -52,13 +52,13 @@ export function TodayCard({ data }: { data: HomeCardData }) {
     const others = days.filter((day) => day.id !== workout.dayId);
     return (
       <BentoCard as="section" aria-labelledby="today-heading">
-        <BentoLabel id="today-heading">Today</BentoLabel>
+        <BentoLabel id="today-heading">{t("home.today")}</BentoLabel>
         <div className="flex flex-col gap-3">
           <h3 className="truncate text-3xl font-semibold">{workout.dayName}</h3>
           {total > 0 ? (
             <div className="flex flex-col gap-2">
               <p className="text-sm text-muted-foreground tabular-nums">
-                {workout.completedCount}/{total} exercises done
+                {tn("home.exercisesDone", total, { completed: workout.completedCount })}
               </p>
               <ProgressBar
                 percent={Math.min(100, (workout.completedCount / total) * 100)}
@@ -68,7 +68,7 @@ export function TodayCard({ data }: { data: HomeCardData }) {
         </div>
         <div className="flex flex-col gap-3">
           <Link href={`/workout/${workout.id}`} className={buttonVariants()}>
-            Continue workout
+            {t("home.continueWorkout")}
             <ArrowRight aria-hidden />
           </Link>
           {others.length > 0 ? (
@@ -92,28 +92,31 @@ export function TodayCard({ data }: { data: HomeCardData }) {
     options.find((day) => day.id === rotation)?.id ?? options[0]?.id;
   return (
     <BentoCard as="section" aria-labelledby="today-heading">
-      <BentoLabel id="today-heading">Today</BentoLabel>
+      <BentoLabel id="today-heading">{t("home.today")}</BentoLabel>
       <div className="flex flex-col gap-3">
         <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
           <Check className="size-5" aria-hidden />
-          Completed
+          {t("home.completed")}
         </p>
         <h3 className="truncate text-3xl font-semibold">{workout.dayName}</h3>
         <p className="text-sm text-muted-foreground tabular-nums">
-          {pluralize(workout.sets, "set")} · {pluralize(workout.completedCount, "exercise")}
+          {t("common.setsAndExercises", {
+            sets: tn("units.set", workout.sets),
+            exercises: tn("units.exercise", workout.completedCount),
+          })}
         </p>
       </div>
       <Link
         href={`/workout/${workout.id}`}
         className={buttonVariants({ variant: "secondary" })}
       >
-        View workout
+        {t("home.viewWorkout")}
         <ArrowRight aria-hidden />
       </Link>
       {defaultDayId ? (
         <div className="flex flex-col gap-3">
           <p className="text-sm font-medium text-muted-foreground">
-            Train another day
+            {t("home.trainAnotherDay")}
           </p>
           <StartDayForm
             days={options}

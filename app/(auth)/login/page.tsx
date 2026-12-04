@@ -6,6 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { t } from "@/lib/texts";
 import { LoginContainer } from "./_components/login-container";
 
 export default function LoginPage() {
@@ -16,8 +17,8 @@ export default function LoginPage() {
           <span className="mb-2 flex size-11 items-center justify-center rounded-full bg-field">
             <Dumbbell className="size-5" aria-hidden />
           </span>
-          <CardTitle>Simple Gym</CardTitle>
-          <CardDescription>Sign in to log your training.</CardDescription>
+          <CardTitle>{t("meta.title")}</CardTitle>
+          <CardDescription>{t("auth.login.description")}</CardDescription>
         </CardHeader>
         <CardContent>
           <LoginContainer />

@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { APIError } from "better-auth/api";
 import { auth } from "@/lib/auth";
+import { t } from "@/lib/texts";
 
 export type LoginState = { error: string | null };
 
@@ -14,14 +15,14 @@ export async function login(
   const password = String(formData.get("password") ?? "");
 
   if (!username || !password) {
-    return { error: "Enter your username and password." };
+    return { error: t("auth.login.missingCredentials") };
   }
 
   try {
     await auth.api.signInUsername({ body: { username, password } });
   } catch (error) {
     if (error instanceof APIError) {
-      return { error: "Invalid username or password." };
+      return { error: t("auth.login.invalidCredentials") };
     }
     throw error;
   }

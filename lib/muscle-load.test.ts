@@ -69,7 +69,7 @@ describe("compareMuscleSets", () => {
 
 describe("formatSets", () => {
   it("shows halves and drops the decimal on whole numbers", () => {
-    expect(formatSets(12.5)).toBe("12.5");
+    expect(formatSets(12.5)).toBe("12,5");
     expect(formatSets(12)).toBe("12");
     expect(formatSets(0)).toBe("0");
   });
@@ -78,7 +78,7 @@ describe("formatSets", () => {
 describe("formatSetsDelta", () => {
   it("signs changes and marks no change with =", () => {
     expect(formatSetsDelta(2)).toBe("+2");
-    expect(formatSetsDelta(-1.5)).toBe("−1.5");
+    expect(formatSetsDelta(-1.5)).toBe("−1,5");
     expect(formatSetsDelta(0)).toBe("=");
   });
 });

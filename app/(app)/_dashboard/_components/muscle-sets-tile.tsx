@@ -5,6 +5,7 @@ import {
   formatSets,
   formatSetsDelta,
 } from "@/lib/muscle-load";
+import { t } from "@/lib/texts";
 import type { DashboardData } from "../_queries";
 import { TileLabel } from "./tile-label";
 import {
@@ -30,13 +31,13 @@ export function MuscleSetsTile({ muscles }: { muscles: DashboardData["muscles"] 
   return (
     <BentoCard as="section" aria-labelledby="muscles-label" size="compact">
       <div className="flex items-baseline justify-between gap-3">
-        <TileLabel id="muscles-label">Sets per muscle</TileLabel>
-        <p className="text-sm text-muted-foreground">This week</p>
+        <TileLabel id="muscles-label">{t("dashboard.muscles.label")}</TileLabel>
+        <p className="text-sm text-muted-foreground">{t("dashboard.muscles.thisWeek")}</p>
       </div>
 
       {max === 0 ? (
         <p className="text-sm text-pretty text-muted-foreground">
-          No sets logged this week yet. Log one in today&apos;s workout.
+          {t("dashboard.muscles.empty")}
         </p>
       ) : (
         <>
@@ -72,13 +73,13 @@ export function MuscleSetsTile({ muscles }: { muscles: DashboardData["muscles"] 
           </div>
 
           <table className="sr-only">
-            <caption>Sets per muscle group this week, compared with last week</caption>
+            <caption>{t("dashboard.muscles.caption")}</caption>
             <thead>
               <tr>
-                <th scope="col">Muscle</th>
-                <th scope="col">Sets</th>
-                <th scope="col">Last week</th>
-                <th scope="col">Change</th>
+                <th scope="col">{t("dashboard.muscles.muscle")}</th>
+                <th scope="col">{t("dashboard.muscles.sets")}</th>
+                <th scope="col">{t("dashboard.muscles.lastWeek")}</th>
+                <th scope="col">{t("dashboard.muscles.change")}</th>
               </tr>
             </thead>
             <tbody>
@@ -89,7 +90,7 @@ export function MuscleSetsTile({ muscles }: { muscles: DashboardData["muscles"] 
                     <th scope="row">{MUSCLE_LABELS[group]}</th>
                     <td>{formatSets(sets)}</td>
                     <td>{formatSets(previousSets)}</td>
-                    <td>{delta === 0 ? "No change" : formatSetsDelta(delta)}</td>
+                    <td>{delta === 0 ? t("dashboard.muscles.noChange") : formatSetsDelta(delta)}</td>
                   </tr>
                 );
               })}
@@ -99,7 +100,7 @@ export function MuscleSetsTile({ muscles }: { muscles: DashboardData["muscles"] 
       )}
 
       <p className={`${MUSCLE_HINT_TEXT} text-pretty text-muted-foreground`}>
-        Chest also credits triceps ½, back credits biceps ½.
+        {t("dashboard.muscles.hint")}
       </p>
     </BentoCard>
   );

@@ -2,6 +2,7 @@ import { BentoCard, BentoLabel } from "@/components/ui/bento";
 import { BUTTON_HEIGHT, SELECT_TRIGGER_MIN_HEIGHT } from "@/components/ui/control-sizes";
 import { Page } from "@/components/ui/page";
 import { Skeleton } from "@/components/ui/skeleton";
+import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 import { DashboardTilesSkeleton } from "../_dashboard/_components/dashboard-skeleton";
 import { USER_BUBBLE } from "./home-header-layout";
@@ -18,7 +19,7 @@ import { START_FORM_LAYOUT } from "./today-card-layout";
 function TodayCardSkeleton() {
   return (
     <BentoCard as="div">
-      <BentoLabel>Today</BentoLabel>
+      <BentoLabel>{t("home.today")}</BentoLabel>
       <div className={START_FORM_LAYOUT}>
         <Skeleton className={cn(SELECT_TRIGGER_MIN_HEIGHT, "rounded-xl")} />
         <Skeleton className={cn(BUTTON_HEIGHT, "rounded-full")} />
@@ -31,7 +32,7 @@ function TodayCardSkeleton() {
 export function HomeSkeleton() {
   return (
     <Page role="status" aria-busy="true">
-      <span className="sr-only">Loading</span>
+      <span className="sr-only">{t("common.loading")}</span>
       <header className="flex items-center justify-between gap-4">
         <Skeleton className={USER_BUBBLE} />
         <SignOutButton />

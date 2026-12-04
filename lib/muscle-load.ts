@@ -1,3 +1,4 @@
+import { formatDecimal } from "@/lib/format";
 import { EXERCISE_CATALOG, MUSCLE_GROUPS, type MuscleGroup } from "@/db/exercises";
 
 export { MUSCLE_GROUPS, type MuscleGroup };
@@ -70,14 +71,12 @@ export function compareMuscleSets(
   ) as MuscleSetsComparison;
 }
 
-const setsFormat = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1 });
-
-/** 12.5 -> "12.5", 12 -> "12". */
+/** 12.5 -> "12,5", 12 -> "12". */
 export function formatSets(value: number): string {
-  return setsFormat.format(value);
+  return formatDecimal(value, 1);
 }
 
-/** "+2", "−1.5" (true minus sign) or "=" when unchanged. */
+/** "+2", "−1,5" (true minus sign) or "=" when unchanged. */
 export function formatSetsDelta(delta: number): string {
   if (delta === 0) return "=";
   return `${delta > 0 ? "+" : "−"}${formatSets(Math.abs(delta))}`;

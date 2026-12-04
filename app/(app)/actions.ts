@@ -20,6 +20,7 @@ import {
 import { auth } from "@/lib/auth";
 import { todayInAppTimezone } from "@/lib/date";
 import { requireSession } from "@/lib/session";
+import { t } from "@/lib/texts";
 import { getTodayWorkouts } from "./_queries";
 import { getTodayCardState } from "./_utils";
 
@@ -46,7 +47,7 @@ export async function startWorkout(
       .select({ name: routineDays.name })
       .from(routineDays)
       .where(eq(routineDays.id, dayId));
-    if (!day) return { error: "This day no longer exists." };
+    if (!day) return { error: t("errors.dayNotFound") };
 
     const today = todayInAppTimezone();
     const [inserted] = await db
@@ -90,18 +91,18 @@ export async function switchWorkout(
   const result = await run(async () => {
     const state = getTodayCardState(await getTodayWorkouts(today));
     if (state.kind !== "in-progress") {
-      return { error: "Today's workout is already complete. Start a new one instead." };
+      return { error: t("errors.workoutAlreadyCompleted") };
     }
     const active = state.workout;
     if (active.dayId === dayId) {
-      return { error: "You are already training this day." };
+      return { error: t("errors.sameDay") };
     }
 
     const [day] = await db
       .select({ name: routineDays.name })
       .from(routineDays)
       .where(eq(routineDays.id, dayId));
-    if (!day) return { error: "This day no longer exists." };
+    if (!day) return { error: t("errors.dayNotFound") };
 
     // 1. Create or reuse the new day's workout.
     const [inserted] = await db

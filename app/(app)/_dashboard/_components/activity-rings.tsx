@@ -1,5 +1,6 @@
 import { BentoCard } from "@/components/ui/bento";
 import { Ring } from "@/components/ui/ring";
+import { t, tn } from "@/lib/texts";
 import type { DashboardData } from "../_queries";
 import { TileLabel } from "./tile-label";
 import {
@@ -30,16 +31,16 @@ function signed(value: number): string {
 function describeRings({ sessions, sets, goals }: Rings): string {
   const parts = [
     sessions.total > 0
-      ? `${sessions.done} of ${sessions.total} sessions this week`
-      : `${sessions.done} sessions this week`,
+      ? tn("dashboard.rings.sessionsOfTotal", sessions.total, { done: sessions.done })
+      : tn("dashboard.rings.sessionsOnly", sessions.done),
     sets.percent === null
-      ? `${sets.current} sets this week, no sets last week to compare`
-      : `sets at ${sets.percent}% of last week`,
+      ? tn("dashboard.rings.setsNoBaseline", sets.current)
+      : t("dashboard.rings.setsPercent", { percent: sets.percent }),
     goals.total > 0
-      ? `${goals.reached} of ${goals.total} goals reached`
-      : "no goals set",
+      ? tn("dashboard.rings.goalsOfTotal", goals.total, { reached: goals.reached })
+      : t("dashboard.rings.noGoals"),
   ];
-  return `Activity rings: ${parts.join(", ")}.`;
+  return t("dashboard.rings.describe", { parts: parts.join(", ") });
 }
 
 export function ActivityRings({ rings }: { rings: Rings }) {
@@ -48,7 +49,7 @@ export function ActivityRings({ rings }: { rings: Rings }) {
 
   return (
     <BentoCard as="section" aria-labelledby="rings-label">
-      <TileLabel id="rings-label">This week</TileLabel>
+      <TileLabel id="rings-label">{t("dashboard.rings.label")}</TileLabel>
       <div className="flex items-center gap-5">
         <svg
           role="img"
@@ -72,15 +73,15 @@ export function ActivityRings({ rings }: { rings: Rings }) {
         <dl className={LEGEND_LIST}>
           <LegendRow
             dot={RINGS[0].dot}
-            label="Sessions"
+            label={t("dashboard.rings.sessions")}
             value={sessions.total > 0 ? `${sessions.done}/${sessions.total}` : String(sessions.done)}
           />
           <LegendRow
             dot={RINGS[1].dot}
             label={
               sets.deltaPercent === null
-                ? "Sets this week"
-                : `Sets, ${signed(sets.deltaPercent)} vs last week`
+                ? t("dashboard.rings.setsThisWeek")
+                : t("dashboard.rings.setsVsLastWeek", { delta: signed(sets.deltaPercent) })
             }
             value={
               sets.percent === null ? String(sets.current) : `${sets.percent}%`
@@ -88,7 +89,7 @@ export function ActivityRings({ rings }: { rings: Rings }) {
           />
           <LegendRow
             dot={RINGS[2].dot}
-            label={goals.total > 0 ? "Goals reached" : "Set goals in a workout"}
+            label={goals.total > 0 ? t("dashboard.rings.goalsReached") : t("dashboard.rings.setGoals")}
             value={goals.total > 0 ? `${goals.reached}/${goals.total}` : "–"}
           />
         </dl>

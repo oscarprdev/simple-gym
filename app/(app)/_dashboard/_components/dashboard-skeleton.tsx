@@ -2,6 +2,7 @@ import { Dumbbell, Flame, Target, Trophy } from "lucide-react";
 import { Bento, BentoCard, BentoLabel } from "@/components/ui/bento";
 import { PROGRESS_TRACK } from "@/components/ui/control-sizes";
 import { Skeleton } from "@/components/ui/skeleton";
+import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 import { TileLabel } from "./tile-label";
 import {
@@ -54,10 +55,10 @@ const GOAL_ROWS = [0, 1, 2];
 export function DashboardTilesSkeleton() {
   return (
     <section className="flex flex-col gap-3">
-      <BentoLabel>Summary</BentoLabel>
+      <BentoLabel>{t("dashboard.summary")}</BentoLabel>
       <Bento>
         <BentoCard as="div">
-          <TileLabel>This week</TileLabel>
+          <TileLabel>{t("dashboard.rings.label")}</TileLabel>
           <div className="flex items-center gap-5">
             <Skeleton className={cn(RING_BOX, "rounded-full")} />
             <div className={LEGEND_LIST}>
@@ -73,7 +74,7 @@ export function DashboardTilesSkeleton() {
 
         <BentoCard as="div" span="half" size="compact">
           <div className={TILE_HEADER}>
-            <TileLabel>Streak</TileLabel>
+            <TileLabel>{t("dashboard.streak.label")}</TileLabel>
             <Flame className="size-5 text-muted-foreground" aria-hidden />
           </div>
           <div className={TILE_BODY}>
@@ -84,7 +85,7 @@ export function DashboardTilesSkeleton() {
 
         <BentoCard as="div" span="half" size="compact">
           <div className={TILE_HEADER}>
-            <TileLabel>Last workout</TileLabel>
+            <TileLabel>{t("dashboard.lastWorkout.label")}</TileLabel>
             <Dumbbell className="size-5 text-muted-foreground" aria-hidden />
           </div>
           <div className={TILE_BODY}>
@@ -96,7 +97,7 @@ export function DashboardTilesSkeleton() {
 
         <BentoCard as="div" size="compact">
           <div className="flex items-baseline justify-between gap-3">
-            <TileLabel>Weekly sets</TileLabel>
+            <TileLabel>{t("dashboard.weeklySets.label")}</TileLabel>
             <Skeleton className="h-lh w-24 text-sm" />
           </div>
           <div aria-hidden className={CHART_GRID}>
@@ -113,7 +114,7 @@ export function DashboardTilesSkeleton() {
 
         <BentoCard as="div" size="compact">
           <div className="flex items-baseline justify-between gap-3">
-            <TileLabel>Sets per muscle</TileLabel>
+            <TileLabel>{t("dashboard.muscles.label")}</TileLabel>
             <Skeleton className="h-lh w-16 text-sm" />
           </div>
           <div aria-hidden className={MUSCLE_LIST}>
@@ -131,7 +132,7 @@ export function DashboardTilesSkeleton() {
 
         <BentoCard as="div" span="stack" size="compact">
           <div className={TILE_HEADER}>
-            <TileLabel>Recent PRs</TileLabel>
+            <TileLabel>{t("dashboard.records.label")}</TileLabel>
             <Trophy className="size-5 text-muted-foreground" aria-hidden />
           </div>
           <div className={RECORD_LIST}>
@@ -149,7 +150,7 @@ export function DashboardTilesSkeleton() {
 
         <BentoCard as="div" span="stack" size="compact">
           <div className={TILE_HEADER}>
-            <TileLabel>Next goals</TileLabel>
+            <TileLabel>{t("dashboard.goals.label")}</TileLabel>
             <Target className="size-5 text-muted-foreground" aria-hidden />
           </div>
           <div className={GOAL_LIST}>
@@ -174,7 +175,7 @@ export function DashboardTilesSkeleton() {
 export function DashboardSkeleton() {
   return (
     <div role="status" aria-busy="true">
-      <span className="sr-only">Loading summary</span>
+      <span className="sr-only">{t("dashboard.loadingSummary")}</span>
       <DashboardTilesSkeleton />
     </div>
   );
