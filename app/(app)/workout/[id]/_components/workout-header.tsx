@@ -1,18 +1,15 @@
 import { CalendarDays } from "lucide-react";
-import { Progress } from "@base-ui/react/progress";
-import { PROGRESS_TRACK } from "@/components/ui/control-sizes";
 import { formatDateLabel } from "@/lib/date";
 import { WorkoutMenu } from "./workout-menu";
 import {
   HEADER_DATE_TEXT,
   HEADER_ROW,
+  HEADER_STATUS_TEXT,
   HEADER_TEXT,
-  PROGRESS_LABEL_TEXT,
-  PROGRESS_ROOT,
   WORKOUT_HEADER_LAYOUT,
 } from "./workout-layout";
 
-/** Sticky header: day, date, progress and the overflow menu. */
+/** Sticky header: day, date, completed count and the overflow menu. */
 export function WorkoutHeader({
   dayName,
   date,
@@ -37,14 +34,9 @@ export function WorkoutHeader({
         <WorkoutMenu />
       </div>
       {total > 0 ? (
-        <Progress.Root value={done} max={total} className={PROGRESS_ROOT}>
-          <Progress.Label className={`${PROGRESS_LABEL_TEXT} text-muted-foreground tabular-nums`}>
-            {done}/{total} done
-          </Progress.Label>
-          <Progress.Track className={`${PROGRESS_TRACK} overflow-hidden bg-field`}>
-            <Progress.Indicator className="h-full rounded-full bg-primary" />
-          </Progress.Track>
-        </Progress.Root>
+        <p className={`${HEADER_STATUS_TEXT} text-muted-foreground tabular-nums`}>
+          Completed {done}/{total}
+        </p>
       ) : null}
     </header>
   );

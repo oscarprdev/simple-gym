@@ -10,8 +10,7 @@ export const WORKOUT_HEADER_LAYOUT =
 export const HEADER_ROW = "flex items-start justify-between gap-3";
 export const HEADER_TEXT = "flex min-w-0 flex-col gap-1";
 export const HEADER_DATE_TEXT = "flex items-center gap-2 text-sm";
-export const PROGRESS_ROOT = "flex flex-col gap-2";
-export const PROGRESS_LABEL_TEXT = "text-sm font-medium";
+export const HEADER_STATUS_TEXT = "text-sm font-medium";
 
 /** Exercise tile pieces, top to bottom. */
 export const TILE_TITLE_TEXT = "text-xl font-semibold";

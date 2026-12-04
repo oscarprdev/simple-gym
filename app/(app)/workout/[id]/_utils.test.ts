@@ -7,7 +7,6 @@ import {
   getTotals,
   isNewPr,
   splitExercises,
-  summarizeSets,
 } from "./_utils";
 
 const set = (reps: number, weight: number, id = `${reps}x${weight}`): LoggedSet => ({
@@ -130,27 +129,6 @@ describe("splitExercises", () => {
 
   it("handles an empty list", () => {
     expect(splitExercises([])).toEqual({ pending: [], completed: [] });
-  });
-});
-
-describe("summarizeSets", () => {
-  it("handles no sets", () => {
-    expect(summarizeSets([])).toBe("No sets");
-  });
-
-  it("summarizes uniform sets with weight", () => {
-    expect(summarizeSets([set(12, 60, "a"), set(12, 60, "b"), set(12, 60, "c")])).toBe(
-      "3 × 12 · 60 kg",
-    );
-  });
-
-  it("omits the weight for bodyweight sets", () => {
-    expect(summarizeSets([set(10, 0, "a"), set(10, 0, "b")])).toBe("2 × 10");
-  });
-
-  it("falls back to a count for mixed sets", () => {
-    expect(summarizeSets([set(12, 60), set(10, 60)])).toBe("2 sets");
-    expect(summarizeSets([set(12, 60)])).toBe("1 × 12 · 60 kg");
   });
 });
 

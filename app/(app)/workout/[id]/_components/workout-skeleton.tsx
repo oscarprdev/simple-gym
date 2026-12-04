@@ -15,14 +15,13 @@ import {
   GOAL_ROW_LAYOUT,
   HEADER_DATE_TEXT,
   HEADER_ROW,
+  HEADER_STATUS_TEXT,
   HEADER_TEXT,
   HISTORY_DATE_TEXT,
   HISTORY_LABEL_TEXT,
   HISTORY_SECTION,
   HISTORY_SESSION,
   HISTORY_SETS_TEXT,
-  PROGRESS_LABEL_TEXT,
-  PROGRESS_ROOT,
   SET_FIELD,
   SET_FIELD_LABEL_TEXT,
   SET_FIELDS_ROW,
@@ -42,7 +41,7 @@ const SESSIONS = [0, 1, 2];
  * pending tiles each have a goal, history and no sets yet.
  *
  * - Header: the real sticky header classes (safe-area top), date row, title and
- *   `n/total done` progress. Always present when the day has exercises.
+ *   `Completed n/total` line. Always present when the day has exercises.
  * - Completed strip: omitted. It only exists once an exercise is done, and
  *   rendering it would push every first-visit tile down.
  * - Tile (~646px): title 28, goal row 70 (90 when its detail wraps), history
@@ -66,10 +65,7 @@ export function WorkoutSkeleton() {
           </div>
           <Skeleton className={cn(BUTTON_ICON_SIZE, "rounded-full")} />
         </div>
-        <div className={PROGRESS_ROOT}>
-          <Skeleton className={cn("h-lh w-20", PROGRESS_LABEL_TEXT)} />
-          <Skeleton className={PROGRESS_TRACK} />
-        </div>
+        <Skeleton className={cn("h-lh w-28", HEADER_STATUS_TEXT)} />
       </div>
       <Bento as="ul">
         {TILES.map((key) => (

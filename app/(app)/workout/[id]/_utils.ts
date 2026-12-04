@@ -24,19 +24,6 @@ export function getSuggestion(
   return previous[sets.length] ?? sets.at(-1) ?? previous.at(-1) ?? null;
 }
 
-/** Compact chip summary: `3 × 12 · 60 kg` for uniform sets, else the set count. */
-export function summarizeSets(sets: LoggedSet[]): string {
-  if (sets.length === 0) return "No sets";
-  const [first] = sets;
-  const uniform = sets.every(
-    (set) => set.reps === first.reps && set.weight === first.weight,
-  );
-  if (!uniform) return `${sets.length} ${sets.length === 1 ? "set" : "sets"}`;
-  return first.weight === 0
-    ? `${sets.length} × ${first.reps}`
-    : `${sets.length} × ${first.reps} · ${first.weight} kg`;
-}
-
 /** Pending exercises keep template order; completed ones follow completion order. */
 export function splitExercises(exercises: WorkoutExercise[]) {
   const pending = exercises.filter((e) => e.completedAt === null);
