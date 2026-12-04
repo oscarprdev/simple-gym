@@ -85,26 +85,27 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 
 ## Today card (Home)
 
-- `getHomeCard` (`_queries.ts`) = routine days + template counts + `getTodayWorkouts` (ONE query, correlated counts: template exercises, completed exercises, sets, volume) + last workout's day. State is decided by pure `getTodayCardState` in `app/(app)/_utils.ts` (tested): active = latest of today not completed, else the latest one. Completed = completed exercises >= template exercises and > 0 (a deleted day has 0 template exercises, so completions > 0 counts and it cannot be switched).
-- States: none (day select + Start workout; default = day after the most recent workout in routine order, wrapping; first day without history; no days = link to /routine), in progress (`n/total exercises done`, Continue workout, `Change workout` select), completed (totals, View workout, select to train another day with no warning).
+- `getHomeCard` (`_queries.ts`) = routine days + template counts + `getTodayWorkouts` (ONE query, correlated counts: template exercises, completed exercises, sets) + last workout's day. State is decided by pure `getTodayCardState` in `app/(app)/_utils.ts` (tested): active = latest of today not completed, else the latest one. Completed = completed exercises >= template exercises and > 0 (a deleted day has 0 template exercises, so completions > 0 counts and it cannot be switched).
+- States: none (day select + Start workout; default = day after the most recent workout in routine order, wrapping; first day without history; no days = link to /routine), in progress (`n/total exercises done`, Continue workout, `Change workout` select), completed (sets and exercises done, View workout, select to train another day with no warning).
 - Switch rule: `switchWorkout` discards the active workout ONLY while it is not fully completed (the dialog states the sets that will be lost). Order matters (no transactions): create or reuse the new day's workout first, then delete the old one; refuses same day or an already completed workout.
 - `components/ui/select.tsx` wraps base-ui Select (field surface, `.ui-popover`, hidden input via `name`). `StartDayForm` stays uncontrolled; `ChangeWorkout` holds one justified `useState` to hand the picked day to the dialog.
 
 ## Dashboard (Home)
 
 - Home keeps the Today card on top (awaited by the page); the summary bento below streams in its own `<Suspense>` with `DashboardSkeleton`. The page starts `getDashboardData(today)` BEFORE awaiting `getHomeCard` and passes the promise to `<Dashboard>`, which awaits it, so both run in parallel (no waterfall). No schema change, no migration.
-- Code: pure math in `lib/stats.ts` (Monday weeks as UTC string math, bucketing, streaks, ratios, ranking), queries in `app/(app)/_dashboard/_queries.ts` (4 aggregate queries in one `Promise.all`: workouts+volume, goals+lifts, PR window query, routine day count), tiles in `_dashboard/_components/`. Shared UI: `components/ui/ring.tsx` (hand-drawn SVG ring, `pathLength=1`) and `progress-bar.tsx` (also used by the workout goal row).
-- Metrics: week = Monday to Sunday in `APP_TIMEZONE`. Volume = sum(reps x weight) kg over all sets. A session = a workout with at least one set.
-  - Rings (outer to inner, one hue in lightness steps): sessions this week / routine days; volume this week vs last week (fill capped at 100%, legend shows the real % and delta; no baseline when last week is empty); goals reached / total goals.
+- Code: pure math in `lib/stats.ts` (Monday weeks as UTC string math, bucketing, streaks, ratios, ranking), queries in `app/(app)/_dashboard/_queries.ts` (5 aggregate queries in one `Promise.all`: workouts+sets, goals+lifts, PR window query, routine day count, sets per muscle group), tiles in `_dashboard/_components/`. Muscle credit map and math in `lib/muscle-load.ts`. Shared UI: `components/ui/ring.tsx` (hand-drawn SVG ring, `pathLength=1`) and `progress-bar.tsx` (also used by the workout goal row).
+- Metrics: week = Monday to Sunday in `APP_TIMEZONE`. No kg totals anywhere: training load is measured in sets. A session = a workout with at least one set.
+  - Rings (outer to inner, one hue in lightness steps): sessions this week / routine days; sets this week vs last week (fill capped at 100%, legend shows the real % and delta; no baseline when last week is empty); goals reached / total goals.
   - Streak: consecutive weeks with >= 1 session. An empty current week does not break it (still in progress); a missed full week does. Best = longest ever.
-  - Weekly volume: last 8 weeks, current highlighted, sr-only table as the accessible data.
+  - Weekly sets: last 8 weeks of total sets, current highlighted, sr-only table as the accessible data.
+  - Sets per muscle (full-width tile): this week vs last week per group, fixed order (chest, back, shoulders, biceps, triceps, legs, glutes, abs, calves). Each logged set credits its exercise group through `MUSCLE_CONTRIBUTIONS` in `lib/muscle-load.ts` (chest: chest 1 + triceps 0.5; back: back 1 + biceps 0.5; every other group credits only itself). Extend the map there; the hint text in the tile is written by hand and must follow it.
   - Recent PRs: window function `max(weight) over (partition by exercise_id order by date, created_at rows between unbounded preceding and 1 preceding)`; a PR is a set strictly heavier than all earlier sets, the first-ever set is not a PR; last 30 days, best per exercise and day, newest 5.
   - Goals tile: up to 3 unreached goals closest to done, using `getGoalProgress` from `workout/[id]/_utils.ts` (same definition as the workout screen).
 
 ## Motion
 
 - Fast and calm, CSS-first, no animation library. Tokens live in `app/globals.css` (`@theme static`): `--ease-out`, `--ease-in-out`, `--motion-press` 120ms, `--motion-fast` 150ms, `--motion-enter` 220ms, `--motion-sheet` 260ms, `--motion-exit` 180ms, `--motion-draw` 600ms. Tailwind's `transition-*` default to 150ms `--ease-out`.
-- Animate only `transform`/`opacity` (`scale`, `translate`, `rotate` properties count); `block-size` only for `<details>`. No bounce, no always-on animation except the skeleton pulse, no lingering `will-change`.
+- Animate only `transform`/`opacity` (`scale`, `translate`, `rotate` properties count); `block-size` only for `<details>` and the accordion panel (`.ui-accordion-panel` animates `--accordion-panel-height`, documented exception). No bounce, no always-on animation except the skeleton pulse, no lingering `will-change`.
 - Reduced motion is ONE global rule at the end of `globals.css` (durations to ~0, view transitions off). Do not sprinkle per-component `motion-reduce:` fixes.
 - Overlays: `.ui-backdrop`, `.ui-sheet` (bottom sheet below `sm`, scale+fade above) and `.ui-popover` are applied by `Dialog`/`AlertDialog`/menu primitives. Pattern: base-ui keeps a popup mounted until its transitions end, so the `transition` sits on the base class and `data-starting-style` / `data-ending-style` describe the hidden pose (`data-nested-dialog-open` dims the parent; `data-side` and `--transform-origin` orient popovers). New overlays reuse these classes.
 - Entrance: `animate-enter` is on `BentoCard` and `PageHeader` (stagger up to 5 tiles via `nth-child` in `globals.css`); it is disabled inside `[aria-busy="true"]` so skeletons never enter.
@@ -129,4 +130,14 @@ Update this list when a slice ships.
 - [x] Calendar of trained days (`/calendar?month=YYYY-MM`)
 - [x] Workout session UX (complete exercise, completed strip, edit sheet)
 - [x] Exercise goals (target weight x reps, progress, new PR badge)
-- [x] Home summary dashboard (activity rings, streak, weekly volume, PRs, last workout, goals) and unit tests (vitest)
+- [x] Home summary dashboard (activity rings, streak, weekly sets, sets per muscle, PRs, last workout, goals) and unit tests (vitest)
+- [x] Home: single today card with day selector and guarded switch; header shows only the user initial in a bubble
+- [x] Routine picker: group filter chips, accordions per muscle group, search by name or group (`lib/exercise-search.ts`)
+- [x] Progress chart (`/progress`: max weight per day for one exercise)
+
+## Progress
+
+- `/progress` is server-driven through `?group=<muscle group key>&exercise=<uuid>&range=30|90|180|365|all`, validated by `resolveProgressParams` in `lib/progress.ts` (invalid values fall back, never throw). With no params it opens the most recently logged exercise.
+- Queries live in `app/(app)/progress/_queries.ts`: exercises with at least one logged set (+ last date) and the heaviest set per workout date for one exercise. Dates go out as `to_char(date, 'YYYY-MM-DD')`, weights are `max()` converted with `Number()`.
+- The chart is hand-drawn SVG (`buildChartGeometry`: x proportional to the date, nice y scale, best and last points flagged). The data is also exposed through an sr-only table and a `role="img"` summary. Filter chips are `components/ui/link-chip.tsx` (links, `chip-layout.ts` holds the shared sizes).
+- The bottom nav is icons only: `aria-label` per link, `size-6` icons, `min-h-14`. Items derive from `LINKS.length` through `--nav-count`; the sliding bubble width is `(100%-2rem)/var(--nav-count)`.
