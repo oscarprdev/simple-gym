@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { and, count, eq, max } from "drizzle-orm";
+import { and, count, eq, max, notExists, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { workoutExercises, workoutSets, workouts } from "@/db/schema";
 import {
@@ -13,27 +13,7 @@ import {
   type ActionState,
 } from "@/lib/actions";
 import { requireSession } from "@/lib/session";
-
-const REPS_PATTERN = /^\d{1,3}$/;
-const WEIGHT_PATTERN = /^\d{1,4}([.,]\d{1,2})?$/;
-const REPS_MAX = 100;
-const WEIGHT_MAX = 1000;
-
-function parseReps(value: FormDataEntryValue | null): number | null {
-  if (typeof value !== "string") return null;
-  const text = value.trim();
-  if (!REPS_PATTERN.test(text)) return null;
-  const reps = Number(text);
-  return reps >= 1 && reps <= REPS_MAX ? reps : null;
-}
-
-function parseWeight(value: FormDataEntryValue | null): number | null {
-  if (typeof value !== "string") return null;
-  const text = value.trim();
-  if (!WEIGHT_PATTERN.test(text)) return null;
-  const weight = Number(text.replace(",", "."));
-  return weight >= 0 && weight <= WEIGHT_MAX ? weight : null;
-}
+import { REPS_MAX, WEIGHT_MAX, parseReps, parseWeight } from "./_validation";
 
 export async function addSet(
   _prev: ActionState,
@@ -184,17 +164,39 @@ export async function deleteSet(
   formData: FormData,
 ): Promise<ActionState> {
   await requireSession();
+  const workoutId = parseId(formData.get("workoutId"));
   const setId = parseId(formData.get("setId"));
-  if (!setId) return invalidRequest;
+  if (!workoutId || !setId) return invalidRequest;
 
-  let workoutId = "";
   const result = await run(async () => {
     const rows = await db
       .delete(workoutSets)
-      .where(eq(workoutSets.id, setId))
-      .returning({ workoutId: workoutSets.workoutId });
+      .where(
+        and(eq(workoutSets.id, setId), eq(workoutSets.workoutId, workoutId)),
+      )
+      .returning({ exerciseId: workoutSets.exerciseId });
     if (rows.length === 0) return { error: "This set no longer exists." };
-    workoutId = rows[0].workoutId;
+
+    // Auto-reopen: a completed exercise must keep at least one set, so drop
+    // its completion row in a single statement when no sets remain.
+    const { exerciseId } = rows[0];
+    await db.delete(workoutExercises).where(
+      and(
+        eq(workoutExercises.workoutId, workoutId),
+        eq(workoutExercises.exerciseId, exerciseId),
+        notExists(
+          db
+            .select({ one: sql`1` })
+            .from(workoutSets)
+            .where(
+              and(
+                eq(workoutSets.workoutId, workoutId),
+                eq(workoutSets.exerciseId, exerciseId),
+              ),
+            ),
+        ),
+      ),
+    );
   });
   if (result.error) return result;
 

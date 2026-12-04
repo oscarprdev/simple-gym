@@ -23,7 +23,12 @@ export function RoutineView({
       />
       <Bento as="ul">
         {days.map((day) => (
-          <DayCard key={day.id} day={day} groups={groups} />
+          <DayCard
+            key={day.id}
+            day={day}
+            groups={groups}
+            defaultOpen={days.length === 1}
+          />
         ))}
         <BentoCard as="li" size="compact">
           <AddDayForm />

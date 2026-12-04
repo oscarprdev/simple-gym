@@ -19,10 +19,16 @@ export function CalendarSkeleton() {
             {[0, 1, 2, 3, 4].map((week) => (
               <div key={week} className="grid grid-cols-7 justify-items-center">
                 {[0, 1, 2, 3, 4, 5, 6].map((day) => (
-                  <Skeleton key={day} className="aspect-square w-full max-w-11 rounded-full" />
+                  <Skeleton
+                    key={day}
+                    className="aspect-square w-full max-w-11 rounded-full"
+                  />
                 ))}
               </div>
             ))}
+          </div>
+          <div className="flex justify-center pt-2">
+            <Skeleton className="h-4 w-32" />
           </div>
         </BentoCard>
         <BentoCard as="section" span="stack" size="compact">

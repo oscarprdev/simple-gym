@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // Dev-only: keep the indicator off the fixed bottom nav (top-left has no tap targets).
+  devIndicators: { position: "top-left" },
   partialPrefetching: true,
   turbopack: {
     rules: {

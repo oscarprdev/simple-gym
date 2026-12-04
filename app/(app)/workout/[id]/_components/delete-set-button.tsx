@@ -6,9 +6,11 @@ import { FormError } from "@/components/ui/form-error";
 import { useDeleteSetForm } from "../_hooks/use-delete-set-form";
 
 export function DeleteSetButton({
+  workoutId,
   setId,
   label,
 }: {
+  workoutId: string;
   setId: string;
   label: string;
 }) {
@@ -16,6 +18,7 @@ export function DeleteSetButton({
 
   return (
     <form action={formAction}>
+      <input type="hidden" name="workoutId" value={workoutId} />
       <input type="hidden" name="setId" value={setId} />
       <Button
         type="submit"

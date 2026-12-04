@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import type { MonthWorkout } from "../_types";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-// A small dot under the number marks today, whether or not it was trained.
+// Today is a subtle filled circle; when it is also trained the solid circle gets a dot beneath.
 const TODAY_DOT =
   "after:absolute after:bottom-1.5 after:size-1 after:rounded-full after:bg-current";
 const DAY_CLASS =
@@ -23,12 +23,17 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
   const firstByDate = new Map<string, string>();
   const countByDate = new Map<string, number>();
   for (const workout of workouts) {
-    if (!firstByDate.has(workout.date)) firstByDate.set(workout.date, workout.id);
+    if (!firstByDate.has(workout.date))
+      firstByDate.set(workout.date, workout.id);
     countByDate.set(workout.date, (countByDate.get(workout.date) ?? 0) + 1);
   }
 
   return (
-    <div role="table" aria-label={formatMonthLabel(month)} className="flex flex-col gap-1">
+    <div
+      role="table"
+      aria-label={formatMonthLabel(month)}
+      className="flex flex-col gap-1"
+    >
       <div role="row" className="grid grid-cols-7 justify-items-center">
         {WEEKDAYS.map((weekday) => (
           <div
@@ -41,14 +46,29 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
         ))}
       </div>
       {weeks.map((week, index) => (
-        <div key={index} role="row" className="grid grid-cols-7 justify-items-center">
+        <div
+          key={index}
+          role="row"
+          className="grid grid-cols-7 justify-items-center"
+        >
           {week.map((cell, slot) => {
-            if (!cell) return <div key={slot} aria-hidden className="aspect-square w-full max-w-11" />;
+            if (!cell)
+              return (
+                <div
+                  key={slot}
+                  aria-hidden
+                  className="aspect-square w-full max-w-11"
+                />
+              );
             const workoutId = firstByDate.get(cell.date);
             const count = countByDate.get(cell.date) ?? 0;
             const isToday = cell.date === today;
             return (
-              <div key={cell.date} role="cell" className="flex w-full justify-center">
+              <div
+                key={cell.date}
+                role="cell"
+                className="flex w-full justify-center"
+              >
                 {workoutId ? (
                   <Link
                     href={`/workout/${workoutId}`}
@@ -68,7 +88,7 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
                     className={cn(
                       DAY_CLASS,
                       isToday
-                        ? cn("bg-field font-semibold text-foreground", TODAY_DOT)
+                        ? "bg-field font-semibold text-foreground"
                         : "text-muted-foreground",
                     )}
                   >
@@ -81,5 +101,21 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
         </div>
       ))}
     </div>
+  );
+}
+
+/** Legend under the grid; swatches reuse the cell visuals. */
+export function MonthLegend() {
+  return (
+    <p className="flex items-center justify-center gap-4 pt-2 text-xs text-muted-foreground">
+      <span className="flex items-center gap-1.5">
+        <span aria-hidden className="size-3 rounded-full bg-foreground" />
+        Trained
+      </span>
+      <span className="flex items-center gap-1.5">
+        <span aria-hidden className="size-3 rounded-full bg-field" />
+        Today
+      </span>
+    </p>
   );
 }

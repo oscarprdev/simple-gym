@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ListChecks } from "lucide-react";
-import { Bento, BentoCard } from "@/components/ui/bento";
+import { Bento, BentoCard, BentoLabel } from "@/components/ui/bento";
 import { buttonVariants } from "@/components/ui/button";
 import type { HomeDay } from "../_queries";
 import { StartWorkoutButton } from "./start-workout-button";
@@ -24,31 +24,95 @@ export function DayList({ days }: { days: HomeDay[] }) {
     );
   }
 
+  const todays = days.filter((day) => day.workoutId);
+  const others = days.filter((day) => !day.workoutId);
+
+  if (todays.length === 0) {
+    return (
+      <section aria-labelledby="pick-session" className="flex flex-col gap-3">
+        <BentoLabel id="pick-session">Pick today&apos;s session</BentoLabel>
+        <Bento as="ul">
+          {days.map((day) => (
+            <DayTile key={day.id} day={day} />
+          ))}
+        </Bento>
+      </section>
+    );
+  }
+
   return (
-    <Bento as="ul">
-      {days.map((day) => (
-        <BentoCard as="li" key={day.id} span="stack" size="tall">
-          <div className="flex flex-col gap-1">
-            <h2 className="truncate text-xl font-semibold">{day.name}</h2>
-            <p className="text-sm text-muted-foreground tabular-nums">
-              {day.exerciseCount === 1
-                ? "1 exercise"
-                : `${day.exerciseCount} exercises`}
-            </p>
-          </div>
-          {day.workoutId ? (
-            <Link
-              href={`/workout/${day.workoutId}`}
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              Continue workout
-              <ArrowRight aria-hidden />
-            </Link>
-          ) : (
-            <StartWorkoutButton dayId={day.id} />
-          )}
-        </BentoCard>
-      ))}
-    </Bento>
+    <>
+      <section aria-labelledby="today-heading" className="flex flex-col gap-3">
+        <BentoLabel id="today-heading">Today</BentoLabel>
+        <Bento as="ul">
+          {todays.map((day) => (
+            <DayTile key={day.id} day={day} featured />
+          ))}
+        </Bento>
+      </section>
+      {others.length > 0 ? (
+        <section aria-labelledby="other-days" className="flex flex-col gap-3">
+          <BentoLabel id="other-days">Other days</BentoLabel>
+          <Bento as="ul">
+            {others.map((day) => (
+              <DayTile key={day.id} day={day} quiet />
+            ))}
+          </Bento>
+        </section>
+      ) : null}
+    </>
+  );
+}
+
+/** One day tile. `featured` leads the page (today's workout); `quiet` is a secondary option. */
+function DayTile({
+  day,
+  featured = false,
+  quiet = false,
+}: {
+  day: HomeDay;
+  featured?: boolean;
+  quiet?: boolean;
+}) {
+  return (
+    <BentoCard
+      as="li"
+      span="stack"
+      size={quiet ? "compact" : "tall"}
+      className={featured ? "py-6" : undefined}
+    >
+      <div className="flex flex-col gap-1">
+        <h3
+          className={
+            featured
+              ? "truncate text-3xl font-semibold"
+              : "truncate text-xl font-semibold"
+          }
+        >
+          {day.name}
+        </h3>
+        <p className="text-sm text-muted-foreground tabular-nums">
+          {day.exerciseCount === 1
+            ? "1 exercise"
+            : `${day.exerciseCount} exercises`}
+        </p>
+      </div>
+      {day.workoutId ? (
+        <Link
+          href={`/workout/${day.workoutId}`}
+          className={buttonVariants({
+            variant: featured ? "default" : "secondary",
+          })}
+        >
+          Continue workout
+          <ArrowRight aria-hidden />
+        </Link>
+      ) : (
+        <StartWorkoutButton
+          dayId={day.id}
+          variant={quiet ? "secondary" : "default"}
+        />
+      )}
+    </BentoCard>
   );
 }

@@ -26,7 +26,10 @@ export function EditSetRow({
   return (
     <li className="flex flex-col">
       <div className="flex items-center gap-2">
-        <form action={formAction} className="flex min-w-0 flex-1 items-center gap-2">
+        <form
+          action={formAction}
+          className="flex min-w-0 flex-1 items-center gap-2"
+        >
           <input type="hidden" name="workoutId" value={workoutId} />
           <input type="hidden" name="setId" value={set.id} />
           <span className="w-5 shrink-0 text-sm text-muted-foreground tabular-nums">
@@ -67,6 +70,7 @@ export function EditSetRow({
           </Button>
         </form>
         <DeleteSetButton
+          workoutId={workoutId}
           setId={set.id}
           label={`Delete set ${position} of ${exerciseName}`}
         />

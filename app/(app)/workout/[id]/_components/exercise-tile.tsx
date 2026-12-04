@@ -19,7 +19,11 @@ export function ExerciseTile({
     <BentoCard as="li" span="stack">
       <h2 className="text-xl font-semibold text-pretty">{exercise.name}</h2>
       <PreviousSessions sessions={exercise.history} />
-      <LoggedSets sets={exercise.sets} exerciseName={exercise.name} />
+      <LoggedSets
+        workoutId={workoutId}
+        sets={exercise.sets}
+        exerciseName={exercise.name}
+      />
       <div className="flex flex-col gap-3">
         <AddSetForm
           // Remount after each add/delete so defaultValue reflects the new suggestion.

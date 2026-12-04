@@ -11,19 +11,12 @@ export function RoutineSkeleton() {
         description={<Skeleton className="h-5 w-56" />}
       />
       <Bento as="ul">
-        {[3, 2].map((rows, key) => (
-          <BentoCard as="li" key={key} span="stack">
-            <div className="flex h-11 items-center">
+        {[0, 1, 2].map((key) => (
+          <BentoCard as="li" key={key} span="stack" className="p-0">
+            <div className="flex min-h-14 flex-col justify-center gap-1 p-5">
               <Skeleton className="h-7 w-1/2" />
+              <Skeleton className="h-5 w-1/4" />
             </div>
-            <ul className="flex flex-col">
-              {Array.from({ length: rows }, (_, row) => (
-                <li key={row} className="flex min-h-11 items-center">
-                  <Skeleton className="h-5 w-2/3" />
-                </li>
-              ))}
-            </ul>
-            <Skeleton className="h-11 rounded-full" />
           </BentoCard>
         ))}
         <BentoCard as="li" size="compact">

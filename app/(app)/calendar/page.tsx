@@ -3,7 +3,7 @@ import { todayInAppTimezone } from "@/lib/date";
 import { adjacentMonths, buildMonthGrid, resolveMonth } from "@/lib/calendar";
 import { Bento, BentoCard } from "@/components/ui/bento";
 import { Page, PageHeader } from "@/components/ui/page";
-import { MonthGrid } from "./_components/month-grid";
+import { MonthGrid, MonthLegend } from "./_components/month-grid";
 import { MonthHeader } from "./_components/month-header";
 import { MonthWorkoutList } from "./_components/month-workout-list";
 import { getMonthWorkouts } from "./_queries";
@@ -11,7 +11,10 @@ import { getMonthWorkouts } from "./_queries";
 export default async function CalendarPage({
   searchParams,
 }: PageProps<"/calendar">) {
-  const [{ month: rawMonth }] = await Promise.all([searchParams, requireSession()]);
+  const [{ month: rawMonth }] = await Promise.all([
+    searchParams,
+    requireSession(),
+  ]);
   // Read the clock only after request data so it is not prerendered.
   const today = todayInAppTimezone();
   const month = resolveMonth(rawMonth, today);
@@ -29,6 +32,7 @@ export default async function CalendarPage({
             today={today}
             workouts={workouts}
           />
+          <MonthLegend />
         </BentoCard>
         <MonthWorkoutList workouts={workouts} />
       </Bento>

@@ -21,6 +21,8 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - Skeletons are presentational (no state/effects), `role="status"` + `aria-busy` with an `sr-only` label. Pulse uses `motion-safe:` so it respects reduced motion. Don't stack `loading.tsx` and a `<Suspense>` around the same data.
 - Design: dark, calm, no borders. Hierarchy through spacing and font size/weight only. Tokens in `app/globals.css` (bg #0F120F, card #181B18, radius 14px, round buttons, inset inputs). No animation unless asked.
 - Layout: every screen is `Page` + `PageHeader` (`components/ui/page.tsx`: max-w-md, md:max-w-3xl, px-4, clears the fixed nav and safe-area insets) containing `Bento`/`BentoCard` tiles (`components/ui/bento.tsx`: 2-col grid, 4 on md+, gap-3; `span` full/half/stack, `size` compact p-4 / default p-5 / tall; use `bentoCardVariants` for link tiles). Page title text-3xl, tile title text-xl, label text-sm font-medium muted. Spacing base unit is 4px.
+- Collapsible tiles use native `<details>/<summary>` (no JS state; `open` only sets the initial state). Never put buttons inside `<summary>`; actions go in the body. Routine day tiles start collapsed unless there is a single day.
+- Home leads with today's workout (`Today` tile, primary button); other days are quieter (secondary buttons). With no workout today, all days are equal under "Pick today's session".
 - Icons: `lucide-react` named imports only. 20px (`size-5`, Buttons set it themselves), stroke 1.75 set globally in `globals.css`. Decorative icons get `aria-hidden`; icon-only buttons need `aria-label`. Trash2 deletes data, X removes an item from a list.
 - Mobile-first (design at 390px): touch targets >= 44px (`Button` has no smaller size), inputs >= 16px, `dvh` never `vh`, fixed elements respect `env(safe-area-inset-*)` (root `viewport` uses `viewportFit: "cover"`), dialogs are full-width bottom sheets below `sm`.
 - Code, comments and UI copy in English. Exercise names stay Spanish (data).
@@ -53,6 +55,8 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - `completeExercise` needs >= 1 set (validated server-side) and is idempotent (`onConflictDoNothing`); `reopenExercise`, `updateSet` (same parsers as `addSet`, scoped by workout) and add/delete set live in `workout/[id]/actions.ts`.
 - `getWorkoutDetail` loads completions in the same parallel batch; each exercise carries `completedAt` (epoch ms). `splitExercises` gives pending (template order) and completed (completion order).
 - Page layout: sticky `WorkoutHeader` (day, date, `n/total done` progress, overflow menu with Delete workout via a detached AlertDialog handle) > `CompletedStrip` of chips > pending `ExerciseTile`s > `ClosingTile` when all are done.
+- Auto-reopen: `deleteSet` is scoped by `workoutId` + `setId` (hidden fields) and, when the exercise has no sets left, deletes its `workout_exercises` row in the same action. `parseReps`/`parseWeight` live in `workout/[id]/_validation.ts` (plain module).
+- Pending tiles stay compact: no history or no sets render a single muted line instead of a headed section.
 - Chip opens `ExerciseSheet` (bottom sheet): edit/delete sets, add set, reopen. It renders from server props, so it stays in sync after each action's `revalidatePath`; no client state.
 
 ## Calendar
