@@ -33,6 +33,14 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - `npm run db:seed` create the single user from env
 - `npm run db:seed:exercises` seed the exercise catalog
 
+## Workout logging
+
+- Schema: `workouts` (dayId nullable fk set null, `dayName` snapshot, `date` as 'YYYY-MM-DD') and `workout_sets` (cascade on workout, `weight` numeric(6,2) in kg read as a JS number, index on `exercise_id`).
+- "Today" always comes from `lib/date.ts` (`APP_TIMEZONE`, default Europe/Madrid); never `toISOString().slice(0, 10)`. Call it after `requireSession()` so the clock is not read during prerender.
+- Home (`app/(app)/`) starts or resumes today's workout per day; `/workout/[id]` logs sets. Sets list is server-driven (no client state); add/delete are server actions with `revalidatePath`.
+- History per exercise comes from one window-function query (last 3 sessions, current workout excluded).
+- Shared action plumbing for new code lives in `app/(app)/_types.ts` (`ActionState`, `parseId`), `_hooks/use-action-form.ts`, `_components/form-error.tsx`. The routine feature still has its own copies.
+
 ## Features
 
 Update this list when a slice ships.
@@ -40,5 +48,5 @@ Update this list when a slice ships.
 - [x] Auth (username + password from env)
 - [x] Exercise catalog (120 ES exercises)
 - [x] Routine builder (days, exercises per day; no reordering yet)
-- [ ] Workout logging with previous sessions per exercise
+- [x] Workout logging with previous sessions per exercise
 - [ ] Calendar of trained days

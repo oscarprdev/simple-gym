@@ -1,0 +1,40 @@
+import type { LoggedSet } from "../_types";
+import { formatSet } from "../_utils";
+import { DeleteSetButton } from "./delete-set-button";
+
+export function LoggedSets({
+  sets,
+  exerciseName,
+}: {
+  sets: LoggedSet[];
+  exerciseName: string;
+}) {
+  return (
+    <section aria-label="Today" className="flex flex-col gap-1">
+      <h3 className="text-sm text-muted-foreground">Today</h3>
+      {sets.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No sets logged yet.</p>
+      ) : (
+        <ol className="flex flex-col">
+          {sets.map((set, index) => (
+            <li
+              key={set.id}
+              className="flex min-h-11 items-center justify-between gap-2"
+            >
+              <span className="flex items-baseline gap-4 tabular-nums">
+                <span className="w-5 text-sm text-muted-foreground">
+                  {index + 1}
+                </span>
+                <span className="text-xl font-semibold">{formatSet(set)}</span>
+              </span>
+              <DeleteSetButton
+                setId={set.id}
+                label={`Delete set ${index + 1} of ${exerciseName}`}
+              />
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}
