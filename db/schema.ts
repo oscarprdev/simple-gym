@@ -166,3 +166,25 @@ export const workoutExercises = pgTable(
   },
   (table) => [unique().on(table.workoutId, table.exerciseId)],
 );
+
+// One goal per exercise (single user): target weight x target reps.
+export const exerciseGoals = pgTable("exercise_goals", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  exerciseId: text("exercise_id")
+    .notNull()
+    .unique()
+    .references(() => exercises.id, { onDelete: "cascade" }),
+  targetWeight: numeric("target_weight", {
+    precision: 6,
+    scale: 2,
+    mode: "number",
+  }).notNull(),
+  targetReps: integer("target_reps").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date())
+    .notNull(),
+});
