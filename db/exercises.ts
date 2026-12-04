@@ -1,0 +1,206 @@
+export const MUSCLE_GROUPS = [
+  "chest",
+  "back",
+  "shoulders",
+  "biceps",
+  "triceps",
+  "legs",
+  "glutes",
+  "abs",
+  "calves",
+] as const;
+
+export type MuscleGroup = (typeof MUSCLE_GROUPS)[number];
+
+type ExerciseGroup = {
+  muscleGroup: MuscleGroup;
+  label: string;
+  exercises: readonly string[];
+};
+
+export const EXERCISE_CATALOG: readonly ExerciseGroup[] = [
+  {
+    muscleGroup: "chest",
+    label: "Pecho",
+    exercises: [
+      "Press de banca con barra",
+      "Press de banca inclinado con barra",
+      "Press de banca declinado con barra",
+      "Press de banca con mancuernas",
+      "Press inclinado con mancuernas",
+      "Aperturas con mancuernas",
+      "Aperturas inclinadas con mancuernas",
+      "Cruce de poleas",
+      "Contractora de pecho (peck deck)",
+      "Press en máquina de pecho",
+      "Flexiones de brazos",
+      "Fondos en paralelas para pecho",
+      "Pullover con mancuerna",
+    ],
+  },
+  {
+    muscleGroup: "back",
+    label: "Espalda",
+    exercises: [
+      "Dominadas",
+      "Jalón al pecho",
+      "Jalón al pecho con agarre estrecho",
+      "Remo con barra",
+      "Remo con mancuerna",
+      "Remo en polea baja",
+      "Remo en máquina",
+      "Remo en barra T",
+      "Peso muerto convencional",
+      "Pullover en polea alta",
+      "Hiperextensiones lumbares",
+      "Remo invertido",
+      "Buenos días con barra",
+    ],
+  },
+  {
+    muscleGroup: "shoulders",
+    label: "Hombros",
+    exercises: [
+      "Press militar con barra",
+      "Press de hombros con mancuernas",
+      "Press Arnold",
+      "Press de hombros en máquina",
+      "Elevaciones laterales",
+      "Elevaciones laterales en polea",
+      "Elevaciones frontales",
+      "Pájaros con mancuernas",
+      "Pájaros en contractora inversa",
+      "Face pull",
+      "Remo al mentón",
+      "Encogimientos de hombros con barra",
+      "Encogimientos de hombros con mancuernas",
+    ],
+  },
+  {
+    muscleGroup: "biceps",
+    label: "Bíceps",
+    exercises: [
+      "Curl con barra recta",
+      "Curl con barra Z",
+      "Curl alterno con mancuernas",
+      "Curl martillo",
+      "Curl concentrado",
+      "Curl predicador",
+      "Curl en banco inclinado",
+      "Curl en polea baja",
+      "Curl con cuerda en polea",
+      "Curl araña",
+      "Curl en máquina",
+      "Dominadas con agarre supino",
+      "Curl inverso con barra",
+    ],
+  },
+  {
+    muscleGroup: "triceps",
+    label: "Tríceps",
+    exercises: [
+      "Press francés con barra Z",
+      "Extensión de tríceps con mancuerna sobre la cabeza",
+      "Extensión de tríceps en polea alta con cuerda",
+      "Extensión de tríceps en polea alta con barra",
+      "Extensión de tríceps a una mano en polea",
+      "Patada de tríceps",
+      "Fondos en banco",
+      "Fondos en paralelas para tríceps",
+      "Press de banca con agarre cerrado",
+      "Extensión de tríceps en polea sobre la cabeza",
+      "Press francés con mancuernas",
+      "Fondos en máquina",
+      "Flexiones diamante",
+    ],
+  },
+  {
+    muscleGroup: "legs",
+    label: "Piernas",
+    exercises: [
+      "Sentadilla con barra",
+      "Sentadilla frontal",
+      "Sentadilla goblet",
+      "Sentadilla búlgara",
+      "Prensa de piernas",
+      "Hack squat",
+      "Extensión de cuádriceps",
+      "Curl femoral tumbado",
+      "Curl femoral sentado",
+      "Peso muerto rumano",
+      "Zancadas con mancuernas",
+      "Zancadas caminando",
+      "Step-up con mancuernas",
+      "Abducción de cadera en máquina",
+      "Aducción de cadera en máquina",
+    ],
+  },
+  {
+    muscleGroup: "glutes",
+    label: "Glúteos",
+    exercises: [
+      "Hip thrust con barra",
+      "Puente de glúteos",
+      "Puente de glúteos a una pierna",
+      "Patada de glúteo en polea",
+      "Patada de glúteo en cuadrupedia",
+      "Patada de glúteo en máquina",
+      "Abducción de cadera con banda elástica",
+      "Sentadilla sumo",
+      "Peso muerto sumo",
+      "Peso muerto a una pierna",
+      "Zancada inversa",
+      "Good morning con banda",
+      "Extensión de cadera en banco romano",
+      "Caminata lateral con banda",
+    ],
+  },
+  {
+    muscleGroup: "abs",
+    label: "Abdominales",
+    exercises: [
+      "Crunch abdominal",
+      "Crunch en polea alta",
+      "Crunch inverso",
+      "Elevación de piernas tumbado",
+      "Elevación de piernas colgado",
+      "Plancha frontal",
+      "Plancha lateral",
+      "Rueda abdominal",
+      "Bicicleta abdominal",
+      "Russian twist",
+      "Escaladores (mountain climbers)",
+      "Tijeras abdominales",
+      "Leñador en polea",
+      "Encogimientos con piernas elevadas",
+    ],
+  },
+  {
+    muscleGroup: "calves",
+    label: "Pantorrillas",
+    exercises: [
+      "Elevación de talones de pie en máquina",
+      "Elevación de talones sentado",
+      "Elevación de talones en prensa",
+      "Elevación de talones con barra",
+      "Elevación de talones con mancuerna a una pierna",
+      "Elevación de talones en escalón",
+      "Elevación de talones en máquina Smith",
+      "Salto de pantorrilla",
+      "Salto a la comba",
+      "Elevación de puntas de pie (tibial anterior)",
+      "Caminata de puntillas",
+      "Burro calf raise",
+    ],
+  },
+];
+
+export type CatalogExercise = {
+  name: string;
+  muscleGroup: MuscleGroup;
+};
+
+export const EXERCISES: readonly CatalogExercise[] = EXERCISE_CATALOG.flatMap(
+  ({ muscleGroup, exercises }) =>
+    exercises.map((name) => ({ name, muscleGroup })),
+);

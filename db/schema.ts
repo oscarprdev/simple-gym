@@ -1,4 +1,5 @@
 import { boolean, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import type { MuscleGroup } from "./exercises";
 
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
@@ -60,4 +61,13 @@ export const verification = pgTable("verification", {
     .defaultNow()
     .$onUpdate(() => new Date())
     .notNull(),
+});
+
+export const exercises = pgTable("exercises", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  name: text("name").notNull().unique(),
+  muscleGroup: text("muscle_group").$type<MuscleGroup>().notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
