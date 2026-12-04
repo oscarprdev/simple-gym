@@ -1,4 +1,11 @@
-import { boolean, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import {
+  boolean,
+  integer,
+  pgTable,
+  text,
+  timestamp,
+  unique,
+} from "drizzle-orm/pg-core";
 import type { MuscleGroup } from "./exercises";
 
 export const user = pgTable("user", {
@@ -71,3 +78,29 @@ export const exercises = pgTable("exercises", {
   muscleGroup: text("muscle_group").$type<MuscleGroup>().notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
+
+export const routineDays = pgTable("routine_days", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  name: text("name").notNull(),
+  position: integer("position").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const routineDayExercises = pgTable(
+  "routine_day_exercises",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    dayId: text("day_id")
+      .notNull()
+      .references(() => routineDays.id, { onDelete: "cascade" }),
+    exerciseId: text("exercise_id")
+      .notNull()
+      .references(() => exercises.id),
+    position: integer("position").notNull(),
+  },
+  (table) => [unique().on(table.dayId, table.exerciseId)],
+);
