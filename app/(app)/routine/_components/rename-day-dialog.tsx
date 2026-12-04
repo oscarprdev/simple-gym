@@ -1,0 +1,75 @@
+"use client";
+
+import { useState } from "react";
+import { Pencil } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { useActionForm } from "../_hooks/use-action-form";
+import { renameDay } from "../actions";
+import { FormError } from "./form-error";
+
+function RenameDayForm({
+  dayId,
+  name,
+  onDone,
+}: {
+  dayId: string;
+  name: string;
+  onDone: () => void;
+}) {
+  const { error, formAction, pending } = useActionForm(renameDay, onDone);
+
+  return (
+    <form action={formAction} className="flex flex-col gap-4">
+      <input type="hidden" name="dayId" value={dayId} />
+      <Input
+        name="name"
+        defaultValue={name}
+        aria-label="Day name"
+        autoComplete="off"
+        maxLength={40}
+        required
+      />
+      <FormError message={error} />
+      <Button type="submit" disabled={pending}>
+        Save
+      </Button>
+    </form>
+  );
+}
+
+export function RenameDayDialog({
+  dayId,
+  name,
+}: {
+  dayId: string;
+  name: string;
+}) {
+  // Open state must be controlled so the dialog can close after a successful save.
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger
+        render={<Button variant="ghost" size="icon" />}
+        aria-label={`Rename ${name}`}
+      >
+        <Pencil className="size-4" aria-hidden />
+      </DialogTrigger>
+      <DialogContent>
+        <DialogTitle>Rename day</DialogTitle>
+        <RenameDayForm
+          dayId={dayId}
+          name={name}
+          onDone={() => setOpen(false)}
+        />
+      </DialogContent>
+    </Dialog>
+  );
+}

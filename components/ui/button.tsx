@@ -10,10 +10,12 @@ const buttonVariants = cva(
         default: "bg-primary text-primary-foreground hover:opacity-90",
         secondary: "bg-secondary text-foreground hover:opacity-80",
         ghost: "text-muted-foreground hover:text-foreground",
+        destructive: "bg-destructive text-primary-foreground hover:opacity-90",
       },
       size: {
         default: "h-11 px-6",
         sm: "h-9 px-4",
+        icon: "size-10 shrink-0",
       },
     },
     defaultVariants: { variant: "default", size: "default" },
