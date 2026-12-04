@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * span: full = whole row, half = 1 col (2 on md+), stack = full on phones, half on md+.
  */
 const bentoCardVariants = cva(
-  "flex min-w-0 flex-col rounded-card bg-card text-card-foreground",
+  "animate-enter flex min-w-0 flex-col rounded-card bg-card text-card-foreground",
   {
     variants: {
       span: {
@@ -22,7 +22,7 @@ const bentoCardVariants = cva(
         tall: "justify-between gap-6 p-5",
       },
       interactive: {
-        true: "outline-none transition-colors hover:bg-field focus-visible:ring-2 focus-visible:ring-ring",
+        true: "outline-none transition-[background-color,scale] duration-(--motion-press) hover:bg-field active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring",
         false: "",
       },
     },

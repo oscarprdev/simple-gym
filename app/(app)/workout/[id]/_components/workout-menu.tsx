@@ -17,10 +17,10 @@ export function WorkoutMenu() {
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner align="end" sideOffset={8} className="z-50">
-          <Menu.Popup className="min-w-48 rounded-card bg-card p-1 text-card-foreground outline-none">
+          <Menu.Popup className="ui-popover min-w-48 rounded-card bg-card p-1 text-card-foreground outline-none">
             <Menu.Item
               onClick={() => deleteWorkoutDialog.open(null)}
-              className="flex min-h-11 cursor-default items-center gap-2 rounded-lg px-3 text-sm font-medium text-destructive outline-none select-none data-highlighted:bg-field"
+              className="flex min-h-11 cursor-default items-center gap-2 rounded-lg px-3 text-sm font-medium text-destructive outline-none select-none transition-colors data-highlighted:bg-field"
             >
               <Trash2 className="size-5" aria-hidden />
               Delete workout

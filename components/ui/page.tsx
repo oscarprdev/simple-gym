@@ -31,7 +31,7 @@ function PageHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <header className="flex items-end justify-between gap-4">
+    <header className="animate-enter flex items-end justify-between gap-4">
       <div className="flex min-w-0 flex-col gap-1">
         {eyebrow ? <p className="text-sm text-muted-foreground">{eyebrow}</p> : null}
         <h1 className="text-3xl font-semibold text-balance">{title}</h1>

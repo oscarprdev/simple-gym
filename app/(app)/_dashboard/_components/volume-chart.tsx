@@ -30,10 +30,11 @@ export function VolumeChart({ weeks }: { weeks: WeekBucket[] }) {
                 <div
                   className={
                     isCurrent
-                      ? "w-full rounded-md bg-foreground"
-                      : "w-full rounded-md bg-foreground/30"
+                      ? "animate-grow-y w-full origin-bottom rounded-md bg-foreground"
+                      : "animate-grow-y w-full origin-bottom rounded-md bg-foreground/30"
                   }
-                  style={{ height: `${height}%` }}
+                  // Height is static layout; the bar grows from the baseline with scaleY.
+                  style={{ height: `${height}%`, animationDelay: `${index * 30}ms` }}
                 />
               </div>
               <span

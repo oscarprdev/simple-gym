@@ -19,7 +19,7 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - `cookies()`/`headers()` reads must sit inside `<Suspense>` (cacheComponents).
 - Loading states: skeletons mirror the real layout (same spacing/heights, no shift). Primitive in `components/ui/skeleton.tsx`; compositions live in each route's `_components/` and are wired through the route's `loading.tsx` (whole-route fallback; keep real static text like headings). The `(app)` layout's `<Suspense>` uses `PageSkeleton`; the nav stays outside it.
 - Skeletons are presentational (no state/effects), `role="status"` + `aria-busy` with an `sr-only` label. Pulse uses `motion-safe:` so it respects reduced motion. Don't stack `loading.tsx` and a `<Suspense>` around the same data.
-- Design: dark, calm, no borders. Hierarchy through spacing and font size/weight only. Tokens in `app/globals.css` (bg #0F120F, card #181B18, radius 14px, round buttons, inset inputs). No animation unless asked.
+- Design: dark, calm, no borders. Hierarchy through spacing and font size/weight only. Tokens in `app/globals.css` (bg #0F120F, card #181B18, radius 14px, round buttons, inset inputs). Motion follows the "Motion" section below.
 - Layout: every screen is `Page` + `PageHeader` (`components/ui/page.tsx`: max-w-md, md:max-w-3xl, px-4, clears the fixed nav and safe-area insets) containing `Bento`/`BentoCard` tiles (`components/ui/bento.tsx`: 2-col grid, 4 on md+, gap-3; `span` full/half/stack, `size` compact p-4 / default p-5 / tall; use `bentoCardVariants` for link tiles). Page title text-3xl, tile title text-xl, label text-sm font-medium muted. Spacing base unit is 4px.
 - Collapsible tiles use native `<details>/<summary>` (no JS state; `open` only sets the initial state). Never put buttons inside `<summary>`; actions go in the body. Routine day tiles start collapsed unless there is a single day.
 - Home leads with today's workout (`Today` tile, primary button); other days are quieter (secondary buttons). With no workout today, all days are equal under "Pick today's session".
@@ -91,6 +91,17 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
   - Weekly volume: last 8 weeks, current highlighted, sr-only table as the accessible data.
   - Recent PRs: window function `max(weight) over (partition by exercise_id order by date, created_at rows between unbounded preceding and 1 preceding)`; a PR is a set strictly heavier than all earlier sets, the first-ever set is not a PR; last 30 days, best per exercise and day, newest 5.
   - Goals tile: up to 3 unreached goals closest to done, using `getGoalProgress` from `workout/[id]/_utils.ts` (same definition as the workout screen).
+
+## Motion
+
+- Fast and calm, CSS-first, no animation library. Tokens live in `app/globals.css` (`@theme static`): `--ease-out`, `--ease-in-out`, `--motion-press` 120ms, `--motion-fast` 150ms, `--motion-enter` 220ms, `--motion-sheet` 260ms, `--motion-exit` 180ms, `--motion-draw` 600ms. Tailwind's `transition-*` default to 150ms `--ease-out`.
+- Animate only `transform`/`opacity` (`scale`, `translate`, `rotate` properties count); `block-size` only for `<details>`. No bounce, no always-on animation except the skeleton pulse, no lingering `will-change`.
+- Reduced motion is ONE global rule at the end of `globals.css` (durations to ~0, view transitions off). Do not sprinkle per-component `motion-reduce:` fixes.
+- Overlays: `.ui-backdrop`, `.ui-sheet` (bottom sheet below `sm`, scale+fade above) and `.ui-popover` are applied by `Dialog`/`AlertDialog`/menu primitives. Pattern: base-ui keeps a popup mounted until its transitions end, so the `transition` sits on the base class and `data-starting-style` / `data-ending-style` describe the hidden pose (`data-nested-dialog-open` dims the parent; `data-side` and `--transform-origin` orient popovers). New overlays reuse these classes.
+- Entrance: `animate-enter` is on `BentoCard` and `PageHeader` (stagger up to 5 tiles via `nth-child` in `globals.css`); it is disabled inside `[aria-busy="true"]` so skeletons never enter.
+- One-shot draws on mount: `animate-draw-ring` (needs `--ring-fraction`), `animate-grow-x` (ProgressBar), `animate-grow-y` (chart). Keyframes only declare `from`.
+- Press feedback: `active:scale-[0.98]` + `transition-[scale,...]` in `Button`, interactive `BentoCard`, chips, nav.
+- Workout complete/reopen uses React `<ViewTransition default="none">` (`exit="exercise-exit"` on tiles, `enter="chip-enter"` on chips; CSS in `globals.css`). Always keep `default="none"` so unrelated updates do not animate.
 
 ## Testing
 

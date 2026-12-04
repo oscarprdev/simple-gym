@@ -1,6 +1,60 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/*
+ * Motion tokens. Fast and calm: micro 120-150ms, enter 220ms, sheets 260ms
+ * (exit 180ms), one-shot draws 600ms. Only transform/opacity are animated
+ * (plus block-size for <details>). `static` keeps the vars emitted even when
+ * only plain CSS reads them.
+ */
+@theme static {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-press: 120ms;
+  --motion-fast: 150ms;
+  --motion-enter: 220ms;
+  --motion-sheet: 260ms;
+  --motion-exit: 180ms;
+  --motion-draw: 600ms;
+  /* Tailwind's transition-* utilities inherit these. */
+  --default-transition-duration: var(--motion-fast);
+  --default-transition-timing-function: var(--ease-out);
+
+  --animate-enter: tile-enter var(--motion-enter) var(--ease-out) backwards;
+  --animate-fade-in: fade-in var(--motion-fast) var(--ease-out);
+  --animate-grow-x: grow-x var(--motion-draw) var(--ease-out) backwards;
+  --animate-grow-y: grow-y var(--motion-draw) var(--ease-out) backwards;
+  --animate-draw-ring: draw-ring var(--motion-draw) var(--ease-out) backwards;
+
+  /* Keyframes with only `from` animate towards the element's own style. */
+  @keyframes tile-enter {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes grow-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes draw-ring {
+    from {
+      stroke-dashoffset: var(--ring-fraction);
+    }
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -41,5 +95,157 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+  }
+}
+
+/*
+ * Overlays. base-ui keeps a popup mounted until its transitions finish, so the
+ * transition lives on the base state and `data-starting-style` /
+ * `data-ending-style` describe the hidden pose (enter and exit both animate).
+ * Position is centred with the `translate` property, so these use `transform`
+ * and `scale`, which compose with it.
+ */
+@layer components {
+  .ui-backdrop {
+    transition: opacity var(--motion-sheet) var(--ease-out);
+  }
+  .ui-backdrop[data-starting-style],
+  .ui-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+  .ui-backdrop[data-ending-style] {
+    transition-duration: var(--motion-exit);
+    transition-timing-function: var(--ease-in-out);
+  }
+
+  .ui-sheet {
+    transform-origin: 50% 100%;
+    transition:
+      transform var(--motion-sheet) var(--ease-out),
+      opacity var(--motion-sheet) var(--ease-out),
+      scale var(--motion-sheet) var(--ease-out);
+  }
+  .ui-sheet[data-starting-style],
+  .ui-sheet[data-ending-style] {
+    transform: translateY(100%);
+    opacity: 0.4;
+  }
+  .ui-sheet[data-ending-style] {
+    transition-duration: var(--motion-exit);
+    transition-timing-function: var(--ease-in-out);
+  }
+  /* A dialog opened on top (goal dialog over the edit sheet) recedes slightly. */
+  .ui-sheet[data-nested-dialog-open] {
+    scale: 0.97;
+  }
+  @media (min-width: 40rem) {
+    .ui-sheet {
+      transform-origin: center;
+    }
+    .ui-sheet[data-starting-style],
+    .ui-sheet[data-ending-style] {
+      transform: scale(0.96);
+      opacity: 0;
+    }
+  }
+
+  .ui-popover {
+    transform-origin: var(--transform-origin);
+    transition:
+      transform var(--motion-fast) var(--ease-out),
+      opacity var(--motion-fast) var(--ease-out);
+  }
+  .ui-popover[data-starting-style],
+  .ui-popover[data-ending-style] {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+  .ui-popover[data-side="top"][data-starting-style],
+  .ui-popover[data-side="top"][data-ending-style] {
+    transform: translateY(4px) scale(0.96);
+  }
+}
+
+/* Staggered entrance for bento tiles: 5 steps of 40ms, the rest share the last. */
+[data-slot="bento"] > .animate-enter:nth-child(2) {
+  animation-delay: 40ms;
+}
+[data-slot="bento"] > .animate-enter:nth-child(3) {
+  animation-delay: 80ms;
+}
+[data-slot="bento"] > .animate-enter:nth-child(4) {
+  animation-delay: 120ms;
+}
+[data-slot="bento"] > .animate-enter:nth-child(n + 5) {
+  animation-delay: 160ms;
+}
+/* Skeletons must not enter: only the real content does. */
+[aria-busy="true"] .animate-enter {
+  animation: none;
+}
+
+/*
+ * <details> expand/collapse (progressive enhancement: without
+ * `interpolate-size` / ::details-content the tile just toggles instantly).
+ */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--motion-enter) var(--ease-out),
+      content-visibility var(--motion-enter) allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/*
+ * React <ViewTransition> (workout screen): a completed tile fades/scales out,
+ * its chip fades in. `default="none"` on the components keeps everything else
+ * static, and the root snapshot is not cross-faded.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.exercise-exit) {
+  animation: exercise-exit var(--motion-exit) var(--ease-in-out) both;
+}
+::view-transition-new(.chip-enter) {
+  animation: chip-enter var(--motion-enter) var(--ease-out) both;
+}
+@keyframes exercise-exit {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes chip-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* One global switch: no movement, no fades, no pulses. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

@@ -11,11 +11,11 @@ function AlertDialogContent({
 }: AlertDialogPrimitive.Popup.Props) {
   return (
     <AlertDialogPrimitive.Portal>
-      <AlertDialogPrimitive.Backdrop className="fixed inset-0 z-40 bg-black/60" />
+      <AlertDialogPrimitive.Backdrop className="ui-backdrop fixed inset-0 z-40 bg-black/60" />
       <AlertDialogPrimitive.Popup
         data-slot="alert-dialog-content"
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 flex flex-col gap-5 rounded-t-card bg-card p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-card-foreground outline-none",
+          "ui-sheet fixed inset-x-0 bottom-0 z-50 flex flex-col gap-5 rounded-t-card bg-card p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-card-foreground outline-none",
           "sm:inset-auto sm:top-1/2 sm:left-1/2 sm:w-full sm:max-w-md sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-card sm:pb-5",
           className,
         )}

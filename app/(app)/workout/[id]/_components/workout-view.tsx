@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { Bento, BentoCard } from "@/components/ui/bento";
 import { Page } from "@/components/ui/page";
 import type { WorkoutDetail } from "../_types";
@@ -33,11 +34,13 @@ export function WorkoutView({ workout }: { workout: WorkoutDetail }) {
       {pending.length > 0 ? (
         <Bento as="ul">
           {pending.map((exercise) => (
-            <ExerciseTile
+            <ViewTransition
               key={exercise.exerciseId}
-              workoutId={workout.id}
-              exercise={exercise}
-            />
+              exit="exercise-exit"
+              default="none"
+            >
+              <ExerciseTile workoutId={workout.id} exercise={exercise} />
+            </ViewTransition>
           ))}
         </Bento>
       ) : null}

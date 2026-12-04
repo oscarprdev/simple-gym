@@ -28,7 +28,7 @@ export function AppNav() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground transition-colors outline-none",
+                  "group flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground transition-[color,scale] duration-(--motion-press) outline-none active:scale-95",
                   active && "text-foreground",
                 )}
               >

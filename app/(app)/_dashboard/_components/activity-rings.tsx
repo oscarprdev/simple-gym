@@ -57,6 +57,7 @@ export function ActivityRings({ rings }: { rings: Rings }) {
               radius={ring.radius}
               strokeWidth={STROKE}
               fraction={fractions[index]}
+              delayMs={index * 80}
               className={ring.arc}
             />
           ))}

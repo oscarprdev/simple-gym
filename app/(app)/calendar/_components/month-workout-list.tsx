@@ -19,7 +19,7 @@ export function MonthWorkoutList({ workouts }: { workouts: MonthWorkout[] }) {
             <li key={workout.id}>
               <Link
                 href={`/workout/${workout.id}`}
-                className="flex min-h-14 items-center justify-between gap-3 rounded-xl px-2 py-2 outline-none transition-colors hover:bg-field focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex min-h-14 items-center justify-between gap-3 rounded-xl px-2 py-2 outline-none transition-[background-color,scale] duration-(--motion-press) hover:bg-field active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div className="flex min-w-0 flex-col">
                   <span className="truncate text-base font-semibold">{workout.dayName}</span>

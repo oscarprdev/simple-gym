@@ -1,3 +1,4 @@
+import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -13,6 +14,7 @@ function Ring({
   fraction,
   className,
   trackClassName,
+  delayMs = 0,
 }: {
   center: number;
   radius: number;
@@ -20,6 +22,8 @@ function Ring({
   fraction: number;
   className?: string;
   trackClassName?: string;
+  /** Start delay of the one-shot draw animation, to stagger several rings. */
+  delayMs?: number;
 }) {
   const clamped = Math.min(1, Math.max(0, fraction));
   return (
@@ -42,7 +46,13 @@ function Ring({
           pathLength={1}
           strokeDasharray={`${clamped} 1`}
           transform={`rotate(-90 ${center} ${center})`}
-          className={cn("text-foreground", className)}
+          className={cn("animate-draw-ring text-foreground", className)}
+          style={
+            {
+              "--ring-fraction": clamped,
+              animationDelay: `${delayMs}ms`,
+            } as React.CSSProperties
+          }
         />
       ) : null}
     </g>

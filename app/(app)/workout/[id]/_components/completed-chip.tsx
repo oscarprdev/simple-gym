@@ -14,7 +14,7 @@ export function CompletedChip({
   return (
     <li className="shrink-0 snap-start">
       <Dialog>
-        <DialogTrigger className="flex min-h-11 max-w-72 items-center gap-2 rounded-full bg-card px-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <DialogTrigger className="flex min-h-11 max-w-72 items-center gap-2 rounded-full bg-card px-4 text-sm transition-[scale] duration-(--motion-press) outline-none active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring">
           <Check className="size-5 shrink-0" aria-hidden />
           <span className="truncate font-medium">{exercise.name}</span>
           <span className="shrink-0 text-muted-foreground tabular-nums">

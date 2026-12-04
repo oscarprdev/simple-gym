@@ -105,7 +105,11 @@ function SortableRow({ exercise }: { exercise: RoutineExercise }) {
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: exercise.entryId });
+  } = useSortable({
+    id: exercise.entryId,
+    // Displacement and drop settle share the app easing; reduced motion is handled globally.
+    transition: { duration: 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+  });
 
   return (
     <li
@@ -115,11 +119,14 @@ function SortableRow({ exercise }: { exercise: RoutineExercise }) {
         transform: CSS.Transform.toString(
           transform && { ...transform, x: 0, scaleX: 1, scaleY: 1 },
         ),
-        transition,
+        // Keep dnd-kit's transform transition and add a shadowless elevation (tint + slight scale).
+        transition: [transition, "background-color 150ms, scale 150ms"]
+          .filter(Boolean)
+          .join(", "),
       }}
       className={cn(
-        "relative flex min-h-12 items-center gap-1 rounded-xl py-1 motion-reduce:transition-none!",
-        isDragging && "z-10 bg-secondary",
+        "relative flex min-h-12 items-center gap-1 rounded-xl py-1",
+        isDragging && "z-10 scale-[1.02] bg-secondary",
       )}
     >
       <button

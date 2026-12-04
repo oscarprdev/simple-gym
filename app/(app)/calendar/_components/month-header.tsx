@@ -4,7 +4,7 @@ import { formatMonthLabel } from "@/lib/calendar";
 import { cn } from "@/lib/utils";
 
 const NAV_CLASS =
-  "flex size-11 items-center justify-center rounded-full text-foreground outline-none transition-colors hover:bg-field focus-visible:ring-2 focus-visible:ring-ring";
+  "flex size-11 items-center justify-center rounded-full text-foreground outline-none transition-[background-color,scale] duration-(--motion-press) hover:bg-field active:scale-95 focus-visible:ring-2 focus-visible:ring-ring";
 
 type Props = { month: string; prev: string | null; next: string | null };
 

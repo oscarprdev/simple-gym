@@ -2,9 +2,10 @@
 export function ProgressBar({ percent }: { percent: number }) {
   return (
     <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-field">
+      {/* scaleX instead of width: compositor-only; grows on mount, eases on later updates. */}
       <div
-        className="h-full rounded-full bg-primary"
-        style={{ width: `${percent}%` }}
+        className="animate-grow-x h-full origin-left rounded-full bg-primary transition-transform duration-(--motion-draw)"
+        style={{ transform: `scaleX(${percent / 100})` }}
       />
     </div>
   );

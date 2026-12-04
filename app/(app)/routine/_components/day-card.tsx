@@ -33,7 +33,7 @@ export function DayCard({
             </span>
           </span>
           <ChevronDown
-            className="size-5 shrink-0 text-muted-foreground group-open:rotate-180"
+            className="size-5 shrink-0 text-muted-foreground transition-[rotate] duration-(--motion-enter) group-open:rotate-180"
             aria-hidden
           />
         </summary>

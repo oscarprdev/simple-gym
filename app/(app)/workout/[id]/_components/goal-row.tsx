@@ -7,7 +7,7 @@ import { GoalDialog } from "./goal-dialog";
 import { ProgressBar } from "@/components/ui/progress-bar";
 
 const triggerClass =
-  "w-full cursor-pointer rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "w-full cursor-pointer rounded-xl text-left transition-[scale] duration-(--motion-press) outline-none active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-ring";
 
 /** Goal summary + progress; the whole row opens the goal dialog. Without a goal it is a quiet ghost button. */
 export function GoalRow({
