@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatNumber, pluralize } from "./format";
+import { formatNumber, getInitial, pluralize } from "./format";
 
 describe("formatNumber", () => {
   it("rounds and groups thousands", () => {
@@ -14,5 +14,25 @@ describe("pluralize", () => {
     expect(pluralize(1, "set")).toBe("1 set");
     expect(pluralize(0, "set")).toBe("0 sets");
     expect(pluralize(12, "week")).toBe("12 weeks");
+  });
+});
+
+describe("getInitial", () => {
+  it("returns the first letter, uppercased", () => {
+    expect(getInitial("oscar")).toBe("O");
+    expect(getInitial("Óscar")).toBe("Ó");
+  });
+
+  it("ignores leading whitespace", () => {
+    expect(getInitial("  zaida")).toBe("Z");
+  });
+
+  it("keeps a whole emoji instead of half a surrogate pair", () => {
+    expect(getInitial("🏋️ gym")).toBe("🏋");
+  });
+
+  it("falls back to a placeholder for an empty name", () => {
+    expect(getInitial("")).toBe("?");
+    expect(getInitial("   ")).toBe("?");
   });
 });

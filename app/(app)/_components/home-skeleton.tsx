@@ -1,9 +1,10 @@
 import { BentoCard, BentoLabel } from "@/components/ui/bento";
 import { BUTTON_HEIGHT, SELECT_TRIGGER_MIN_HEIGHT } from "@/components/ui/control-sizes";
-import { Page, PageHeader } from "@/components/ui/page";
+import { Page } from "@/components/ui/page";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { DashboardTilesSkeleton } from "../_dashboard/_components/dashboard-skeleton";
+import { USER_BUBBLE } from "./home-header-layout";
 import { SignOutButton } from "./sign-out-button";
 import { START_FORM_LAYOUT } from "./today-card-layout";
 
@@ -31,11 +32,10 @@ export function HomeSkeleton() {
   return (
     <Page role="status" aria-busy="true">
       <span className="sr-only">Loading</span>
-      <PageHeader
-        eyebrow="Welcome back"
-        title={<Skeleton className="h-lh w-40" />}
-        action={<SignOutButton />}
-      />
+      <header className="flex items-center justify-between gap-4">
+        <Skeleton className={USER_BUBBLE} />
+        <SignOutButton />
+      </header>
       <TodayCardSkeleton />
       <DashboardTilesSkeleton />
     </Page>

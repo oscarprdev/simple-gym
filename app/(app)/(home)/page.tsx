@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { requireSession } from "@/lib/session";
 import { todayInAppTimezone } from "@/lib/date";
-import { Page, PageHeader } from "@/components/ui/page";
+import { Page } from "@/components/ui/page";
 import { TodayCard } from "../_components/today-card";
-import { SignOutButton } from "../_components/sign-out-button";
+import { HomeHeader } from "../_components/home-header";
 import { Dashboard } from "../_dashboard/_components/dashboard";
 import { DashboardSkeleton } from "../_dashboard/_components/dashboard-skeleton";
 import { getDashboardData } from "../_dashboard/_queries";
@@ -25,11 +25,7 @@ export default async function HomePage() {
 
   return (
     <Page>
-      <PageHeader
-        eyebrow="Welcome back"
-        title={user.name}
-        action={<SignOutButton />}
-      />
+      <HomeHeader name={user.name} />
       <TodayCard data={card} />
       <Suspense fallback={<DashboardSkeleton />}>
         <Dashboard data={dashboard} />

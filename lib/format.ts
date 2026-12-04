@@ -9,3 +9,9 @@ export function formatNumber(value: number): string {
 export function pluralize(count: number, singular: string): string {
   return `${count} ${count === 1 ? singular : `${singular}s`}`;
 }
+
+/** First visible character of a name, uppercased (code-point safe); "?" when empty. */
+export function getInitial(name: string): string {
+  const [first] = [...name.trim()];
+  return first ? first.toUpperCase() : "?";
+}
