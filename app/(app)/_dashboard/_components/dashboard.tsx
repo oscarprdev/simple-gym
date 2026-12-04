@@ -3,9 +3,10 @@ import type { DashboardData } from "../_queries";
 import { ActivityRings } from "./activity-rings";
 import { GoalsTile } from "./goals-tile";
 import { LastWorkoutTile } from "./last-workout-tile";
+import { MuscleSetsTile } from "./muscle-sets-tile";
 import { RecordsTile } from "./records-tile";
 import { StreakTile } from "./streak-tile";
-import { VolumeChart } from "./volume-chart";
+import { WeeklySetsChart } from "./weekly-sets-chart";
 
 /**
  * Streams in its own <Suspense>. It receives the promise (started by the page
@@ -28,7 +29,7 @@ export async function Dashboard({
       </Bento>
     );
   }
-  const { rings, streak, weeks, records, lastWorkout, nextGoals } = resolved;
+  const { rings, streak, weeks, muscles, records, lastWorkout, nextGoals } = resolved;
 
   return (
     <section aria-labelledby="summary-heading" className="flex flex-col gap-3">
@@ -37,7 +38,8 @@ export async function Dashboard({
         <ActivityRings rings={rings} />
         <StreakTile streak={streak} />
         <LastWorkoutTile workout={lastWorkout} />
-        <VolumeChart weeks={weeks} />
+        <WeeklySetsChart weeks={weeks} />
+        <MuscleSetsTile muscles={muscles} />
         <RecordsTile records={records} />
         <GoalsTile goals={nextGoals} total={rings.goals.total} />
       </Bento>

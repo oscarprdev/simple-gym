@@ -133,16 +133,16 @@ describe("splitExercises", () => {
 });
 
 describe("getTotals", () => {
-  it("counts exercises, sets and rounded volume", () => {
+  it("counts exercises and sets", () => {
     const totals = getTotals([
       exercise("a", null, [set(10, 60), set(8, 62.5)]),
       exercise("b", null, [set(5, 0.25)]),
     ]);
-    expect(totals).toEqual({ exercises: 2, sets: 3, volume: 1101 });
+    expect(totals).toEqual({ exercises: 2, sets: 3 });
   });
 
   it("is zero for no data", () => {
-    expect(getTotals([])).toEqual({ exercises: 0, sets: 0, volume: 0 });
+    expect(getTotals([])).toEqual({ exercises: 0, sets: 0 });
   });
 });
 

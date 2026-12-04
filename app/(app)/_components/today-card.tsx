@@ -3,7 +3,7 @@ import { ArrowRight, Check, ListChecks } from "lucide-react";
 import { BentoCard, BentoLabel } from "@/components/ui/bento";
 import { buttonVariants } from "@/components/ui/button";
 import { ProgressBar } from "@/components/ui/progress-bar";
-import { formatNumber, pluralize } from "@/lib/format";
+import { pluralize } from "@/lib/format";
 import type { HomeCardData } from "../_queries";
 import { getDefaultDayId, getTodayCardState } from "../_utils";
 import { ChangeWorkout } from "./change-workout";
@@ -100,7 +100,7 @@ export function TodayCard({ data }: { data: HomeCardData }) {
         </p>
         <h3 className="truncate text-3xl font-semibold">{workout.dayName}</h3>
         <p className="text-sm text-muted-foreground tabular-nums">
-          {pluralize(workout.sets, "set")} · {formatNumber(workout.volume)} kg
+          {pluralize(workout.sets, "set")} · {pluralize(workout.completedCount, "exercise")}
         </p>
       </div>
       <Link

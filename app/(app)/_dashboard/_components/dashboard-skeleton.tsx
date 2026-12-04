@@ -15,6 +15,13 @@ import {
   LEGEND_LIST,
   LEGEND_ROW,
   LEGEND_VALUE_TEXT,
+  MUSCLE_BAR_TRACK,
+  MUSCLE_DELTA_TEXT,
+  MUSCLE_HINT_TEXT,
+  MUSCLE_LABEL_TEXT,
+  MUSCLE_LIST,
+  MUSCLE_ROW,
+  MUSCLE_VALUE_TEXT,
   RECORD_LIST,
   RING_BOX,
   ROW_PRIMARY_TEXT,
@@ -29,6 +36,9 @@ import {
 /** Weekly bars are decorative placeholders; only their count (8) and area height matter. */
 const CHART_BAR_HEIGHTS = ["h-1/3", "h-1/2", "h-2/5", "h-3/4", "h-3/5", "h-4/5", "h-1/2", "h-2/3"];
 
+/** One row per muscle group (fixed list of 9). */
+const MUSCLE_ROWS = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+
 /** Records and goals show up to 5 and 3 rows; 3 and 3 is the common middle. */
 const RECORD_ROWS = [0, 1, 2];
 const GOAL_ROWS = [0, 1, 2];
@@ -38,7 +48,7 @@ const GOAL_ROWS = [0, 1, 2];
  * static labels and icons), without the status wrapper so `HomeSkeleton` can embed it.
  * Text placeholders are `h-lh` blocks with the real text classes from
  * `tile-layout.ts`, so each is exactly one line tall. Data-dependent parts use the
- * common populated case: last workout present, 3 PRs, 3 goals. Empty states are
+ * common populated case: last workout present, sets this week (the muscle tile's empty state is shorter), 3 PRs, 3 goals. Empty states are
  * shorter, so the tiles shrink a little when they apply.
  */
 export function DashboardTilesSkeleton() {
@@ -86,7 +96,7 @@ export function DashboardTilesSkeleton() {
 
         <BentoCard as="div" size="compact">
           <div className="flex items-baseline justify-between gap-3">
-            <TileLabel>Weekly volume</TileLabel>
+            <TileLabel>Weekly sets</TileLabel>
             <Skeleton className="h-lh w-24 text-sm" />
           </div>
           <div aria-hidden className={CHART_GRID}>
@@ -99,6 +109,24 @@ export function DashboardTilesSkeleton() {
               </div>
             ))}
           </div>
+        </BentoCard>
+
+        <BentoCard as="div" size="compact">
+          <div className="flex items-baseline justify-between gap-3">
+            <TileLabel>Sets per muscle</TileLabel>
+            <Skeleton className="h-lh w-16 text-sm" />
+          </div>
+          <div aria-hidden className={MUSCLE_LIST}>
+            {MUSCLE_ROWS.map((key) => (
+              <div key={key} className={MUSCLE_ROW}>
+                <Skeleton className={cn("h-lh w-20", MUSCLE_LABEL_TEXT)} />
+                <Skeleton className={MUSCLE_BAR_TRACK} />
+                <Skeleton className={cn("h-lh w-full", MUSCLE_VALUE_TEXT)} />
+                <Skeleton className={cn("h-lh w-full", MUSCLE_DELTA_TEXT)} />
+              </div>
+            ))}
+          </div>
+          <Skeleton className={cn("h-lh w-3/4", MUSCLE_HINT_TEXT)} />
         </BentoCard>
 
         <BentoCard as="div" span="stack" size="compact">

@@ -1,6 +1,5 @@
 import { BentoCard } from "@/components/ui/bento";
 import { Ring } from "@/components/ui/ring";
-import { formatNumber } from "@/lib/format";
 import type { DashboardData } from "../_queries";
 import { TileLabel } from "./tile-label";
 import {
@@ -17,7 +16,7 @@ const SIZE = 120;
 const CENTER = SIZE / 2;
 const STROKE = 10;
 
-// One hue, three lightness steps: outer = sessions, middle = volume, inner = goals.
+// One hue, three lightness steps: outer = sessions, middle = sets, inner = goals.
 const RINGS = [
   { radius: 50, arc: "text-foreground", dot: "bg-foreground" },
   { radius: 38, arc: "text-foreground/70", dot: "bg-foreground/70" },
@@ -28,14 +27,14 @@ function signed(value: number): string {
   return `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value)}%`;
 }
 
-function describeRings({ sessions, volume, goals }: Rings): string {
+function describeRings({ sessions, sets, goals }: Rings): string {
   const parts = [
     sessions.total > 0
       ? `${sessions.done} of ${sessions.total} sessions this week`
       : `${sessions.done} sessions this week`,
-    volume.percent === null
-      ? `${formatNumber(volume.current)} kg lifted this week, no volume last week to compare`
-      : `volume at ${volume.percent}% of last week`,
+    sets.percent === null
+      ? `${sets.current} sets this week, no sets last week to compare`
+      : `sets at ${sets.percent}% of last week`,
     goals.total > 0
       ? `${goals.reached} of ${goals.total} goals reached`
       : "no goals set",
@@ -44,8 +43,8 @@ function describeRings({ sessions, volume, goals }: Rings): string {
 }
 
 export function ActivityRings({ rings }: { rings: Rings }) {
-  const { sessions, volume, goals } = rings;
-  const fractions = [sessions.fraction, volume.fraction, goals.fraction];
+  const { sessions, sets, goals } = rings;
+  const fractions = [sessions.fraction, sets.fraction, goals.fraction];
 
   return (
     <BentoCard as="section" aria-labelledby="rings-label">
@@ -79,12 +78,12 @@ export function ActivityRings({ rings }: { rings: Rings }) {
           <LegendRow
             dot={RINGS[1].dot}
             label={
-              volume.deltaPercent === null
-                ? "Volume (kg)"
-                : `Volume, ${signed(volume.deltaPercent)} vs last week`
+              sets.deltaPercent === null
+                ? "Sets this week"
+                : `Sets, ${signed(sets.deltaPercent)} vs last week`
             }
             value={
-              volume.percent === null ? formatNumber(volume.current) : `${volume.percent}%`
+              sets.percent === null ? String(sets.current) : `${sets.percent}%`
             }
           />
           <LegendRow

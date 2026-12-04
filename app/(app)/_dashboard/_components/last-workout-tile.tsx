@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronRight, Dumbbell } from "lucide-react";
 import { BentoCard, bentoCardVariants } from "@/components/ui/bento";
 import { formatDateLabel } from "@/lib/date";
-import { formatNumber, pluralize } from "@/lib/format";
+import { pluralize } from "@/lib/format";
 import type { LastWorkout } from "../_queries";
 import { TileLabel } from "./tile-label";
 import { TILE_BODY, TILE_DETAIL_TEXT, TILE_HEADER, TILE_TITLE_TEXT } from "./tile-layout";
@@ -38,7 +38,7 @@ export function LastWorkoutTile({ workout }: { workout: LastWorkout | null }) {
         </p>
         <p className={`${TILE_DETAIL_TEXT} text-muted-foreground`}>{formatDateLabel(workout.date)}</p>
         <p className={`${TILE_DETAIL_TEXT} text-muted-foreground tabular-nums`}>
-          {pluralize(workout.sets, "set")} · {formatNumber(workout.volume)} kg
+          {pluralize(workout.sets, "set")} · {pluralize(workout.exercises, "exercise")} done
         </p>
       </div>
     </Link>

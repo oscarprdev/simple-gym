@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   addDays,
   bucketWeeks,
-  compareVolume,
+  compareTotals,
   pickRecentRecords,
   rankGoals,
   ratio,
@@ -82,42 +82,42 @@ describe("bucketWeeks", () => {
   it("returns empty buckets when there is no data", () => {
     const buckets = bucketWeeks([], current, 4);
     expect(buckets).toHaveLength(4);
-    expect(buckets.every((b) => b.volume === 0 && b.sessions === 0)).toBe(true);
+    expect(buckets.every((b) => b.sets === 0 && b.sessions === 0)).toBe(true);
     expect(buckets.at(-1)?.weekStart).toBe(current);
   });
 
-  it("sums volume and counts sessions per week, including gaps", () => {
+  it("sums sets and counts sessions per week, including gaps", () => {
     const buckets = bucketWeeks(
       [
-        { date: "2026-12-07", volume: 1000 },
-        { date: "2026-12-09", volume: 500 },
-        { date: "2026-11-23", volume: 800 },
+        { date: "2026-12-07", sets: 1000 },
+        { date: "2026-12-09", sets: 500 },
+        { date: "2026-11-23", sets: 800 },
       ],
       current,
       3,
     );
     expect(buckets).toEqual([
-      { weekStart: "2026-11-23", volume: 800, sessions: 1 },
-      { weekStart: "2026-11-30", volume: 0, sessions: 0 },
-      { weekStart: "2026-12-07", volume: 1500, sessions: 2 },
+      { weekStart: "2026-11-23", sets: 800, sessions: 1 },
+      { weekStart: "2026-11-30", sets: 0, sessions: 0 },
+      { weekStart: "2026-12-07", sets: 1500, sessions: 2 },
     ]);
   });
 
   it("ignores workouts outside the window and in the future", () => {
     const buckets = bucketWeeks(
       [
-        { date: "2026-01-05", volume: 999 },
-        { date: "2026-12-14", volume: 999 },
+        { date: "2026-01-05", sets: 999 },
+        { date: "2026-12-14", sets: 999 },
       ],
       current,
       2,
     );
-    expect(buckets.map((b) => b.volume)).toEqual([0, 0]);
+    expect(buckets.map((b) => b.sets)).toEqual([0, 0]);
   });
 
   it("counts a Sunday workout in the week that started the Monday before", () => {
-    const buckets = bucketWeeks([{ date: "2026-12-13", volume: 10 }], current, 1);
-    expect(buckets[0]).toEqual({ weekStart: current, volume: 10, sessions: 1 });
+    const buckets = bucketWeeks([{ date: "2026-12-13", sets: 10 }], current, 1);
+    expect(buckets[0]).toEqual({ weekStart: current, sets: 10, sessions: 1 });
   });
 });
 
@@ -188,9 +188,9 @@ describe("ratio", () => {
   });
 });
 
-describe("compareVolume", () => {
+describe("compareTotals", () => {
   it("compares against last week", () => {
-    expect(compareVolume(750, 1000)).toEqual({
+    expect(compareTotals(750, 1000)).toEqual({
       fraction: 0.75,
       percent: 75,
       deltaPercent: -25,
@@ -198,7 +198,7 @@ describe("compareVolume", () => {
   });
 
   it("caps the fill at 100% but keeps real percentages", () => {
-    expect(compareVolume(1500, 1000)).toEqual({
+    expect(compareTotals(1500, 1000)).toEqual({
       fraction: 1,
       percent: 150,
       deltaPercent: 50,
@@ -206,7 +206,7 @@ describe("compareVolume", () => {
   });
 
   it("has no baseline when last week was empty", () => {
-    expect(compareVolume(500, 0)).toEqual({
+    expect(compareTotals(500, 0)).toEqual({
       fraction: 1,
       percent: null,
       deltaPercent: null,
@@ -214,11 +214,11 @@ describe("compareVolume", () => {
   });
 
   it("is empty when both weeks are empty", () => {
-    expect(compareVolume(0, 0)).toEqual({ fraction: 0, percent: null, deltaPercent: null });
+    expect(compareTotals(0, 0)).toEqual({ fraction: 0, percent: null, deltaPercent: null });
   });
 
-  it("is 0% when nothing was lifted yet this week", () => {
-    expect(compareVolume(0, 1000)).toEqual({ fraction: 0, percent: 0, deltaPercent: -100 });
+  it("is 0% when no sets were logged yet this week", () => {
+    expect(compareTotals(0, 1000)).toEqual({ fraction: 0, percent: 0, deltaPercent: -100 });
   });
 });
 

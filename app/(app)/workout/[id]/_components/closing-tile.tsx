@@ -9,18 +9,17 @@ const numberFormat = new Intl.NumberFormat("en-GB");
 export function ClosingTile({
   totals,
 }: {
-  totals: { exercises: number; sets: number; volume: number };
+  totals: { exercises: number; sets: number };
 }) {
   const stats = [
     { label: "Exercises", value: numberFormat.format(totals.exercises) },
     { label: "Sets", value: numberFormat.format(totals.sets) },
-    { label: "Volume", value: `${numberFormat.format(totals.volume)} kg` },
   ];
 
   return (
     <BentoCard as="section" aria-label="Workout summary">
       <h2 className="text-xl font-semibold text-balance">Workout complete</h2>
-      <dl className="grid grid-cols-3 gap-3">
+      <dl className="grid grid-cols-2 gap-3">
         {stats.map(({ label, value }) => (
           <div key={label} className="flex min-w-0 flex-col gap-1">
             <dt className="text-sm font-medium text-muted-foreground">{label}</dt>

@@ -38,7 +38,6 @@ export function getTotals(exercises: WorkoutExercise[]) {
   return {
     exercises: exercises.length,
     sets: sets.length,
-    volume: Math.round(sets.reduce((sum, s) => sum + s.reps * s.weight, 0)),
   };
 }
 

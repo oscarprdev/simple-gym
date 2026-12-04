@@ -1,17 +1,23 @@
-import { and, count, eq, gte, isNotNull, sql } from "drizzle-orm";
+import { and, count, eq, gte, isNotNull, lt, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
   exerciseGoals,
   exercises,
   routineDays,
+  workoutExercises,
   workoutSets,
   workouts,
 } from "@/db/schema";
 import { todayInAppTimezone } from "@/lib/date";
 import {
+  compareMuscleSets,
+  computeMuscleSets,
+  type MuscleSetsComparison,
+} from "@/lib/muscle-load";
+import {
   addDays,
   bucketWeeks,
-  compareVolume,
+  compareTotals,
   pickRecentRecords,
   rankGoals,
   ratio,
@@ -19,7 +25,7 @@ import {
   weekStart,
   type PersonalRecord,
   type WeekBucket,
-  type VolumeComparison,
+  type TotalComparison,
 } from "@/lib/stats";
 import { getGoalProgress, type GoalProgress } from "../workout/[id]/_utils";
 
@@ -33,7 +39,8 @@ export type LastWorkout = {
   dayName: string;
   date: string;
   sets: number;
-  volume: number;
+  /** Exercises marked completed in that workout. */
+  exercises: number;
 };
 
 export type DashboardGoal = {
@@ -50,16 +57,18 @@ export type DashboardData = {
   weeks: WeekBucket[];
   rings: {
     sessions: { done: number; total: number; fraction: number };
-    volume: VolumeComparison & { current: number; last: number };
+    sets: TotalComparison & { current: number; last: number };
     goals: { reached: number; total: number; fraction: number };
   };
+  /** Credited sets per muscle group, this week vs last week. */
+  muscles: MuscleSetsComparison;
   streak: { current: number; best: number };
   records: PersonalRecord[];
   lastWorkout: LastWorkout | null;
   nextGoals: DashboardGoal[];
 };
 
-/** One row per workout that has sets: volume = sum(reps * weight) in kg. */
+/** One row per workout that has sets, with its set and completed-exercise counts. */
 async function getWorkoutAggregates() {
   const rows = await db
     .select({
@@ -67,14 +76,37 @@ async function getWorkoutAggregates() {
       date: workouts.date,
       dayName: workouts.dayName,
       sets: count(workoutSets.id),
-      volume: sql<string>`coalesce(sum(${workoutSets.reps} * ${workoutSets.weight}), 0)`,
+      exercises: sql<number>`(select count(*)::int from ${workoutExercises} where ${workoutExercises.workoutId} = ${workouts.id})`,
     })
     // Inner join drops workouts without sets.
     .from(workouts)
     .innerJoin(workoutSets, eq(workoutSets.workoutId, workouts.id))
     .groupBy(workouts.id);
 
-  return rows.map((row) => ({ ...row, volume: Number(row.volume) }));
+  return rows;
+}
+
+/**
+ * Logged sets per exercise muscle group for the current and the previous week
+ * in ONE grouped query (FILTER splits the two weeks). Credit rules are applied
+ * afterwards in `computeMuscleSets`.
+ */
+async function getMuscleSetRows(currentWeek: string) {
+  const previousWeek = addDays(currentWeek, -7);
+  const nextWeek = addDays(currentWeek, 7);
+  const rows = await db
+    .select({
+      muscleGroup: exercises.muscleGroup,
+      current: sql<number>`(count(*) filter (where ${workouts.date} >= ${currentWeek}))::int`,
+      previous: sql<number>`(count(*) filter (where ${workouts.date} < ${currentWeek}))::int`,
+    })
+    .from(workoutSets)
+    .innerJoin(workouts, eq(workouts.id, workoutSets.workoutId))
+    .innerJoin(exercises, eq(exercises.id, workoutSets.exerciseId))
+    .where(and(gte(workouts.date, previousWeek), lt(workouts.date, nextWeek)))
+    .groupBy(exercises.muscleGroup);
+
+  return rows;
 }
 
 /** Goals with lifetime lifts in ONE aggregate query (goals x sets, FILTER). */
@@ -148,16 +180,17 @@ async function getRecordRows(since: string): Promise<PersonalRecord[]> {
 /** Everything the home dashboard shows: 4 aggregate queries in one parallel batch. */
 export async function getDashboardData(today: string): Promise<DashboardData> {
   const currentWeek = weekStart(today);
-  const [aggregates, dayCount, goalRows, recordRows] = await Promise.all([
+  const [aggregates, dayCount, goalRows, recordRows, muscleRows] = await Promise.all([
     getWorkoutAggregates(),
     db.select({ value: count() }).from(routineDays),
     getGoalRows(),
     getRecordRows(addDays(today, -RECORD_WINDOW_DAYS)),
+    getMuscleSetRows(currentWeek),
   ]);
 
   const weeks = bucketWeeks(aggregates, currentWeek, CHART_WEEKS);
-  const thisWeek = weeks.at(-1) ?? { volume: 0, sessions: 0 };
-  const lastWeek = weeks.at(-2) ?? { volume: 0, sessions: 0 };
+  const thisWeek = weeks.at(-1) ?? { sets: 0, sessions: 0 };
+  const lastWeek = weeks.at(-2) ?? { sets: 0, sessions: 0 };
   const totalDays = dayCount[0]?.value ?? 0;
 
   const goals: DashboardGoal[] = goalRows.map((row) => {
@@ -177,6 +210,11 @@ export async function getDashboardData(today: string): Promise<DashboardData> {
   });
   const reachedGoals = goals.filter((goal) => goal.reached).length;
 
+  const muscles = compareMuscleSets(
+    computeMuscleSets(Object.fromEntries(muscleRows.map((row) => [row.muscleGroup, row.current]))),
+    computeMuscleSets(Object.fromEntries(muscleRows.map((row) => [row.muscleGroup, row.previous]))),
+  );
+
   const latest = aggregates.reduce<(typeof aggregates)[number] | null>(
     (best, row) => (best === null || row.date > best.date ? row : best),
     null,
@@ -190,10 +228,10 @@ export async function getDashboardData(today: string): Promise<DashboardData> {
         total: totalDays,
         fraction: ratio(thisWeek.sessions, totalDays),
       },
-      volume: {
-        ...compareVolume(thisWeek.volume, lastWeek.volume),
-        current: thisWeek.volume,
-        last: lastWeek.volume,
+      sets: {
+        ...compareTotals(thisWeek.sets, lastWeek.sets),
+        current: thisWeek.sets,
+        last: lastWeek.sets,
       },
       goals: {
         reached: reachedGoals,
@@ -201,6 +239,7 @@ export async function getDashboardData(today: string): Promise<DashboardData> {
         fraction: ratio(reachedGoals, goals.length),
       },
     },
+    muscles,
     streak: trainingStreaks(
       aggregates.map((row) => weekStart(row.date)),
       currentWeek,
@@ -212,7 +251,7 @@ export async function getDashboardData(today: string): Promise<DashboardData> {
           dayName: latest.dayName,
           date: latest.date,
           sets: latest.sets,
-          volume: Math.round(latest.volume),
+          exercises: latest.exercises,
         }
       : null,
     nextGoals: rankGoals(goals, GOAL_LIMIT),

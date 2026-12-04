@@ -1,22 +1,22 @@
 import { BentoCard } from "@/components/ui/bento";
 import { formatDayMonth } from "@/lib/date";
-import { formatNumber } from "@/lib/format";
+import { pluralize } from "@/lib/format";
 import type { WeekBucket } from "@/lib/stats";
 import { TileLabel } from "./tile-label";
 import { CHART_AXIS_TEXT, CHART_BAR_AREA, CHART_COLUMN, CHART_GRID } from "./tile-layout";
 
 const MIN_BAR_PERCENT = 3;
 
-export function VolumeChart({ weeks }: { weeks: WeekBucket[] }) {
-  const max = Math.max(...weeks.map((week) => week.volume), 0);
+export function WeeklySetsChart({ weeks }: { weeks: WeekBucket[] }) {
+  const max = Math.max(...weeks.map((week) => week.sets), 0);
   const current = weeks.at(-1);
 
   return (
     <BentoCard as="section" aria-labelledby="chart-label" size="compact">
       <div className="flex items-baseline justify-between gap-3">
-        <TileLabel id="chart-label">Weekly volume</TileLabel>
+        <TileLabel id="chart-label">Weekly sets</TileLabel>
         <p className="text-sm text-muted-foreground tabular-nums">
-          {formatNumber(current?.volume ?? 0)} kg this week
+          {pluralize(current?.sets ?? 0, "set")} this week
         </p>
       </div>
 
@@ -24,7 +24,7 @@ export function VolumeChart({ weeks }: { weeks: WeekBucket[] }) {
       <div aria-hidden className={CHART_GRID}>
         {weeks.map((week, index) => {
           const isCurrent = index === weeks.length - 1;
-          const height = max === 0 ? 0 : Math.max(MIN_BAR_PERCENT, (week.volume / max) * 100);
+          const height = max === 0 ? 0 : Math.max(MIN_BAR_PERCENT, (week.sets / max) * 100);
           return (
             <div key={week.weekStart} className={CHART_COLUMN}>
               <div className={CHART_BAR_AREA}>
@@ -53,11 +53,11 @@ export function VolumeChart({ weeks }: { weeks: WeekBucket[] }) {
       </div>
 
       <table className="sr-only">
-        <caption>Volume lifted per week, last {weeks.length} weeks</caption>
+        <caption>Sets logged per week, last {weeks.length} weeks</caption>
         <thead>
           <tr>
             <th scope="col">Week starting</th>
-            <th scope="col">Volume (kg)</th>
+            <th scope="col">Sets</th>
             <th scope="col">Sessions</th>
           </tr>
         </thead>
@@ -65,7 +65,7 @@ export function VolumeChart({ weeks }: { weeks: WeekBucket[] }) {
           {weeks.map((week) => (
             <tr key={week.weekStart}>
               <th scope="row">{formatDayMonth(week.weekStart)}</th>
-              <td>{formatNumber(week.volume)}</td>
+              <td>{week.sets}</td>
               <td>{week.sessions}</td>
             </tr>
           ))}

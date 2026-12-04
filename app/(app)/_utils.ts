@@ -11,7 +11,6 @@ export type TodayWorkout = {
   /** Exercises marked completed in this workout. */
   completedCount: number;
   sets: number;
-  volume: number;
 };
 
 export type TodayCardState =

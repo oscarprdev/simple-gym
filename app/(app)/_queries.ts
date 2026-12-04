@@ -34,14 +34,12 @@ export async function getTodayWorkouts(today: string): Promise<TodayWorkout[]> {
       templateCount: sql<number>`(select count(*)::int from ${routineDayExercises} where ${routineDayExercises.dayId} = ${workouts.dayId})`,
       completedCount: sql<number>`(select count(*)::int from ${workoutExercises} where ${workoutExercises.workoutId} = ${workouts.id})`,
       sets: sql<number>`(select count(*)::int from ${workoutSets} where ${workoutSets.workoutId} = ${workouts.id})`,
-      volume: sql<string>`(select coalesce(sum(${workoutSets.reps} * ${workoutSets.weight}), 0) from ${workoutSets} where ${workoutSets.workoutId} = ${workouts.id})`,
     })
     .from(workouts)
     .where(eq(workouts.date, today));
   return rows.map((row) => ({
     ...row,
     createdAt: row.createdAt.getTime(),
-    volume: Number(row.volume),
   }));
 }
 

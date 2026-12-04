@@ -15,7 +15,6 @@ function workout(overrides: Partial<TodayWorkout> = {}): TodayWorkout {
     templateCount: 3,
     completedCount: 0,
     sets: 0,
-    volume: 0,
     ...overrides,
   };
 }

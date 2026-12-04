@@ -31,8 +31,8 @@ export function weekStarts(currentWeekStart: string, count: number): string[] {
   );
 }
 
-export type WorkoutDay = { date: string; volume: number };
-export type WeekBucket = { weekStart: string; volume: number; sessions: number };
+export type WorkoutDay = { date: string; sets: number };
+export type WeekBucket = { weekStart: string; sets: number; sessions: number };
 
 /** Buckets workouts into the last `count` weeks; weeks without data are zeroed. */
 export function bucketWeeks(
@@ -42,14 +42,14 @@ export function bucketWeeks(
 ): WeekBucket[] {
   const buckets = weekStarts(currentWeekStart, count).map((start) => ({
     weekStart: start,
-    volume: 0,
+    sets: 0,
     sessions: 0,
   }));
   const byStart = new Map(buckets.map((bucket) => [bucket.weekStart, bucket]));
   for (const workout of workouts) {
     const bucket = byStart.get(weekStart(workout.date));
     if (!bucket) continue;
-    bucket.volume += workout.volume;
+    bucket.sets += workout.sets;
     bucket.sessions += 1;
   }
   return buckets;
@@ -92,7 +92,7 @@ export function ratio(value: number, total: number): number {
   return Math.min(1, Math.max(0, value / total));
 }
 
-export type VolumeComparison = {
+export type TotalComparison = {
   /** Ring fill, 0..1 (capped). */
   fraction: number;
   /** current / last as a whole percent, null without a baseline. */
@@ -101,7 +101,7 @@ export type VolumeComparison = {
   deltaPercent: number | null;
 };
 
-export function compareVolume(current: number, last: number): VolumeComparison {
+export function compareTotals(current: number, last: number): TotalComparison {
   if (last <= 0) {
     return { fraction: current > 0 ? 1 : 0, percent: null, deltaPercent: null };
   }
