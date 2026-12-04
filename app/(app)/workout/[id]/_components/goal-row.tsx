@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import type { Goal, LiftStats } from "../_types";
 import { getGoalProgress } from "../_utils";
 import { GoalDialog } from "./goal-dialog";
-import { GoalProgress } from "./goal-progress";
+import { ProgressBar } from "@/components/ui/progress-bar";
 
 const triggerClass =
   "w-full cursor-pointer rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -84,7 +84,7 @@ export function GoalRow({
           </span>
         )}
       </span>
-      <GoalProgress percent={progress.percent} />
+      <ProgressBar percent={progress.percent} />
       <span className="text-sm text-pretty text-muted-foreground">
         {progress.reached ? detail : `${status} · ${detail}`}
       </span>

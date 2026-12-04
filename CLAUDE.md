@@ -35,6 +35,7 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 ## Scripts
 
 - `npm run dev | build | lint`
+- `npm test` run unit tests once (vitest)
 - `npm run db:generate` create a migration from `db/schema.ts`
 - `npm run db:migrate` apply migrations
 - `npm run db:seed` create the single user from env
@@ -80,6 +81,23 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - `lib/calendar.ts` holds pure UTC date math (`buildMonthGrid`, Monday-first); never build dates with local time.
 - A day is "trained" when its workout has at least one set (inner join); one query per visible month on `workouts.date` (no extra index needed at this scale).
 
+## Dashboard (Home)
+
+- Home keeps today's session tiles on top (awaited by the page); the summary bento below streams in its own `<Suspense>` with `DashboardSkeleton`. The page starts `getDashboardData(today)` BEFORE awaiting `getHomeDays` and passes the promise to `<Dashboard>`, which awaits it, so both run in parallel (no waterfall). No schema change, no migration.
+- Code: pure math in `lib/stats.ts` (Monday weeks as UTC string math, bucketing, streaks, ratios, ranking), queries in `app/(app)/_dashboard/_queries.ts` (4 aggregate queries in one `Promise.all`: workouts+volume, goals+lifts, PR window query, routine day count), tiles in `_dashboard/_components/`. Shared UI: `components/ui/ring.tsx` (hand-drawn SVG ring, `pathLength=1`) and `progress-bar.tsx` (also used by the workout goal row).
+- Metrics: week = Monday to Sunday in `APP_TIMEZONE`. Volume = sum(reps x weight) kg over all sets. A session = a workout with at least one set.
+  - Rings (outer to inner, one hue in lightness steps): sessions this week / routine days; volume this week vs last week (fill capped at 100%, legend shows the real % and delta; no baseline when last week is empty); goals reached / total goals.
+  - Streak: consecutive weeks with >= 1 session. An empty current week does not break it (still in progress); a missed full week does. Best = longest ever.
+  - Weekly volume: last 8 weeks, current highlighted, sr-only table as the accessible data.
+  - Recent PRs: window function `max(weight) over (partition by exercise_id order by date, created_at rows between unbounded preceding and 1 preceding)`; a PR is a set strictly heavier than all earlier sets, the first-ever set is not a PR; last 30 days, best per exercise and day, newest 5.
+  - Goals tile: up to 3 unreached goals closest to done, using `getGoalProgress` from `workout/[id]/_utils.ts` (same definition as the workout screen).
+
+## Testing
+
+- Vitest (`vitest.config.mts`, node environment, `@` alias to the repo root). `npm test` = `vitest run`.
+- Strict TDD: write the failing test first, then the code. Tests sit next to the code as `*.test.ts` and import from `vitest` explicitly (no globals).
+- Only pure logic is unit tested (`lib/*`, `_utils.ts`, `_validation.ts`). Keep logic out of `"use server"` files and components so it stays testable; DB queries and components are not covered.
+
 ## Features
 
 Update this list when a slice ships.
@@ -91,3 +109,4 @@ Update this list when a slice ships.
 - [x] Calendar of trained days (`/calendar?month=YYYY-MM`)
 - [x] Workout session UX (complete exercise, completed strip, edit sheet)
 - [x] Exercise goals (target weight x reps, progress, new PR badge)
+- [x] Home summary dashboard (activity rings, streak, weekly volume, PRs, last workout, goals) and unit tests (vitest)
