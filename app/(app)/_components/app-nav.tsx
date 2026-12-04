@@ -3,13 +3,14 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, House, ListChecks } from "lucide-react";
+import { CalendarDays, House, ListChecks, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
   { href: "/", label: "Home", Icon: House },
   { href: "/routine", label: "Routine", Icon: ListChecks },
   { href: "/calendar", label: "Calendar", Icon: CalendarDays },
+  { href: "/progress", label: "Progress", Icon: TrendingUp },
 ] as const;
 
 function isActive(href: string, pathname: string) {
@@ -30,12 +31,12 @@ export function AppNav() {
     >
       <div
         className="relative mx-auto max-w-md px-4 md:max-w-sm"
-        style={{ "--nav-slot": slot } as CSSProperties}
+        style={{ "--nav-slot": slot, "--nav-count": LINKS.length } as CSSProperties}
       >
         {/* One bubble behind the whole item; it travels between items. */}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-y-1 left-4 w-[calc((100%-2rem)/3)]"
+          className="pointer-events-none absolute inset-y-1 left-4 w-[calc((100%-2rem)/var(--nav-count))]"
         >
           <span
             className={cn(
@@ -44,19 +45,19 @@ export function AppNav() {
             )}
           />
         </span>
-        <ul className="relative grid grid-cols-3">
+        <ul className="relative grid grid-flow-col auto-cols-fr">
           {LINKS.map(({ href, label, Icon }, index) => (
             <li key={href}>
               <Link
                 href={href}
+                aria-label={label}
                 aria-current={index === activeIndex ? "page" : undefined}
                 className={cn(
-                  "flex min-h-16 flex-col items-center justify-center gap-1 rounded-full text-xs font-medium text-muted-foreground transition-[color,scale] duration-(--motion-press) outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95",
+                  "flex min-h-14 items-center justify-center rounded-full text-muted-foreground transition-[color,scale] duration-(--motion-press) outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95",
                   index === activeIndex && "text-foreground",
                 )}
               >
-                <Icon className="size-5" aria-hidden />
-                {label}
+                <Icon className="size-6" aria-hidden />
               </Link>
             </li>
           ))}

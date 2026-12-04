@@ -71,6 +71,22 @@ const SETS = [
     skeletons: [`${app}/calendar/_components/calendar-skeleton.tsx`],
   },
   {
+    name: "ui chips",
+    layout: "components/ui/chip-layout.ts",
+    real: ["components/ui/link-chip.tsx"],
+    skeletons: [`${app}/progress/_components/progress-skeleton.tsx`],
+  },
+  {
+    name: "progress",
+    layout: `${app}/progress/_components/progress-layout.ts`,
+    real: [
+      `${app}/progress/_components/progress-filters.tsx`,
+      `${app}/progress/_components/summary-tiles.tsx`,
+      `${app}/progress/_components/progress-chart.tsx`,
+    ],
+    skeletons: [`${app}/progress/_components/progress-skeleton.tsx`],
+  },
+  {
     name: "workout",
     layout: `${app}/workout/[id]/_components/workout-layout.ts`,
     real: [
