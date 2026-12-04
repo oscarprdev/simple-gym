@@ -1,6 +1,9 @@
 import {
   boolean,
+  date,
+  index,
   integer,
+  numeric,
   pgTable,
   text,
   timestamp,
@@ -103,4 +106,40 @@ export const routineDayExercises = pgTable(
     position: integer("position").notNull(),
   },
   (table) => [unique().on(table.dayId, table.exerciseId)],
+);
+
+export const workouts = pgTable("workouts", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  // Nullable so history survives deleting the routine day.
+  dayId: text("day_id").references(() => routineDays.id, {
+    onDelete: "set null",
+  }),
+  // Snapshot of the day name at the time the workout started.
+  dayName: text("day_name").notNull(),
+  // 'YYYY-MM-DD' in the app timezone (see lib/date.ts).
+  date: date("date", { mode: "string" }).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const workoutSets = pgTable(
+  "workout_sets",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    workoutId: text("workout_id")
+      .notNull()
+      .references(() => workouts.id, { onDelete: "cascade" }),
+    exerciseId: text("exercise_id")
+      .notNull()
+      .references(() => exercises.id),
+    position: integer("position").notNull(),
+    reps: integer("reps").notNull(),
+    // Kilograms, up to 2 decimals. Returned as a JS number.
+    weight: numeric("weight", { precision: 6, scale: 2, mode: "number" }).notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [index("workout_sets_exercise_id_idx").on(table.exerciseId)],
 );

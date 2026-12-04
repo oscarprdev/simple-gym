@@ -29,6 +29,13 @@
       "when": 1796412951530,
       "tag": "0003_bored_sandman",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796413282225,
+      "tag": "0004_narrow_jean_grey",
+      "breakpoints": true
     }
   ]
 }
