@@ -18,12 +18,14 @@ type Props = {
 export function MonthGrid({ month, weeks, today, workouts }: Props) {
   // Workouts arrive newest first; keep the first one per date as the cell link.
   const firstByDate = new Map<string, string>();
+  const countByDate = new Map<string, number>();
   for (const workout of workouts) {
     if (!firstByDate.has(workout.date)) firstByDate.set(workout.date, workout.id);
+    countByDate.set(workout.date, (countByDate.get(workout.date) ?? 0) + 1);
   }
 
   return (
-    <div role="grid" aria-label={formatMonthLabel(month)} className="flex flex-col gap-2">
+    <div role="table" aria-label={formatMonthLabel(month)} className="flex flex-col gap-2">
       <div role="row" className="grid grid-cols-7 justify-items-center">
         {WEEKDAYS.map((weekday) => (
           <div
@@ -38,15 +40,16 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
       {weeks.map((week, index) => (
         <div key={index} role="row" className="grid grid-cols-7 justify-items-center">
           {week.map((cell, slot) => {
-            if (!cell) return <div key={slot} role="gridcell" className="size-10" />;
+            if (!cell) return <div key={slot} aria-hidden className="size-10" />;
             const workoutId = firstByDate.get(cell.date);
+            const count = countByDate.get(cell.date) ?? 0;
             const isToday = cell.date === today;
             return (
-              <div key={cell.date} role="gridcell">
+              <div key={cell.date} role="cell">
                 {workoutId ? (
                   <Link
                     href={`/workout/${workoutId}`}
-                    aria-label={`${formatDateLabel(cell.date)}, trained`}
+                    aria-label={`${formatDateLabel(cell.date)}, ${count > 1 ? `${count} workouts` : "trained"}`}
                     aria-current={isToday ? "date" : undefined}
                     className={cn(
                       DAY_CLASS,

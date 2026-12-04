@@ -18,7 +18,7 @@ function monthIndex(month: string): number {
 }
 
 function fromIndex(index: number): string {
-  return `${Math.floor(index / 12)}-${pad((index % 12) + 1)}`.padStart(7, "0");
+  return `${Math.floor(index / 12)}-${pad((index % 12) + 1)}`;
 }
 
 /** 'YYYY-MM' of a 'YYYY-MM-DD' string. */
