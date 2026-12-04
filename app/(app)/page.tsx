@@ -16,8 +16,11 @@ export default async function HomePage() {
 
   // Start the dashboard queries now so they run alongside today's tiles; the
   // dashboard awaits the promise inside its own <Suspense> and streams in later.
-  const dashboard = getDashboardData(today);
-  dashboard.catch(() => {}); // The Dashboard rethrows on await; this only avoids an unhandled rejection.
+  // A failing summary query must not take today's tiles down: degrade to null.
+  const dashboard = getDashboardData(today).catch((error: unknown) => {
+    console.error("Dashboard data failed", error);
+    return null;
+  });
   const days = await getHomeDays(today);
 
   return (

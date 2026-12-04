@@ -117,7 +117,7 @@ async function getRecordRows(since: string): Promise<PersonalRecord[]> {
       date: workouts.date,
       previousMax: sql<
         string | null
-      >`max(${workoutSets.weight}) over (partition by ${workoutSets.exerciseId} order by ${workouts.date}, ${workoutSets.createdAt} rows between unbounded preceding and 1 preceding)`.as(
+      >`max(${workoutSets.weight}) over (partition by ${workoutSets.exerciseId} order by ${workouts.date}, ${workoutSets.createdAt}, ${workoutSets.position} rows between unbounded preceding and 1 preceding)`.as(
         "previous_max",
       ),
     })
