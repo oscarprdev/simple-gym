@@ -16,7 +16,7 @@ export function AddSetForm({
   defaultReps?: number;
   defaultWeight?: number;
 }) {
-  const { error, formAction, pending } = useAddSetForm();
+  const { error, values, formAction, pending } = useAddSetForm();
 
   return (
     <form action={formAction} className="flex flex-col gap-3">
@@ -29,7 +29,7 @@ export function AddSetForm({
             name="reps"
             inputMode="numeric"
             autoComplete="off"
-            defaultValue={defaultReps}
+            defaultValue={values?.reps ?? defaultReps}
             className="h-14 text-xl font-semibold tabular-nums"
             required
           />
@@ -40,7 +40,7 @@ export function AddSetForm({
             name="weight"
             inputMode="decimal"
             autoComplete="off"
-            defaultValue={defaultWeight}
+            defaultValue={values?.weight ?? defaultWeight}
             className="h-14 text-xl font-semibold tabular-nums"
             required
           />

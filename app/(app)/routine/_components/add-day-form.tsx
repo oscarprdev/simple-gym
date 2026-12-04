@@ -7,13 +7,14 @@ import { useActionForm } from "@/hooks/use-action-form";
 import { FormError } from "@/components/ui/form-error";
 
 export function AddDayForm() {
-  const { error, formAction, pending } = useActionForm(addDay);
+  const { error, values, formAction, pending } = useActionForm(addDay);
 
   return (
     <form action={formAction} className="flex flex-col gap-2">
       <div className="flex gap-3">
         <Input
           name="name"
+          defaultValue={values?.name}
           placeholder="New day, e.g. Push"
           aria-label="Day name"
           autoComplete="off"

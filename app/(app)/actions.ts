@@ -7,7 +7,6 @@ import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { routineDays, workouts } from "@/db/schema";
 import {
-  failed,
   invalidRequest,
   parseId,
   type ActionState,
@@ -42,22 +41,22 @@ export async function startWorkout(
     if (!day) return { error: "This day no longer exists." };
 
     const today = todayInAppTimezone();
-    const [existing] = await db
-      .select({ id: workouts.id })
-      .from(workouts)
-      .where(and(eq(workouts.dayId, dayId), eq(workouts.date, today)));
-
-    if (existing) {
-      workoutId = existing.id;
+    const [inserted] = await db
+      .insert(workouts)
+      .values({ dayId, dayName: day.name, date: today })
+      .onConflictDoNothing()
+      .returning({ id: workouts.id });
+    if (inserted) {
+      workoutId = inserted.id;
     } else {
-      const [created] = await db
-        .insert(workouts)
-        .values({ dayId, dayName: day.name, date: today })
-        .returning({ id: workouts.id });
-      workoutId = created.id;
+      const [existing] = await db
+        .select({ id: workouts.id })
+        .from(workouts)
+        .where(and(eq(workouts.dayId, dayId), eq(workouts.date, today)));
+      workoutId = existing.id;
     }
   } catch {
-    return failed;
+    return invalidRequest;
   }
 
   revalidatePath("/");

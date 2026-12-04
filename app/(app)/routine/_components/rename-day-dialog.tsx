@@ -23,14 +23,14 @@ function RenameDayForm({
   name: string;
   onDone: () => void;
 }) {
-  const { error, formAction, pending } = useActionForm(renameDay, onDone);
+  const { error, values, formAction, pending } = useActionForm(renameDay, onDone);
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="dayId" value={dayId} />
       <Input
         name="name"
-        defaultValue={name}
+        defaultValue={values?.name ?? name}
         aria-label="Day name"
         autoComplete="off"
         maxLength={40}

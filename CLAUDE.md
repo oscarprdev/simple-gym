@@ -39,7 +39,7 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - "Today" always comes from `lib/date.ts` (`APP_TIMEZONE`, default Europe/Madrid); never `toISOString().slice(0, 10)`. Call it after `requireSession()` so the clock is not read during prerender.
 - Home (`app/(app)/`) starts or resumes today's workout per day; `/workout/[id]` logs sets. Sets list is server-driven (no client state); add/delete are server actions with `revalidatePath`.
 - History per exercise comes from one window-function query (last 3 sessions, current workout excluded).
-- Server actions import shared plumbing from `lib/actions.ts` (`ActionState`, `parseId`, `run`, `done`, `invalidRequest`, `failed`; plain module, no `"use server"`). Keep `requireSession`, parsing, `revalidatePath` and `redirect` outside `run`. Feature-specific messages stay in the feature.
+- Server actions import shared plumbing from `lib/actions.ts` (`ActionState`, `parseId`, `run`, `done`, `invalidRequest`; plain module, no `"use server"`). Keep `requireSession`, parsing, `revalidatePath` and `redirect` outside `run`. Feature-specific messages stay in the feature.
 - Forms use `hooks/use-action-form.ts` (`useActionForm`) and `components/ui/form-error.tsx` (`FormError`).
 
 ## Features

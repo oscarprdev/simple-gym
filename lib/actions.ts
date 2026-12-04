@@ -1,4 +1,8 @@
-export type ActionState = { error: string | null };
+export type ActionState = {
+  error: string | null;
+  /** Submitted text fields, echoed on error so the form can keep what was typed. */
+  values?: Record<string, string>;
+};
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -7,7 +11,6 @@ export const done: ActionState = { error: null };
 export const invalidRequest: ActionState = {
   error: "Something went wrong. Try again.",
 };
-export const failed: ActionState = invalidRequest;
 
 export function parseId(value: FormDataEntryValue | null): string | null {
   return typeof value === "string" && UUID_PATTERN.test(value) ? value : null;
@@ -24,6 +27,6 @@ export async function run(
   try {
     return (await work()) ?? done;
   } catch {
-    return failed;
+    return invalidRequest;
   }
 }
