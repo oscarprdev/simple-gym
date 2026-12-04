@@ -148,3 +148,21 @@ export const workoutSets = pgTable(
   },
   (table) => [index("workout_sets_exercise_id_idx").on(table.exerciseId)],
 );
+
+// A row means the exercise is completed in that workout; reopening deletes it.
+export const workoutExercises = pgTable(
+  "workout_exercises",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    workoutId: text("workout_id")
+      .notNull()
+      .references(() => workouts.id, { onDelete: "cascade" }),
+    exerciseId: text("exercise_id")
+      .notNull()
+      .references(() => exercises.id),
+    completedAt: timestamp("completed_at").defaultNow().notNull(),
+  },
+  (table) => [unique().on(table.workoutId, table.exerciseId)],
+);
