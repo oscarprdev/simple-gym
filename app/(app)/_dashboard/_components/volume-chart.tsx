@@ -3,6 +3,7 @@ import { formatDayMonth } from "@/lib/date";
 import { formatNumber } from "@/lib/format";
 import type { WeekBucket } from "@/lib/stats";
 import { TileLabel } from "./tile-label";
+import { CHART_AXIS_TEXT, CHART_BAR_AREA, CHART_COLUMN, CHART_GRID } from "./tile-layout";
 
 const MIN_BAR_PERCENT = 3;
 
@@ -20,13 +21,13 @@ export function VolumeChart({ weeks }: { weeks: WeekBucket[] }) {
       </div>
 
       {/* Bars are decorative; the table below carries the data for assistive tech. */}
-      <div aria-hidden className="grid grid-cols-8 gap-1.5">
+      <div aria-hidden className={CHART_GRID}>
         {weeks.map((week, index) => {
           const isCurrent = index === weeks.length - 1;
           const height = max === 0 ? 0 : Math.max(MIN_BAR_PERCENT, (week.volume / max) * 100);
           return (
-            <div key={week.weekStart} className="flex min-w-0 flex-col items-center gap-2">
-              <div className="flex h-24 w-full items-end">
+            <div key={week.weekStart} className={CHART_COLUMN}>
+              <div className={CHART_BAR_AREA}>
                 <div
                   className={
                     isCurrent
@@ -40,8 +41,8 @@ export function VolumeChart({ weeks }: { weeks: WeekBucket[] }) {
               <span
                 className={
                   isCurrent
-                    ? "text-[11px] leading-none font-medium whitespace-nowrap text-foreground"
-                    : "text-[11px] leading-none whitespace-nowrap text-muted-foreground"
+                    ? `${CHART_AXIS_TEXT} font-medium whitespace-nowrap text-foreground`
+                    : `${CHART_AXIS_TEXT} whitespace-nowrap text-muted-foreground`
                 }
               >
                 {formatDayMonth(week.weekStart)}

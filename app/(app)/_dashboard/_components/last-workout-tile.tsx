@@ -5,12 +5,13 @@ import { formatDateLabel } from "@/lib/date";
 import { formatNumber, pluralize } from "@/lib/format";
 import type { LastWorkout } from "../_queries";
 import { TileLabel } from "./tile-label";
+import { TILE_BODY, TILE_DETAIL_TEXT, TILE_HEADER, TILE_TITLE_TEXT } from "./tile-layout";
 
 export function LastWorkoutTile({ workout }: { workout: LastWorkout | null }) {
   if (!workout) {
     return (
       <BentoCard as="section" span="half" size="compact" aria-labelledby="last-label">
-        <div className="flex items-center justify-between">
+        <div className={TILE_HEADER}>
           <TileLabel id="last-label">Last workout</TileLabel>
           <Dumbbell className="size-5 text-muted-foreground" aria-hidden />
         </div>
@@ -27,16 +28,16 @@ export function LastWorkoutTile({ workout }: { workout: LastWorkout | null }) {
       aria-labelledby="last-label last-name"
       className={bentoCardVariants({ span: "half", size: "compact", interactive: true })}
     >
-      <div className="flex items-center justify-between">
+      <div className={TILE_HEADER}>
         <TileLabel id="last-label">Last workout</TileLabel>
         <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
       </div>
-      <div className="flex min-w-0 flex-col gap-1">
-        <p id="last-name" className="truncate text-xl font-semibold">
+      <div className={`min-w-0 ${TILE_BODY}`}>
+        <p id="last-name" className={`truncate ${TILE_TITLE_TEXT}`}>
           {workout.dayName}
         </p>
-        <p className="text-sm text-muted-foreground">{formatDateLabel(workout.date)}</p>
-        <p className="text-sm text-muted-foreground tabular-nums">
+        <p className={`${TILE_DETAIL_TEXT} text-muted-foreground`}>{formatDateLabel(workout.date)}</p>
+        <p className={`${TILE_DETAIL_TEXT} text-muted-foreground tabular-nums`}>
           {pluralize(workout.sets, "set")} · {formatNumber(workout.volume)} kg
         </p>
       </div>

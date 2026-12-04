@@ -1,0 +1,23 @@
+/**
+ * Calendar sizes shared with `CalendarSkeleton`. Plain module so the server
+ * skeleton and the real components import the very same strings.
+ */
+
+/** Prev/next month button (44px touch target). */
+export const MONTH_NAV_SIZE = "size-11";
+export const MONTH_TITLE_TEXT = "text-lg font-semibold";
+
+/** Month card: header, grid and legend sit 4px apart. */
+export const MONTH_CARD_GAP = "gap-1";
+/** Weekday header + week rows stack. */
+export const GRID_LAYOUT = "flex flex-col gap-1";
+/** One 7-column row (weekday header or a week). */
+export const GRID_ROW = "grid grid-cols-7 justify-items-center";
+/** A day cell: a square capped at the 44px touch target. */
+export const DAY_CELL_BOX = "aspect-square w-full max-w-11";
+
+/** "Workouts" label padding and a list row (60px: 24 + 20 text, py-2). */
+export const WORKOUT_LABEL_PADDING = "px-2 pt-2";
+export const WORKOUT_ROW_LAYOUT = "flex min-h-14 items-center justify-between gap-3 px-2 py-2";
+export const WORKOUT_NAME_TEXT = "text-base font-semibold";
+export const WORKOUT_META_TEXT = "text-sm";

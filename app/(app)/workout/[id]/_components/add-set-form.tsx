@@ -5,6 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FormError } from "@/components/ui/form-error";
 import { useAddSetForm } from "../_hooks/use-add-set-form";
+import {
+  ACTION_BUTTON_HEIGHT,
+  SET_FIELD,
+  SET_FIELD_LABEL_TEXT,
+  SET_FIELDS_ROW,
+  SET_FORM,
+  SET_INPUT_HEIGHT,
+} from "./workout-layout";
 
 export function AddSetForm({
   workoutId,
@@ -20,34 +28,34 @@ export function AddSetForm({
   const { error, values, formAction, pending } = useAddSetForm();
 
   return (
-    <form action={formAction} className="flex flex-col gap-2">
+    <form action={formAction} className={SET_FORM}>
       <input type="hidden" name="workoutId" value={workoutId} />
       <input type="hidden" name="exerciseId" value={exerciseId} />
-      <div className="flex gap-3">
-        <label className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Reps</span>
+      <div className={SET_FIELDS_ROW}>
+        <label className={SET_FIELD}>
+          <span className={`${SET_FIELD_LABEL_TEXT} text-muted-foreground`}>Reps</span>
           <Input
             name="reps"
             inputMode="numeric"
             autoComplete="off"
             defaultValue={values?.reps ?? defaultReps}
-            className="h-14 text-xl font-semibold tabular-nums"
+            className={`${SET_INPUT_HEIGHT} text-xl font-semibold tabular-nums`}
             required
           />
         </label>
-        <label className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Weight (kg)</span>
+        <label className={SET_FIELD}>
+          <span className={`${SET_FIELD_LABEL_TEXT} text-muted-foreground`}>Weight (kg)</span>
           <Input
             name="weight"
             inputMode="decimal"
             autoComplete="off"
             defaultValue={values?.weight ?? defaultWeight}
-            className="h-14 text-xl font-semibold tabular-nums"
+            className={`${SET_INPUT_HEIGHT} text-xl font-semibold tabular-nums`}
             required
           />
         </label>
       </div>
-      <Button type="submit" disabled={pending} variant="secondary" className="h-12">
+      <Button type="submit" disabled={pending} variant="secondary" className={ACTION_BUTTON_HEIGHT}>
         <Plus aria-hidden />
         Add set
       </Button>

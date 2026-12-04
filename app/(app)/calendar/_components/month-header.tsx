@@ -2,9 +2,10 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatMonthLabel } from "@/lib/calendar";
 import { cn } from "@/lib/utils";
+import { MONTH_NAV_SIZE, MONTH_TITLE_TEXT } from "./calendar-layout";
 
 const NAV_CLASS =
-  "flex size-11 items-center justify-center rounded-full text-foreground outline-none transition-[background-color,scale] duration-(--motion-press) hover:bg-field active:scale-95 focus-visible:ring-2 focus-visible:ring-ring";
+  `flex ${MONTH_NAV_SIZE} items-center justify-center rounded-full text-foreground outline-none transition-[background-color,scale] duration-(--motion-press) hover:bg-field active:scale-95 focus-visible:ring-2 focus-visible:ring-ring`;
 
 type Props = { month: string; prev: string | null; next: string | null };
 
@@ -33,7 +34,7 @@ export function MonthHeader({ month, prev, next }: Props) {
       <MonthLink month={prev} label="Previous month">
         <ChevronLeft aria-hidden="true" className="size-5" />
       </MonthLink>
-      <h2 className="text-lg font-semibold text-balance">{formatMonthLabel(month)}</h2>
+      <h2 className={`${MONTH_TITLE_TEXT} text-balance`}>{formatMonthLabel(month)}</h2>
       <MonthLink month={next} label="Next month">
         <ChevronRight aria-hidden="true" className="size-5" />
       </MonthLink>

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { FormError } from "@/components/ui/form-error";
 import { useActionForm } from "@/hooks/use-action-form";
 import { completeExercise } from "../actions";
+import { ACTION_BUTTON_HEIGHT } from "./workout-layout";
 
 export function CompleteExerciseButton({
   workoutId,
@@ -22,7 +23,7 @@ export function CompleteExerciseButton({
     <form action={formAction} className="flex flex-col gap-2">
       <input type="hidden" name="workoutId" value={workoutId} />
       <input type="hidden" name="exerciseId" value={exerciseId} />
-      <Button type="submit" disabled={disabled || pending} className="h-12">
+      <Button type="submit" disabled={disabled || pending} className={ACTION_BUTTON_HEIGHT}>
         <Check aria-hidden />
         Complete exercise
       </Button>

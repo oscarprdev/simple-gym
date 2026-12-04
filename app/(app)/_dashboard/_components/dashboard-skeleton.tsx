@@ -1,52 +1,153 @@
-import { Bento, BentoCard } from "@/components/ui/bento";
+import { Dumbbell, Flame, Target, Trophy } from "lucide-react";
+import { Bento, BentoCard, BentoLabel } from "@/components/ui/bento";
+import { PROGRESS_TRACK } from "@/components/ui/control-sizes";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
+import { TileLabel } from "./tile-label";
+import {
+  CHART_AXIS_TEXT,
+  CHART_BAR_AREA,
+  CHART_COLUMN,
+  CHART_GRID,
+  GOAL_ITEM,
+  GOAL_LIST,
+  LEGEND_CAPTION,
+  LEGEND_LIST,
+  LEGEND_ROW,
+  LEGEND_VALUE_TEXT,
+  RECORD_LIST,
+  RING_BOX,
+  ROW_PRIMARY_TEXT,
+  ROW_SECONDARY_TEXT,
+  STAT_VALUE_TEXT,
+  TILE_BODY,
+  TILE_DETAIL_TEXT,
+  TILE_HEADER,
+  TILE_TITLE_TEXT,
+} from "./tile-layout";
 
-/** Mirrors Dashboard: same tiles, spacing and heights, so nothing shifts when data lands. */
-export function DashboardSkeleton() {
+/** Weekly bars are decorative placeholders; only their count (8) and area height matter. */
+const CHART_BAR_HEIGHTS = ["h-1/3", "h-1/2", "h-2/5", "h-3/4", "h-3/5", "h-4/5", "h-1/2", "h-2/3"];
+
+/** Records and goals show up to 5 and 3 rows; 3 and 3 is the common middle. */
+const RECORD_ROWS = [0, 1, 2];
+const GOAL_ROWS = [0, 1, 2];
+
+/**
+ * The summary section as it renders in `Dashboard` (same spans, sizes, gaps,
+ * static labels and icons), without the status wrapper so `HomeSkeleton` can embed it.
+ * Text placeholders are `h-lh` blocks with the real text classes from
+ * `tile-layout.ts`, so each is exactly one line tall. Data-dependent parts use the
+ * common populated case: last workout present, 3 PRs, 3 goals. Empty states are
+ * shorter, so the tiles shrink a little when they apply.
+ */
+export function DashboardTilesSkeleton() {
   return (
-    <section
-      role="status"
-      aria-busy="true"
-      className="flex flex-col gap-3"
-    >
-      <span className="sr-only">Loading summary</span>
-      <Skeleton className="h-5 w-20" />
+    <section className="flex flex-col gap-3">
+      <BentoLabel>Summary</BentoLabel>
       <Bento>
         <BentoCard as="div">
-          <Skeleton className="h-5 w-24" />
+          <TileLabel>This week</TileLabel>
           <div className="flex items-center gap-5">
-            <Skeleton className="size-32 shrink-0 rounded-full" />
-            <div className="flex flex-1 flex-col gap-3">
+            <Skeleton className={cn(RING_BOX, "rounded-full")} />
+            <div className={LEGEND_LIST}>
               {[0, 1, 2].map((key) => (
-                <div key={key} className="flex flex-col gap-1">
-                  <Skeleton className="h-6 w-16" />
-                  <Skeleton className="h-4 w-24" />
+                <div key={key} className={LEGEND_ROW}>
+                  <Skeleton className={cn("h-lh w-16", LEGEND_VALUE_TEXT)} />
+                  <Skeleton className={cn("h-lh w-24", LEGEND_CAPTION)} />
                 </div>
               ))}
             </div>
           </div>
         </BentoCard>
-        {[0, 1].map((key) => (
-          <BentoCard key={key} span="half" size="compact">
-            <Skeleton className="h-5 w-20" />
-            <div className="flex flex-col gap-1">
-              <Skeleton className="h-7 w-20" />
-              <Skeleton className="h-5 w-24" />
-              <Skeleton className="h-5 w-16" />
-            </div>
-          </BentoCard>
-        ))}
-        <BentoCard size="compact">
-          <Skeleton className="h-5 w-32" />
-          <Skeleton className="h-[calc(6rem+1.25rem)] w-full" />
+
+        <BentoCard as="div" span="half" size="compact">
+          <div className={TILE_HEADER}>
+            <TileLabel>Streak</TileLabel>
+            <Flame className="size-5 text-muted-foreground" aria-hidden />
+          </div>
+          <div className={TILE_BODY}>
+            <Skeleton className={cn("h-lh w-16", STAT_VALUE_TEXT)} />
+            <Skeleton className={cn("h-lh w-24", TILE_DETAIL_TEXT)} />
+          </div>
         </BentoCard>
-        {[0, 1].map((key) => (
-          <BentoCard key={key} span="stack" size="compact">
-            <Skeleton className="h-5 w-24" />
-            <Skeleton className="h-16 w-full" />
-          </BentoCard>
-        ))}
+
+        <BentoCard as="div" span="half" size="compact">
+          <div className={TILE_HEADER}>
+            <TileLabel>Last workout</TileLabel>
+            <Dumbbell className="size-5 text-muted-foreground" aria-hidden />
+          </div>
+          <div className={TILE_BODY}>
+            <Skeleton className={cn("h-lh w-3/4", TILE_TITLE_TEXT)} />
+            <Skeleton className={cn("h-lh w-1/2", TILE_DETAIL_TEXT)} />
+            <Skeleton className={cn("h-lh w-2/3", TILE_DETAIL_TEXT)} />
+          </div>
+        </BentoCard>
+
+        <BentoCard as="div" size="compact">
+          <div className="flex items-baseline justify-between gap-3">
+            <TileLabel>Weekly volume</TileLabel>
+            <Skeleton className="h-lh w-24 text-sm" />
+          </div>
+          <div aria-hidden className={CHART_GRID}>
+            {CHART_BAR_HEIGHTS.map((height, index) => (
+              <div key={index} className={CHART_COLUMN}>
+                <div className={CHART_BAR_AREA}>
+                  <Skeleton className={cn("w-full rounded-md", height)} />
+                </div>
+                <Skeleton className={cn("h-lh w-full", CHART_AXIS_TEXT)} />
+              </div>
+            ))}
+          </div>
+        </BentoCard>
+
+        <BentoCard as="div" span="stack" size="compact">
+          <div className={TILE_HEADER}>
+            <TileLabel>Recent PRs</TileLabel>
+            <Trophy className="size-5 text-muted-foreground" aria-hidden />
+          </div>
+          <div className={RECORD_LIST}>
+            {RECORD_ROWS.map((key) => (
+              <div key={key} className="flex items-baseline justify-between gap-3">
+                <div className="flex min-w-0 flex-col">
+                  <Skeleton className={cn("h-lh w-32", ROW_PRIMARY_TEXT)} />
+                  <Skeleton className={cn("h-lh w-16", ROW_SECONDARY_TEXT)} />
+                </div>
+                <Skeleton className="h-lh w-14 shrink-0 text-base" />
+              </div>
+            ))}
+          </div>
+        </BentoCard>
+
+        <BentoCard as="div" span="stack" size="compact">
+          <div className={TILE_HEADER}>
+            <TileLabel>Next goals</TileLabel>
+            <Target className="size-5 text-muted-foreground" aria-hidden />
+          </div>
+          <div className={GOAL_LIST}>
+            {GOAL_ROWS.map((key) => (
+              <div key={key} className={GOAL_ITEM}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <Skeleton className={cn("h-lh w-32", ROW_PRIMARY_TEXT)} />
+                  <Skeleton className={cn("h-lh w-20 shrink-0", ROW_SECONDARY_TEXT)} />
+                </div>
+                <Skeleton className={PROGRESS_TRACK} />
+                <Skeleton className={cn("h-lh w-40", ROW_SECONDARY_TEXT)} />
+              </div>
+            ))}
+          </div>
+        </BentoCard>
       </Bento>
     </section>
+  );
+}
+
+/** Suspense fallback for the summary on Home (the route-level `loading.tsx` embeds the tiles directly). */
+export function DashboardSkeleton() {
+  return (
+    <div role="status" aria-busy="true">
+      <span className="sr-only">Loading summary</span>
+      <DashboardTilesSkeleton />
+    </div>
   );
 }

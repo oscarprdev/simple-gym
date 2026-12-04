@@ -6,13 +6,18 @@ import { Input } from "@/components/ui/input";
 import { addDay } from "../actions";
 import { useActionForm } from "@/hooks/use-action-form";
 import { FormError } from "@/components/ui/form-error";
+import {
+  ADD_DAY_BUTTON_HEIGHT,
+  ADD_DAY_FORM,
+  ADD_DAY_ROW,
+} from "./routine-layout";
 
 export function AddDayForm() {
   const { error, values, formAction, pending } = useActionForm(addDay);
 
   return (
-    <form action={formAction} className="flex flex-col gap-2">
-      <div className="flex gap-3">
+    <form action={formAction} className={ADD_DAY_FORM}>
+      <div className={ADD_DAY_ROW}>
         <Input
           name="name"
           defaultValue={values?.name}
@@ -22,7 +27,7 @@ export function AddDayForm() {
           maxLength={40}
           required
         />
-        <Button type="submit" disabled={pending} className="h-12 shrink-0">
+        <Button type="submit" disabled={pending} className={`${ADD_DAY_BUTTON_HEIGHT} shrink-0`}>
           <Plus aria-hidden />
           Add day
         </Button>

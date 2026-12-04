@@ -4,6 +4,12 @@ import type { CatalogGroup, RoutineDay } from "../_types";
 import { DeleteDayDialog } from "./delete-day-dialog";
 import { ExercisePickerDialog } from "./exercise-picker-dialog";
 import { RenameDayDialog } from "./rename-day-dialog";
+import {
+  DAY_COUNT_TEXT,
+  DAY_NAME_TEXT,
+  DAY_SUMMARY_LAYOUT,
+  DAY_SUMMARY_TEXT,
+} from "./routine-layout";
 import { SortableExerciseList } from "./sortable-exercise-list";
 
 /**
@@ -25,10 +31,10 @@ export function DayCard({
   return (
     <BentoCard as="li" span="stack" className="p-0">
       <details open={defaultOpen} className="group">
-        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-card p-5 outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-          <span className="flex min-w-0 flex-col gap-1">
-            <h2 className="truncate text-xl font-semibold">{day.name}</h2>
-            <span className="text-sm text-muted-foreground tabular-nums">
+        <summary className={`${DAY_SUMMARY_LAYOUT} cursor-pointer list-none rounded-card outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden`}>
+          <span className={DAY_SUMMARY_TEXT}>
+            <h2 className={`truncate ${DAY_NAME_TEXT}`}>{day.name}</h2>
+            <span className={`${DAY_COUNT_TEXT} text-muted-foreground tabular-nums`}>
               {count === 1 ? "1 exercise" : `${count} exercises`}
             </span>
           </span>

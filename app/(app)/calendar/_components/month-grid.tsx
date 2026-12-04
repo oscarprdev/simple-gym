@@ -3,13 +3,13 @@ import { formatDateLabel } from "@/lib/date";
 import { formatMonthLabel, type CalendarWeek } from "@/lib/calendar";
 import { cn } from "@/lib/utils";
 import type { MonthWorkout } from "../_types";
+import { DAY_CELL_BOX, GRID_LAYOUT, GRID_ROW } from "./calendar-layout";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 // Today is a subtle filled circle; when it is also trained the solid circle gets a dot beneath.
 const TODAY_DOT =
   "after:absolute after:bottom-1.5 after:size-1 after:rounded-full after:bg-current";
-const DAY_CLASS =
-  "relative flex aspect-square w-full max-w-11 items-center justify-center rounded-full text-sm tabular-nums outline-none";
+const DAY_CLASS = `relative flex ${DAY_CELL_BOX} items-center justify-center rounded-full text-sm tabular-nums outline-none`;
 
 type Props = {
   month: string;
@@ -32,24 +32,14 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
     <div
       role="table"
       aria-label={formatMonthLabel(month)}
-      className="flex flex-col gap-1"
+      className={GRID_LAYOUT}
     >
-      <div role="row" className="grid grid-cols-7 justify-items-center">
-        {WEEKDAYS.map((weekday) => (
-          <div
-            key={weekday}
-            role="columnheader"
-            className="flex h-8 items-center text-xs font-medium text-muted-foreground"
-          >
-            {weekday}
-          </div>
-        ))}
-      </div>
+      <WeekdayRow />
       {weeks.map((week, index) => (
         <div
           key={index}
           role="row"
-          className="grid grid-cols-7 justify-items-center"
+          className={GRID_ROW}
         >
           {week.map((cell, slot) => {
             if (!cell)
@@ -57,7 +47,7 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
                 <div
                   key={slot}
                   aria-hidden
-                  className="aspect-square w-full max-w-11"
+                  className={DAY_CELL_BOX}
                 />
               );
             const workoutId = firstByDate.get(cell.date);
@@ -98,6 +88,23 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
               </div>
             );
           })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Weekday header row; static, so the skeleton renders it as is. */
+export function WeekdayRow() {
+  return (
+    <div role="row" className={GRID_ROW}>
+      {WEEKDAYS.map((weekday) => (
+        <div
+          key={weekday}
+          role="columnheader"
+          className="flex h-8 items-center text-xs font-medium text-muted-foreground"
+        >
+          {weekday}
         </div>
       ))}
     </div>

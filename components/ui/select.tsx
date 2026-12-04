@@ -1,6 +1,7 @@
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SELECT_TRIGGER_MIN_HEIGHT } from "./control-sizes";
 
 const Select = SelectPrimitive.Root;
 
@@ -14,7 +15,7 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        "flex min-h-11 w-full min-w-0 items-center justify-between gap-2 rounded-xl bg-field px-4 text-base text-foreground outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+        `flex ${SELECT_TRIGGER_MIN_HEIGHT} w-full min-w-0 items-center justify-between gap-2 rounded-xl bg-field px-4 text-base text-foreground outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50`,
         className,
       )}
       {...props}

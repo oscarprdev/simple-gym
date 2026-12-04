@@ -15,6 +15,7 @@ import { useActionForm } from "@/hooks/use-action-form";
 import type { HomeDay } from "../_queries";
 import { startWorkout } from "../actions";
 import { DayOption } from "./day-option";
+import { START_FORM_LAYOUT } from "./today-card-layout";
 
 /** Day selector + start button. The select is uncontrolled and submits through its hidden `dayId` field. */
 export function StartDayForm({
@@ -33,7 +34,7 @@ export function StartDayForm({
   }));
 
   return (
-    <form action={formAction} className="flex flex-col gap-3">
+    <form action={formAction} className={START_FORM_LAYOUT}>
       <Select name="dayId" defaultValue={defaultDayId} items={items}>
         <SelectTrigger aria-label="Day to train">
           <SelectValue />

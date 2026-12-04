@@ -1,28 +1,36 @@
 import { formatDateLabel } from "@/lib/date";
 import type { PastSession } from "../_types";
 import { formatSet } from "../_utils";
+import {
+  EMPTY_LINE_TEXT,
+  HISTORY_DATE_TEXT,
+  HISTORY_LABEL_TEXT,
+  HISTORY_SECTION,
+  HISTORY_SESSION,
+  HISTORY_SETS_TEXT,
+} from "./workout-layout";
 
 export function PreviousSessions({ sessions }: { sessions: PastSession[] }) {
   if (sessions.length === 0) {
     return (
-      <p className="text-sm text-muted-foreground">
+      <p className={`${EMPTY_LINE_TEXT} text-muted-foreground`}>
         First time — no history yet
       </p>
     );
   }
 
   return (
-    <section aria-label="Last sessions" className="flex flex-col gap-3">
-      <h3 className="text-sm font-medium text-muted-foreground">
+    <section aria-label="Last sessions" className={HISTORY_SECTION}>
+      <h3 className={`${HISTORY_LABEL_TEXT} text-muted-foreground`}>
         Last sessions
       </h3>
-      <ul className="flex flex-col gap-3">
+      <ul className={HISTORY_SECTION}>
         {sessions.map((session) => (
-          <li key={session.workoutId} className="flex flex-col gap-1">
-            <span className="text-xs text-muted-foreground tabular-nums">
+          <li key={session.workoutId} className={HISTORY_SESSION}>
+            <span className={`${HISTORY_DATE_TEXT} text-muted-foreground tabular-nums`}>
               {formatDateLabel(session.date)}
             </span>
-            <span className="text-base text-pretty tabular-nums">
+            <span className={`${HISTORY_SETS_TEXT} text-pretty tabular-nums`}>
               {session.sets.map(formatSet).join("  ·  ")}
             </span>
           </li>

@@ -1,6 +1,7 @@
 import type { LoggedSet } from "../_types";
 import { formatSet } from "../_utils";
 import { DeleteSetButton } from "./delete-set-button";
+import { EMPTY_LINE_TEXT } from "./workout-layout";
 
 export function LoggedSets({
   workoutId,
@@ -12,7 +13,7 @@ export function LoggedSets({
   exerciseName: string;
 }) {
   if (sets.length === 0) {
-    return <p className="text-sm text-muted-foreground">No sets logged yet</p>;
+    return <p className={`${EMPTY_LINE_TEXT} text-muted-foreground`}>No sets logged yet</p>;
   }
 
   return (

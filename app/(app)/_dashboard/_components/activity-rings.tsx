@@ -3,6 +3,13 @@ import { Ring } from "@/components/ui/ring";
 import { formatNumber } from "@/lib/format";
 import type { DashboardData } from "../_queries";
 import { TileLabel } from "./tile-label";
+import {
+  LEGEND_CAPTION,
+  LEGEND_LIST,
+  LEGEND_ROW,
+  LEGEND_VALUE_TEXT,
+  RING_BOX,
+} from "./tile-layout";
 
 type Rings = DashboardData["rings"];
 
@@ -48,7 +55,7 @@ export function ActivityRings({ rings }: { rings: Rings }) {
           role="img"
           aria-label={describeRings(rings)}
           viewBox={`0 0 ${SIZE} ${SIZE}`}
-          className="size-32 shrink-0"
+          className={RING_BOX}
         >
           {RINGS.map((ring, index) => (
             <Ring
@@ -63,7 +70,7 @@ export function ActivityRings({ rings }: { rings: Rings }) {
           ))}
         </svg>
 
-        <dl className="flex min-w-0 flex-1 flex-col gap-3">
+        <dl className={LEGEND_LIST}>
           <LegendRow
             dot={RINGS[0].dot}
             label="Sessions"
@@ -93,12 +100,12 @@ export function ActivityRings({ rings }: { rings: Rings }) {
 
 function LegendRow({ dot, label, value }: { dot: string; label: string; value: string }) {
   return (
-    <div className="flex flex-col">
-      <dd className="order-1 flex items-center gap-2 text-2xl leading-none font-semibold tabular-nums">
+    <div className={LEGEND_ROW}>
+      <dd className={`order-1 flex items-center gap-2 ${LEGEND_VALUE_TEXT} tabular-nums`}>
         <span aria-hidden className={`size-2 shrink-0 rounded-full ${dot}`} />
         {value}
       </dd>
-      <dt className="order-2 mt-1 text-xs text-pretty text-muted-foreground">{label}</dt>
+      <dt className={`order-2 ${LEGEND_CAPTION} text-pretty text-muted-foreground`}>{label}</dt>
     </div>
   );
 }

@@ -5,6 +5,7 @@ import type { Goal, LiftStats } from "../_types";
 import { getGoalProgress } from "../_utils";
 import { GoalDialog } from "./goal-dialog";
 import { ProgressBar } from "@/components/ui/progress-bar";
+import { GOAL_ROW_LAYOUT } from "./workout-layout";
 
 const triggerClass =
   "w-full cursor-pointer rounded-xl text-left transition-[scale] duration-(--motion-press) outline-none active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-ring";
@@ -69,7 +70,7 @@ export function GoalRow({
       {...dialog}
       triggerClassName={cn(
         triggerClass,
-        "flex min-h-11 flex-col justify-center gap-1.5 py-1",
+        GOAL_ROW_LAYOUT,
       )}
       triggerLabel={`Goal ${target}. ${progress.reached ? status : `${status}, ${detail}`}. Edit goal`}
     >

@@ -1,41 +1,73 @@
-import { Bento, BentoCard } from "@/components/ui/bento";
+import { ChevronRight } from "lucide-react";
+import { Bento, BentoCard, BentoLabel } from "@/components/ui/bento";
 import { Page, PageHeader } from "@/components/ui/page";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
+import {
+  DAY_CELL_BOX,
+  GRID_LAYOUT,
+  GRID_ROW,
+  MONTH_CARD_GAP,
+  MONTH_NAV_SIZE,
+  MONTH_TITLE_TEXT,
+  WORKOUT_LABEL_PADDING,
+  WORKOUT_META_TEXT,
+  WORKOUT_NAME_TEXT,
+  WORKOUT_ROW_LAYOUT,
+} from "./calendar-layout";
+import { MonthLegend, WeekdayRow } from "./month-grid";
 
+/** Most months span 5 Monday-first weeks (some 4 or 6); the real grid adjusts by one row at most. */
+const WEEKS = [0, 1, 2, 3, 4];
+const DAYS = [0, 1, 2, 3, 4, 5, 6];
+/** The month list holds one row per workout; three fills the first screen. */
+const ROWS = [0, 1, 2];
+
+/**
+ * Mirrors the calendar page: month card (header 44px, weekday row and week rows
+ * of 44px cells, legend) and the workouts card (label + 60px rows). The weekday
+ * row and the legend are the real static components.
+ */
 export function CalendarSkeleton() {
   return (
     <Page role="status" aria-busy="true">
       <span className="sr-only">Loading</span>
       <PageHeader title="Calendar" />
       <Bento>
-        <BentoCard as="section" span="stack" size="compact" className="gap-1">
-          <div className="flex h-11 items-center justify-between">
-            <Skeleton className="size-11 rounded-full" />
-            <Skeleton className="h-7 w-32" />
-            <Skeleton className="size-11 rounded-full" />
+        <BentoCard as="div" span="stack" size="compact" className={MONTH_CARD_GAP}>
+          <div className="flex items-center justify-between">
+            <Skeleton className={cn(MONTH_NAV_SIZE, "rounded-full")} />
+            <Skeleton className={cn("h-lh w-32", MONTH_TITLE_TEXT)} />
+            <Skeleton className={cn(MONTH_NAV_SIZE, "rounded-full")} />
           </div>
-          <div className="flex flex-col gap-1">
-            <Skeleton className="h-8" />
-            {[0, 1, 2, 3, 4].map((week) => (
-              <div key={week} className="grid grid-cols-7 justify-items-center">
-                {[0, 1, 2, 3, 4, 5, 6].map((day) => (
-                  <Skeleton
-                    key={day}
-                    className="aspect-square w-full max-w-11 rounded-full"
-                  />
+          <div className={GRID_LAYOUT}>
+            <WeekdayRow />
+            {WEEKS.map((week) => (
+              <div key={week} className={GRID_ROW}>
+                {DAYS.map((day) => (
+                  <Skeleton key={day} className={cn(DAY_CELL_BOX, "rounded-full")} />
                 ))}
               </div>
             ))}
           </div>
-          <div className="flex justify-center pt-2">
-            <Skeleton className="h-4 w-32" />
-          </div>
+          <MonthLegend />
         </BentoCard>
-        <BentoCard as="section" span="stack" size="compact">
-          <Skeleton className="mx-2 mt-2 h-5 w-20" />
-          {[0, 1, 2].map((key) => (
-            <Skeleton key={key} className="h-14 rounded-xl" />
-          ))}
+        <BentoCard as="div" span="stack" size="compact">
+          <BentoLabel className={WORKOUT_LABEL_PADDING}>Workouts</BentoLabel>
+          <div className="flex flex-col">
+            {ROWS.map((key) => (
+              <div key={key} className={WORKOUT_ROW_LAYOUT}>
+                <div className="flex min-w-0 flex-col">
+                  <Skeleton className={cn("h-lh w-32", WORKOUT_NAME_TEXT)} />
+                  <Skeleton className={cn("h-lh w-24", WORKOUT_META_TEXT)} />
+                </div>
+                <span className="flex shrink-0 items-center gap-1">
+                  <Skeleton className={cn("h-lh w-12", WORKOUT_META_TEXT)} />
+                  <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+                </span>
+              </div>
+            ))}
+          </div>
         </BentoCard>
       </Bento>
     </Page>

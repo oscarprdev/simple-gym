@@ -6,6 +6,7 @@ import { CompleteExerciseButton } from "./complete-exercise-button";
 import { GoalRow } from "./goal-row";
 import { LoggedSets } from "./logged-sets";
 import { PrBadge } from "./pr-badge";
+import { ACTIONS_STACK, TILE_TITLE_TEXT } from "./workout-layout";
 import { PreviousSessions } from "./previous-sessions";
 
 export function ExerciseTile({
@@ -20,7 +21,7 @@ export function ExerciseTile({
   return (
     <BentoCard as="li" span="stack">
       <div className="flex flex-col items-start gap-2">
-        <h2 className="text-xl font-semibold text-pretty">{exercise.name}</h2>
+        <h2 className={`${TILE_TITLE_TEXT} text-pretty`}>{exercise.name}</h2>
         {isNewPr(exercise.sets, exercise.stats.previousHeaviest) ? <PrBadge /> : null}
       </div>
       <GoalRow
@@ -36,7 +37,7 @@ export function ExerciseTile({
         sets={exercise.sets}
         exerciseName={exercise.name}
       />
-      <div className="flex flex-col gap-3">
+      <div className={ACTIONS_STACK}>
         <AddSetForm
           // Remount after each add/delete so defaultValue reflects the new suggestion.
           key={exercise.sets.length}

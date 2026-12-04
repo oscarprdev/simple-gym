@@ -1,0 +1,35 @@
+/**
+ * Workout screen sizes shared with `WorkoutSkeleton`. Plain module so the server
+ * skeleton can import strings that client files (AddSetForm...) also use.
+ * Each constant must be used by both a real component and the skeleton.
+ */
+
+/** Sticky header: safe-area top, bleeds to the page edges, 126px + inset. */
+export const WORKOUT_HEADER_LAYOUT =
+  "sticky top-0 z-20 -mx-4 -mt-2 flex flex-col gap-3 bg-background px-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-3 md:-mx-6 md:px-6";
+export const HEADER_ROW = "flex items-start justify-between gap-3";
+export const HEADER_TEXT = "flex min-w-0 flex-col gap-1";
+export const HEADER_DATE_TEXT = "flex items-center gap-2 text-sm";
+export const PROGRESS_ROOT = "flex flex-col gap-2";
+export const PROGRESS_LABEL_TEXT = "text-sm font-medium";
+
+/** Exercise tile pieces, top to bottom. */
+export const TILE_TITLE_TEXT = "text-xl font-semibold";
+/** Goal row with a goal: 70px (one-line detail) to 90px (two lines). */
+export const GOAL_ROW_LAYOUT = "flex min-h-11 flex-col justify-center gap-1.5 py-1";
+/** One-line empty states ("First time — no history yet", "No sets logged yet"). */
+export const EMPTY_LINE_TEXT = "text-sm";
+export const HISTORY_SECTION = "flex flex-col gap-3";
+export const HISTORY_SESSION = "flex flex-col gap-1";
+export const HISTORY_LABEL_TEXT = "text-sm font-medium";
+export const HISTORY_DATE_TEXT = "text-xs";
+export const HISTORY_SETS_TEXT = "text-base";
+
+/** Bottom of the tile: add-set form (160px) stacked over Complete exercise (48px). */
+export const ACTIONS_STACK = "flex flex-col gap-3";
+export const SET_FORM = "flex flex-col gap-2";
+export const SET_FIELDS_ROW = "flex gap-3";
+export const SET_FIELD = "flex min-w-0 flex-1 flex-col gap-1";
+export const SET_FIELD_LABEL_TEXT = "text-xs";
+export const SET_INPUT_HEIGHT = "h-14";
+export const ACTION_BUTTON_HEIGHT = "h-12";
