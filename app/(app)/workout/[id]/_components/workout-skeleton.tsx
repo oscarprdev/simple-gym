@@ -23,6 +23,7 @@ export function WorkoutSkeleton() {
         {[0, 1].map((key) => (
           <BentoCard as="li" key={key} span="stack">
             <Skeleton className="h-7 w-1/2" />
+            <Skeleton className="h-11 w-2/3" />
             <Skeleton className="h-5 w-40" />
             <Skeleton className="h-5 w-32" />
             <div className="flex flex-col gap-3">

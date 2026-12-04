@@ -1,9 +1,11 @@
 import { BentoCard } from "@/components/ui/bento";
 import type { WorkoutExercise } from "../_types";
-import { getSuggestion } from "../_utils";
+import { getSuggestion, isNewPr } from "../_utils";
 import { AddSetForm } from "./add-set-form";
 import { CompleteExerciseButton } from "./complete-exercise-button";
+import { GoalRow } from "./goal-row";
 import { LoggedSets } from "./logged-sets";
+import { PrBadge } from "./pr-badge";
 import { PreviousSessions } from "./previous-sessions";
 
 export function ExerciseTile({
@@ -17,7 +19,17 @@ export function ExerciseTile({
 
   return (
     <BentoCard as="li" span="stack">
-      <h2 className="text-xl font-semibold text-pretty">{exercise.name}</h2>
+      <div className="flex flex-col items-start gap-2">
+        <h2 className="text-xl font-semibold text-pretty">{exercise.name}</h2>
+        {isNewPr(exercise.sets, exercise.stats.previousHeaviest) ? <PrBadge /> : null}
+      </div>
+      <GoalRow
+        workoutId={workoutId}
+        exerciseId={exercise.exerciseId}
+        exerciseName={exercise.name}
+        goal={exercise.goal}
+        stats={exercise.stats}
+      />
       <PreviousSessions sessions={exercise.history} />
       <LoggedSets
         workoutId={workoutId}

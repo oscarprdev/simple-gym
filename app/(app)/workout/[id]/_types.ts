@@ -8,6 +8,19 @@ export type PastSession = {
   sets: PastSet[];
 };
 
+/** Target weight (kg) x target reps for one exercise. */
+export type Goal = { weight: number; reps: number };
+
+/** Lifetime weights (kg) for one exercise, used to derive goal progress and PRs. */
+export type LiftStats = {
+  /** Heaviest weight with reps >= goal reps, all history including this workout. */
+  qualifying: number | null;
+  /** Heaviest weight at any reps, all history including this workout. */
+  heaviest: number | null;
+  /** Heaviest weight ever, excluding this workout. */
+  previousHeaviest: number | null;
+};
+
 export type WorkoutExercise = {
   exerciseId: string;
   name: string;
@@ -16,6 +29,8 @@ export type WorkoutExercise = {
   history: PastSession[];
   /** Completion time (epoch ms); null while the exercise is pending. */
   completedAt: number | null;
+  goal: Goal | null;
+  stats: LiftStats;
 };
 
 export type WorkoutDetail = {

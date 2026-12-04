@@ -1,4 +1,11 @@
-import type { LoggedSet, PastSession, PastSet, WorkoutExercise } from "./_types";
+import type {
+  Goal,
+  LiftStats,
+  LoggedSet,
+  PastSession,
+  PastSet,
+  WorkoutExercise,
+} from "./_types";
 
 export function formatSet({ reps, weight }: PastSet): string {
   return weight === 0 ? `${reps} reps` : `${reps} × ${weight} kg`;
@@ -46,4 +53,41 @@ export function getTotals(exercises: WorkoutExercise[]) {
     sets: sets.length,
     volume: Math.round(sets.reduce((sum, s) => sum + s.reps * s.weight, 0)),
   };
+}
+
+export type GoalProgress = {
+  /** Best weight so far (kg), or null when nothing is logged yet. */
+  best: number | null;
+  /** True when `best` was lifted for at least the goal reps. */
+  repsReached: boolean;
+  /** 0..1, best / target weight. */
+  fraction: number;
+  /** Whole percent; never 100 until the goal is actually reached. */
+  percent: number;
+  /** Weight left to the target (kg, 2 decimals), 0 when none. */
+  remaining: number;
+  reached: boolean;
+};
+
+/**
+ * Progress is derived, never stored: best = heaviest weight lifted for at
+ * least the goal reps (all history); without one, fall back to the heaviest
+ * weight at any reps. Reached = a set with weight >= target and reps >= target.
+ */
+export function getGoalProgress(goal: Goal, stats: LiftStats): GoalProgress {
+  const repsReached = stats.qualifying !== null;
+  const best = stats.qualifying ?? stats.heaviest;
+  const reached = stats.qualifying !== null && stats.qualifying >= goal.weight;
+  const fraction = best === null ? 0 : Math.min(1, best / goal.weight);
+  const percent = reached ? 100 : Math.min(99, Math.round(fraction * 100));
+  const remaining =
+    best === null ? goal.weight : Math.max(0, Math.round((goal.weight - best) * 100) / 100);
+  return { best, repsReached, fraction, percent, remaining, reached };
+}
+
+/** Today's heaviest set beats the previous heaviest ever (needs some history). */
+export function isNewPr(sets: LoggedSet[], previousHeaviest: number | null): boolean {
+  if (previousHeaviest === null) return false;
+  const today = Math.max(0, ...sets.map((set) => set.weight));
+  return today > previousHeaviest;
 }

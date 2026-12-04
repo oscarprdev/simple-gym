@@ -9,6 +9,7 @@ import {
 import type { WorkoutExercise } from "../_types";
 import { getSuggestion } from "../_utils";
 import { AddSetForm } from "./add-set-form";
+import { GoalRow } from "./goal-row";
 import { EditSetRow } from "./edit-set-row";
 import { ReopenExerciseButton } from "./reopen-exercise-button";
 
@@ -55,6 +56,13 @@ export function ExerciseSheet({
             </ol>
           )}
         </section>
+        <GoalRow
+          workoutId={workoutId}
+          exerciseId={exercise.exerciseId}
+          exerciseName={exercise.name}
+          goal={exercise.goal}
+          stats={exercise.stats}
+        />
         <AddSetForm
           key={exercise.sets.length}
           workoutId={workoutId}

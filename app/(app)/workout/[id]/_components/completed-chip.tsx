@@ -1,7 +1,7 @@
-import { Check } from "lucide-react";
+import { Check, TrendingUp } from "lucide-react";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import type { WorkoutExercise } from "../_types";
-import { summarizeSets } from "../_utils";
+import { isNewPr, summarizeSets } from "../_utils";
 import { ExerciseSheet } from "./exercise-sheet";
 
 export function CompletedChip({
@@ -20,6 +20,12 @@ export function CompletedChip({
           <span className="shrink-0 text-muted-foreground tabular-nums">
             {summarizeSets(exercise.sets)}
           </span>
+          {isNewPr(exercise.sets, exercise.stats.previousHeaviest) ? (
+            <>
+              <TrendingUp className="size-5 shrink-0" aria-hidden />
+              <span className="sr-only">New PR</span>
+            </>
+          ) : null}
         </DialogTrigger>
         <ExerciseSheet workoutId={workoutId} exercise={exercise} />
       </Dialog>

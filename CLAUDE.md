@@ -66,6 +66,14 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - Pending tiles stay compact: no history or no sets render a single muted line instead of a headed section.
 - Chip opens `ExerciseSheet` (bottom sheet): edit/delete sets, add set, reopen. It renders from server props, so it stays in sync after each action's `revalidatePath`; no client state.
 
+## Goals
+
+- Table `exercise_goals` (one per exercise, unique + cascade on `exercise_id`, `target_weight` numeric(6,2), `target_reps`). `setGoal` (upsert) / `clearGoal` live in `workout/[id]/goal-actions.ts`, revalidate `/workout/[id]` and `/`.
+- Progress is derived, never stored (`getGoalProgress` in `_utils.ts`): best = heaviest weight lifted with reps >= target reps across all history (including today); no such set falls back to the heaviest weight at any reps ("reps not reached yet"). Progress = min(1, best / target weight); percent caps at 99 until reached.
+- Reached = a set with weight >= target weight AND reps >= target reps: Trophy icon + "Goal reached", row invites a new goal.
+- New PR = today's heaviest set > heaviest ever excluding this workout (needs some prior history; `isNewPr`). Badge on the tile, icon on the completed chip.
+- `getGoalsAndStats` runs ONE aggregate query (exercises left join goals and sets, FILTER clauses) in the `getWorkoutDetail` batch. `GoalRow` opens `GoalDialog` (pending tile and completed edit sheet).
+
 ## Calendar
 
 - `/calendar` is a server page with no client state; month comes from `?month=YYYY-MM`, validated by `resolveMonth` in `lib/calendar.ts` (falls back to the current month; max 60 months back, never future). Prev/next are plain `Link`s.
@@ -82,3 +90,4 @@ Update this list when a slice ships.
 - [x] Workout logging with previous sessions per exercise
 - [x] Calendar of trained days (`/calendar?month=YYYY-MM`)
 - [x] Workout session UX (complete exercise, completed strip, edit sheet)
+- [x] Exercise goals (target weight x reps, progress, new PR badge)
