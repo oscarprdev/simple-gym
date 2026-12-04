@@ -3,8 +3,8 @@ import { BentoCard } from "@/components/ui/bento";
 import type { CatalogGroup, RoutineDay } from "../_types";
 import { DeleteDayDialog } from "./delete-day-dialog";
 import { ExercisePickerDialog } from "./exercise-picker-dialog";
-import { RemoveExerciseButton } from "./remove-exercise-button";
 import { RenameDayDialog } from "./rename-day-dialog";
+import { SortableExerciseList } from "./sortable-exercise-list";
 
 /**
  * Collapsible day tile built on native `<details>` (no JS state). Collapsed it
@@ -44,25 +44,7 @@ export function DayCard({
               No exercises yet.
             </p>
           ) : (
-            <ul className="flex flex-col gap-1">
-              {day.exercises.map((exercise) => (
-                // A left-side drag handle will slot in before the name.
-                <li
-                  key={exercise.entryId}
-                  className="flex min-h-12 items-center justify-between gap-2 py-1"
-                >
-                  <span className="min-w-0 text-base leading-snug text-pretty">
-                    {exercise.name}
-                  </span>
-                  <span className="-mr-2 shrink-0">
-                    <RemoveExerciseButton
-                      entryId={exercise.entryId}
-                      name={exercise.name}
-                    />
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <SortableExerciseList dayId={day.id} exercises={day.exercises} />
           )}
           <div className="flex items-center gap-1">
             <div className="flex-1 [&>button]:w-full">

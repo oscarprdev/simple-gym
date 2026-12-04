@@ -1,0 +1,143 @@
+"use client";
+
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type Announcements,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { GripVertical } from "lucide-react";
+import { FormError } from "@/components/ui/form-error";
+import { cn } from "@/lib/utils";
+import { useReorderExercises } from "../_hooks/use-reorder-exercises";
+import type { RoutineExercise } from "../_types";
+import { RemoveExerciseButton } from "./remove-exercise-button";
+
+const screenReaderInstructions = {
+  draggable:
+    "To pick up an exercise, press space or enter. Use the up and down arrow keys to move it, then press space or enter to drop it. Press escape to cancel.",
+};
+
+export function SortableExerciseList({
+  dayId,
+  exercises,
+}: {
+  dayId: string;
+  exercises: RoutineExercise[];
+}) {
+  const { ordered, move, pending, error } = useReorderExercises(
+    dayId,
+    exercises,
+  );
+  const sensors = useSensors(
+    // Listeners live on the handle only, so scrolling elsewhere still works.
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
+  );
+
+  const nameOf = (id: string | number) =>
+    ordered.find((item) => item.entryId === id)?.name ?? "exercise";
+  const positionOf = (id: string | number) =>
+    ordered.findIndex((item) => item.entryId === id) + 1;
+  const announcements: Announcements = {
+    onDragStart: ({ active }) =>
+      `Picked up ${nameOf(active.id)}. Position ${positionOf(active.id)} of ${ordered.length}.`,
+    onDragOver: ({ active, over }) =>
+      over
+        ? `${nameOf(active.id)} moved to position ${positionOf(over.id)} of ${ordered.length}.`
+        : undefined,
+    onDragEnd: ({ active, over }) =>
+      over
+        ? `Dropped ${nameOf(active.id)} at position ${positionOf(over.id)} of ${ordered.length}.`
+        : `Dropped ${nameOf(active.id)}.`,
+    onDragCancel: ({ active }) =>
+      `Reordering cancelled. ${nameOf(active.id)} returned to position ${positionOf(active.id)}.`,
+  };
+
+  function handleDragEnd({ active, over }: DragEndEvent) {
+    if (over && active.id !== over.id) move(String(active.id), String(over.id));
+  }
+
+  return (
+    <div className="flex flex-col gap-1">
+      <DndContext
+        id={`reorder-${dayId}`}
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        accessibility={{ announcements, screenReaderInstructions }}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext
+          items={ordered.map((item) => item.entryId)}
+          strategy={verticalListSortingStrategy}
+        >
+          <ul className="flex flex-col gap-1" aria-busy={pending}>
+            {ordered.map((exercise) => (
+              <SortableRow key={exercise.entryId} exercise={exercise} />
+            ))}
+          </ul>
+        </SortableContext>
+      </DndContext>
+      {error && <FormError message={error} />}
+    </div>
+  );
+}
+
+function SortableRow({ exercise }: { exercise: RoutineExercise }) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: exercise.entryId });
+
+  return (
+    <li
+      ref={setNodeRef}
+      style={{
+        // Lock to the vertical axis and ignore scale so rows keep their size.
+        transform: CSS.Transform.toString(
+          transform && { ...transform, x: 0, scaleX: 1, scaleY: 1 },
+        ),
+        transition,
+      }}
+      className={cn(
+        "relative flex min-h-12 items-center gap-1 rounded-xl py-1 motion-reduce:transition-none!",
+        isDragging && "z-10 bg-secondary",
+      )}
+    >
+      <button
+        type="button"
+        ref={setActivatorNodeRef}
+        {...attributes}
+        {...listeners}
+        aria-label={`Reorder ${exercise.name}`}
+        className="-ml-2 flex size-11 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-muted-foreground/50 outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
+      >
+        <GripVertical className="size-5" aria-hidden />
+      </button>
+      <span className="min-w-0 flex-1 text-base leading-snug text-pretty">
+        {exercise.name}
+      </span>
+      <span className="-mr-2 shrink-0">
+        <RemoveExerciseButton entryId={exercise.entryId} name={exercise.name} />
+      </span>
+    </li>
+  );
+}

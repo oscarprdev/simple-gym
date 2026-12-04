@@ -49,6 +49,13 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - Server actions import shared plumbing from `lib/actions.ts` (`ActionState`, `parseId`, `run`, `done`, `invalidRequest`; plain module, no `"use server"`). Keep `requireSession`, parsing, `revalidatePath` and `redirect` outside `run`. Feature-specific messages stay in the feature.
 - Forms use `hooks/use-action-form.ts` (`useActionForm`) and `components/ui/form-error.tsx` (`FormError`).
 
+## Routine ordering
+
+- Exercises in a day reorder with `@dnd-kit` (`core`, `sortable`, `utilities`; native HTML5 DnD does not work on touch). Only `routine/_components/sortable-exercise-list.tsx` is client-side dnd; the day tile stays a server component.
+- Drag starts ONLY from the left grip handle (`touch-none` on the handle alone, so finger scrolling works elsewhere). Sensors: Pointer (distance 6) + Keyboard (`sortableKeyboardCoordinates`); announcements are custom English using exercise names; reduced motion disables the sort transition.
+- `reorderExercises(dayId, orderedEntryIds)` in `routine/actions.ts` takes `routine_day_exercises.id` values, requires the set to equal the day's current set, and writes all positions in ONE `UPDATE ... FROM (VALUES ...)` (neon-http has no transactions). Revalidates `/routine` and `/workout/[id]`.
+- Client state is `useOptimistic` + `useTransition` in `_hooks/use-reorder-exercises.ts`: instant reorder, automatic rollback on failure, inline error. New exercises still append (max position + 1).
+
 ## Workout session
 
 - Model: table `workout_exercises` (unique `workout_id` + `exercise_id`, `completed_at`). A row means the exercise is completed; reopening deletes the row. No status column.
@@ -71,7 +78,7 @@ Update this list when a slice ships.
 
 - [x] Auth (username + password from env)
 - [x] Exercise catalog (120 ES exercises)
-- [x] Routine builder (days, exercises per day; no reordering yet)
+- [x] Routine builder (days, exercises per day, drag-and-drop exercise order)
 - [x] Workout logging with previous sessions per exercise
 - [x] Calendar of trained days (`/calendar?month=YYYY-MM`)
 - [x] Workout session UX (complete exercise, completed strip, edit sheet)

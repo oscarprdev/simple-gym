@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { eq, max } from "drizzle-orm";
+import { eq, max, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { routineDayExercises, routineDays } from "@/db/schema";
 import {
@@ -144,4 +144,68 @@ export async function removeExercise(
       .returning({ id: routineDayExercises.id });
     if (rows.length === 0) return { error: "This exercise no longer exists." };
   });
+}
+
+const MAX_REORDER_ITEMS = 200;
+
+/**
+ * Persists a new exercise order for a day. `orderedEntryIds` are
+ * `routine_day_exercises.id` values and must match the day's current set
+ * exactly, otherwise the client is stale and the request is rejected.
+ */
+export async function reorderExercises(
+  dayId: string,
+  orderedEntryIds: string[],
+): Promise<ActionState> {
+  await requireSession();
+  const parsedDayId = parseId(dayId);
+  if (
+    !parsedDayId ||
+    !Array.isArray(orderedEntryIds) ||
+    orderedEntryIds.length === 0 ||
+    orderedEntryIds.length > MAX_REORDER_ITEMS
+  ) {
+    return invalidRequest;
+  }
+  const entryIds = orderedEntryIds
+    .map(parseId)
+    .filter((id): id is string => id !== null);
+  if (
+    entryIds.length !== orderedEntryIds.length ||
+    new Set(entryIds).size !== entryIds.length
+  ) {
+    return invalidRequest;
+  }
+
+  const result = await run(async () => {
+    const current = await db
+      .select({ id: routineDayExercises.id })
+      .from(routineDayExercises)
+      .where(eq(routineDayExercises.dayId, parsedDayId));
+    const currentIds = new Set(current.map((row) => row.id));
+    if (
+      currentIds.size !== entryIds.length ||
+      entryIds.some((id) => !currentIds.has(id))
+    ) {
+      revalidatePath("/routine");
+      return { error: "This day changed. The list was refreshed, try again." };
+    }
+
+    // One statement because neon-http has no transactions.
+    const values = sql.join(
+      entryIds.map((id, position) => sql`(${id}::text, ${position}::int)`),
+      sql`, `,
+    );
+    await db.execute(sql`
+      UPDATE routine_day_exercises AS r
+      SET position = v.pos
+      FROM (VALUES ${values}) AS v(id, pos)
+      WHERE r.id = v.id AND r.day_id = ${parsedDayId}
+    `);
+  });
+  if (result.error) return result;
+
+  revalidatePath("/routine");
+  revalidatePath("/workout/[id]", "page");
+  return done;
 }
