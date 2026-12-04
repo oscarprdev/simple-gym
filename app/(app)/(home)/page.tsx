@@ -2,12 +2,12 @@ import { Suspense } from "react";
 import { requireSession } from "@/lib/session";
 import { todayInAppTimezone } from "@/lib/date";
 import { Page, PageHeader } from "@/components/ui/page";
-import { TodayCard } from "./_components/today-card";
-import { SignOutButton } from "./_components/sign-out-button";
-import { Dashboard } from "./_dashboard/_components/dashboard";
-import { DashboardSkeleton } from "./_dashboard/_components/dashboard-skeleton";
-import { getDashboardData } from "./_dashboard/_queries";
-import { getHomeCard } from "./_queries";
+import { TodayCard } from "../_components/today-card";
+import { SignOutButton } from "../_components/sign-out-button";
+import { Dashboard } from "../_dashboard/_components/dashboard";
+import { DashboardSkeleton } from "../_dashboard/_components/dashboard-skeleton";
+import { getDashboardData } from "../_dashboard/_queries";
+import { getHomeCard } from "../_queries";
 
 export default async function HomePage() {
   const { user } = await requireSession();

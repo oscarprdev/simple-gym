@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarDays, House, ListChecks } from "lucide-react";
@@ -11,41 +12,56 @@ const LINKS = [
   { href: "/calendar", label: "Calendar", Icon: CalendarDays },
 ] as const;
 
+function isActive(href: string, pathname: string) {
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
+
 export function AppNav() {
   const pathname = usePathname();
+  const activeIndex = LINKS.findIndex(({ href }) => isActive(href, pathname));
+  // Off-nav pages (e.g. a workout) hide the bubble but keep its last slot, so it
+  // slides back in from where it was instead of jumping.
+  const slot = Math.max(activeIndex, 0);
 
   return (
     <nav
       aria-label="Main"
       className="fixed inset-x-0 bottom-0 z-30 bg-background pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className="mx-auto flex max-w-md px-4 md:max-w-sm">
-        {LINKS.map(({ href, label, Icon }) => {
-          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
-          return (
-            <li key={href} className="flex-1">
+      <div
+        className="relative mx-auto max-w-md px-4 md:max-w-sm"
+        style={{ "--nav-slot": slot } as CSSProperties}
+      >
+        {/* One bubble behind the whole item; it travels between items. */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-y-1 left-4 w-[calc((100%-2rem)/3)]"
+        >
+          <span
+            className={cn(
+              "block size-full translate-x-[calc(var(--nav-slot)*100%)] rounded-full bg-field transition-[translate,opacity] duration-(--motion-sheet) ease-(--ease-out)",
+              activeIndex === -1 && "opacity-0",
+            )}
+          />
+        </span>
+        <ul className="relative grid grid-cols-3">
+          {LINKS.map(({ href, label, Icon }, index) => (
+            <li key={href}>
               <Link
                 href={href}
-                aria-current={active ? "page" : undefined}
+                aria-current={index === activeIndex ? "page" : undefined}
                 className={cn(
-                  "group flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground transition-[color,scale] duration-(--motion-press) outline-none active:scale-95",
-                  active && "text-foreground",
+                  "flex min-h-16 flex-col items-center justify-center gap-1 rounded-full text-xs font-medium text-muted-foreground transition-[color,scale] duration-(--motion-press) outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95",
+                  index === activeIndex && "text-foreground",
                 )}
               >
-                <span
-                  className={cn(
-                    "flex h-8 w-14 items-center justify-center rounded-full transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring",
-                    active && "bg-field",
-                  )}
-                >
-                  <Icon className="size-5" aria-hidden />
-                </span>
+                <Icon className="size-5" aria-hidden />
                 {label}
               </Link>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 }
