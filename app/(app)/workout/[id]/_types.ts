@@ -14,6 +14,8 @@ export type WorkoutExercise = {
   sets: LoggedSet[];
   /** Up to 3 previous sessions of this exercise, most recent first. */
   history: PastSession[];
+  /** Completion time (epoch ms); null while the exercise is pending. */
+  completedAt: number | null;
 };
 
 export type WorkoutDetail = {

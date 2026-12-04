@@ -47,7 +47,7 @@ export function AddSetForm({
           />
         </label>
       </div>
-      <Button type="submit" disabled={pending} className="h-12">
+      <Button type="submit" disabled={pending} variant="secondary" className="h-12">
         <Plus aria-hidden />
         Add set
       </Button>

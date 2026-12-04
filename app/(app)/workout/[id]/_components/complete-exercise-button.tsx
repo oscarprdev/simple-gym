@@ -1,0 +1,32 @@
+"use client";
+
+import { Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { FormError } from "@/components/ui/form-error";
+import { useActionForm } from "@/hooks/use-action-form";
+import { completeExercise } from "../actions";
+
+export function CompleteExerciseButton({
+  workoutId,
+  exerciseId,
+  disabled,
+}: {
+  workoutId: string;
+  exerciseId: string;
+  /** True while the exercise has no logged sets. */
+  disabled: boolean;
+}) {
+  const { error, formAction, pending } = useActionForm(completeExercise);
+
+  return (
+    <form action={formAction} className="flex flex-col gap-2">
+      <input type="hidden" name="workoutId" value={workoutId} />
+      <input type="hidden" name="exerciseId" value={exerciseId} />
+      <Button type="submit" disabled={disabled || pending} className="h-12">
+        <Check aria-hidden />
+        Complete exercise
+      </Button>
+      {error && <FormError message={error} />}
+    </form>
+  );
+}

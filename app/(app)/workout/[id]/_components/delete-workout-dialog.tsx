@@ -1,18 +1,24 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
+import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
 import {
   AlertDialog,
   AlertDialogClose,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { FormError } from "@/components/ui/form-error";
 import { useActionForm } from "@/hooks/use-action-form";
 import { deleteWorkout } from "../actions";
+
+/**
+ * Detached handle: the trigger lives in the header menu, whose items unmount
+ * when it closes, so the dialog is opened imperatively instead of nested in it.
+ */
+export const deleteWorkoutDialog = AlertDialogPrimitive.createHandle<void>();
 
 function DeleteWorkoutForm({ workoutId }: { workoutId: string }) {
   const { error, formAction, pending } = useActionForm(deleteWorkout);
@@ -36,11 +42,7 @@ function DeleteWorkoutForm({ workoutId }: { workoutId: string }) {
 
 export function DeleteWorkoutDialog({ workoutId }: { workoutId: string }) {
   return (
-    <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="ghost" />}>
-        <Trash2 aria-hidden />
-        Delete workout
-      </AlertDialogTrigger>
+    <AlertDialog handle={deleteWorkoutDialog}>
       <AlertDialogContent>
         <div className="flex flex-col gap-2">
           <AlertDialogTitle>Delete this workout?</AlertDialogTitle>

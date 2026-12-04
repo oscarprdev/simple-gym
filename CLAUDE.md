@@ -47,6 +47,14 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - Server actions import shared plumbing from `lib/actions.ts` (`ActionState`, `parseId`, `run`, `done`, `invalidRequest`; plain module, no `"use server"`). Keep `requireSession`, parsing, `revalidatePath` and `redirect` outside `run`. Feature-specific messages stay in the feature.
 - Forms use `hooks/use-action-form.ts` (`useActionForm`) and `components/ui/form-error.tsx` (`FormError`).
 
+## Workout session
+
+- Model: table `workout_exercises` (unique `workout_id` + `exercise_id`, `completed_at`). A row means the exercise is completed; reopening deletes the row. No status column.
+- `completeExercise` needs >= 1 set (validated server-side) and is idempotent (`onConflictDoNothing`); `reopenExercise`, `updateSet` (same parsers as `addSet`, scoped by workout) and add/delete set live in `workout/[id]/actions.ts`.
+- `getWorkoutDetail` loads completions in the same parallel batch; each exercise carries `completedAt` (epoch ms). `splitExercises` gives pending (template order) and completed (completion order).
+- Page layout: sticky `WorkoutHeader` (day, date, `n/total done` progress, overflow menu with Delete workout via a detached AlertDialog handle) > `CompletedStrip` of chips > pending `ExerciseTile`s > `ClosingTile` when all are done.
+- Chip opens `ExerciseSheet` (bottom sheet): edit/delete sets, add set, reopen. It renders from server props, so it stays in sync after each action's `revalidatePath`; no client state.
+
 ## Calendar
 
 - `/calendar` is a server page with no client state; month comes from `?month=YYYY-MM`, validated by `resolveMonth` in `lib/calendar.ts` (falls back to the current month; max 60 months back, never future). Prev/next are plain `Link`s.
@@ -62,3 +70,4 @@ Update this list when a slice ships.
 - [x] Routine builder (days, exercises per day; no reordering yet)
 - [x] Workout logging with previous sessions per exercise
 - [x] Calendar of trained days (`/calendar?month=YYYY-MM`)
+- [x] Workout session UX (complete exercise, completed strip, edit sheet)

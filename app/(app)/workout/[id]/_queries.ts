@@ -3,6 +3,7 @@ import { db } from "@/db";
 import {
   exercises,
   routineDayExercises,
+  workoutExercises,
   workoutSets,
   workouts,
 } from "@/db/schema";
@@ -85,7 +86,7 @@ export async function getWorkoutDetail(
   const [workout] = await db.select().from(workouts).where(eq(workouts.id, id));
   if (!workout) return null;
 
-  const [template, sets, history] = await Promise.all([
+  const [template, sets, completions, history] = await Promise.all([
     workout.dayId
       ? db
           .select({ exerciseId: exercises.id, name: exercises.name })
@@ -106,6 +107,15 @@ export async function getWorkoutDetail(
       .innerJoin(exercises, eq(exercises.id, workoutSets.exerciseId))
       .where(eq(workoutSets.workoutId, id))
       .orderBy(asc(workoutSets.position), asc(workoutSets.createdAt)),
+    db
+      .select({
+        exerciseId: workoutExercises.exerciseId,
+        name: exercises.name,
+        completedAt: workoutExercises.completedAt,
+      })
+      .from(workoutExercises)
+      .innerJoin(exercises, eq(exercises.id, workoutExercises.exerciseId))
+      .where(eq(workoutExercises.workoutId, id)),
     getHistory(id, workout.dayId),
   ]);
 
@@ -118,6 +128,16 @@ export async function getWorkoutDetail(
     }
   }
 
+  // Completed exercises always show, even if no longer in template or sets.
+  for (const completion of completions) {
+    if (!base.some((exercise) => exercise.exerciseId === completion.exerciseId)) {
+      base.push({ exerciseId: completion.exerciseId, name: completion.name });
+    }
+  }
+  const completedAt = new Map(
+    completions.map((c) => [c.exerciseId, c.completedAt.getTime()]),
+  );
+
   return {
     id: workout.id,
     dayName: workout.dayName,
@@ -129,6 +149,7 @@ export async function getWorkoutDetail(
         .filter((set) => set.exerciseId === exerciseId)
         .map(({ id, reps, weight }) => ({ id, reps, weight })),
       history: history.get(exerciseId) ?? [],
+      completedAt: completedAt.get(exerciseId) ?? null,
     })),
   };
 }
