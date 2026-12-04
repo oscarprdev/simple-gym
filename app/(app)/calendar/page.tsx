@@ -1,6 +1,8 @@
 import { requireSession } from "@/lib/session";
 import { todayInAppTimezone } from "@/lib/date";
 import { adjacentMonths, buildMonthGrid, resolveMonth } from "@/lib/calendar";
+import { Bento, BentoCard } from "@/components/ui/bento";
+import { Page, PageHeader } from "@/components/ui/page";
 import { MonthGrid } from "./_components/month-grid";
 import { MonthHeader } from "./_components/month-header";
 import { MonthWorkoutList } from "./_components/month-workout-list";
@@ -16,15 +18,20 @@ export default async function CalendarPage({
   const workouts = await getMonthWorkouts(month);
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-10 p-6 pb-28">
-      <MonthHeader month={month} {...adjacentMonths(month, today)} />
-      <MonthGrid
-        month={month}
-        weeks={buildMonthGrid(month)}
-        today={today}
-        workouts={workouts}
-      />
-      <MonthWorkoutList workouts={workouts} />
-    </main>
+    <Page>
+      <PageHeader title="Calendar" />
+      <Bento>
+        <BentoCard as="section" span="stack" size="compact" className="gap-1">
+          <MonthHeader month={month} {...adjacentMonths(month, today)} />
+          <MonthGrid
+            month={month}
+            weeks={buildMonthGrid(month)}
+            today={today}
+            workouts={workouts}
+          />
+        </BentoCard>
+        <MonthWorkoutList workouts={workouts} />
+      </Bento>
+    </Page>
   );
 }

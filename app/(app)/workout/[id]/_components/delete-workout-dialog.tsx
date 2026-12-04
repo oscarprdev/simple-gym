@@ -1,5 +1,6 @@
 "use client";
 
+import { Trash2 } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -22,6 +23,7 @@ function DeleteWorkoutForm({ workoutId }: { workoutId: string }) {
       <FormError message={error} />
       <div className="flex flex-col gap-3">
         <Button type="submit" variant="destructive" disabled={pending}>
+          <Trash2 aria-hidden />
           Delete workout
         </Button>
         <AlertDialogClose render={<Button variant="secondary" />}>
@@ -36,6 +38,7 @@ export function DeleteWorkoutDialog({ workoutId }: { workoutId: string }) {
   return (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="ghost" />}>
+        <Trash2 aria-hidden />
         Delete workout
       </AlertDialogTrigger>
       <AlertDialogContent>

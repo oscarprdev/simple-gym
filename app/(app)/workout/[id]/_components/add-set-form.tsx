@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FormError } from "@/components/ui/form-error";
@@ -19,7 +20,7 @@ export function AddSetForm({
   const { error, values, formAction, pending } = useAddSetForm();
 
   return (
-    <form action={formAction} className="flex flex-col gap-3">
+    <form action={formAction} className="flex flex-col gap-2">
       <input type="hidden" name="workoutId" value={workoutId} />
       <input type="hidden" name="exerciseId" value={exerciseId} />
       <div className="flex gap-3">
@@ -47,6 +48,7 @@ export function AddSetForm({
         </label>
       </div>
       <Button type="submit" disabled={pending} className="h-12">
+        <Plus aria-hidden />
         Add set
       </Button>
       <FormError message={error} />

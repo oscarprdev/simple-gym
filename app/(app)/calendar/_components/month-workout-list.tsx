@@ -1,32 +1,41 @@
 import Link from "next/link";
+import { ChevronRight, Dumbbell } from "lucide-react";
+import { BentoCard, BentoLabel } from "@/components/ui/bento";
 import { formatDateLabel } from "@/lib/date";
 import type { MonthWorkout } from "../_types";
 
 export function MonthWorkoutList({ workouts }: { workouts: MonthWorkout[] }) {
-  if (workouts.length === 0) {
-    return <p className="text-sm text-muted-foreground">No workouts this month</p>;
-  }
-
   return (
-    <ul className="flex flex-col gap-2">
-      {workouts.map((workout) => (
-        <li key={workout.id}>
-          <Link
-            href={`/workout/${workout.id}`}
-            className="flex items-center justify-between gap-4 rounded-card bg-card px-6 py-4 outline-none transition-colors hover:bg-field focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <div className="flex min-w-0 flex-col gap-1">
-              <span className="truncate text-lg font-semibold">{workout.dayName}</span>
-              <span className="text-sm text-muted-foreground">
-                {formatDateLabel(workout.date)}
-              </span>
-            </div>
-            <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
-              {workout.setCount === 1 ? "1 set" : `${workout.setCount} sets`}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <BentoCard as="section" span="stack" size="compact">
+      <BentoLabel className="px-2 pt-2">Workouts</BentoLabel>
+      {workouts.length === 0 ? (
+        <p className="flex items-center gap-2 px-2 pb-2 text-sm text-muted-foreground">
+          <Dumbbell className="size-5" aria-hidden />
+          No workouts this month
+        </p>
+      ) : (
+        <ul className="flex flex-col">
+          {workouts.map((workout) => (
+            <li key={workout.id}>
+              <Link
+                href={`/workout/${workout.id}`}
+                className="flex min-h-14 items-center justify-between gap-3 rounded-xl px-2 py-2 outline-none transition-colors hover:bg-field focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <div className="flex min-w-0 flex-col">
+                  <span className="truncate text-base font-semibold">{workout.dayName}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {formatDateLabel(workout.date)}
+                  </span>
+                </div>
+                <span className="flex shrink-0 items-center gap-1 text-sm text-muted-foreground tabular-nums">
+                  {workout.setCount === 1 ? "1 set" : `${workout.setCount} sets`}
+                  <ChevronRight className="size-5" aria-hidden />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </BentoCard>
   );
 }

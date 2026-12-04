@@ -1,3 +1,4 @@
+import { LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,7 +11,7 @@ type LoginFormProps = {
 
 export function LoginForm({ action, error, isPending }: LoginFormProps) {
   return (
-    <form action={action} className="flex flex-col gap-6">
+    <form action={action} className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         <Label htmlFor="username">Username</Label>
         <Input
@@ -37,6 +38,7 @@ export function LoginForm({ action, error, isPending }: LoginFormProps) {
         </p>
       ) : null}
       <Button type="submit" disabled={isPending} className="mt-2">
+        <LogIn aria-hidden />
         {isPending ? "Signing in" : "Sign in"}
       </Button>
     </form>

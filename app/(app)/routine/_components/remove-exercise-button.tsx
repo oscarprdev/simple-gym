@@ -25,7 +25,7 @@ export function RemoveExerciseButton({
         disabled={pending}
         aria-label={`Remove ${name}`}
       >
-        <X className="size-4" aria-hidden />
+        <X aria-hidden />
       </Button>
       {error && <FormError message={error} />}
     </form>

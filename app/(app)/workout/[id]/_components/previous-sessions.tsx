@@ -5,7 +5,7 @@ import { formatSet } from "../_utils";
 export function PreviousSessions({ sessions }: { sessions: PastSession[] }) {
   return (
     <section aria-label="Last sessions" className="flex flex-col gap-3">
-      <h3 className="text-sm text-muted-foreground">Last sessions</h3>
+      <h3 className="text-sm font-medium text-muted-foreground">Last sessions</h3>
       {sessions.length === 0 ? (
         <p className="text-sm text-muted-foreground">
           No previous sessions yet.

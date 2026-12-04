@@ -1,48 +1,54 @@
 import Link from "next/link";
-import { Card } from "@/components/ui/card";
+import { ArrowRight, ListChecks } from "lucide-react";
+import { Bento, BentoCard } from "@/components/ui/bento";
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import type { HomeDay } from "../_queries";
 import { StartWorkoutButton } from "./start-workout-button";
 
 export function DayList({ days }: { days: HomeDay[] }) {
   if (days.length === 0) {
     return (
-      <Link
-        href="/routine"
-        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        Plan your routine
-      </Link>
+      <Bento>
+        <BentoCard as="section" size="tall">
+          <div className="flex flex-col gap-3">
+            <ListChecks className="size-5 text-muted-foreground" aria-hidden />
+            <p className="text-base text-pretty text-muted-foreground">
+              No training days yet.
+            </p>
+          </div>
+          <Link href="/routine" className={buttonVariants()}>
+            Plan your routine
+          </Link>
+        </BentoCard>
+      </Bento>
     );
   }
 
   return (
-    <ul className="flex flex-col gap-4">
+    <Bento as="ul">
       {days.map((day) => (
-        <li key={day.id}>
-          <Card className="gap-6 p-6">
-            <div className="flex flex-col gap-1">
-              <h2 className="truncate text-2xl font-semibold">{day.name}</h2>
-              <p className="text-sm text-muted-foreground tabular-nums">
-                {day.exerciseCount === 1
-                  ? "1 exercise"
-                  : `${day.exerciseCount} exercises`}
-              </p>
-            </div>
-            {day.workoutId ? (
-              <Link
-                href={`/workout/${day.workoutId}`}
-                className={cn(buttonVariants({ variant: "secondary" }))}
-              >
-                Continue workout
-              </Link>
-            ) : (
-              <StartWorkoutButton dayId={day.id} />
-            )}
-          </Card>
-        </li>
+        <BentoCard as="li" key={day.id} span="stack" size="tall">
+          <div className="flex flex-col gap-1">
+            <h2 className="truncate text-xl font-semibold">{day.name}</h2>
+            <p className="text-sm text-muted-foreground tabular-nums">
+              {day.exerciseCount === 1
+                ? "1 exercise"
+                : `${day.exerciseCount} exercises`}
+            </p>
+          </div>
+          {day.workoutId ? (
+            <Link
+              href={`/workout/${day.workoutId}`}
+              className={buttonVariants({ variant: "secondary" })}
+            >
+              Continue workout
+              <ArrowRight aria-hidden />
+            </Link>
+          ) : (
+            <StartWorkoutButton dayId={day.id} />
+          )}
+        </BentoCard>
       ))}
-    </ul>
+    </Bento>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FormError } from "@/components/ui/form-error";
 import { useDeleteSetForm } from "../_hooks/use-delete-set-form";
@@ -24,7 +24,7 @@ export function DeleteSetButton({
         disabled={pending}
         aria-label={label}
       >
-        <X className="size-4" aria-hidden />
+        <Trash2 aria-hidden />
       </Button>
       {error && <FormError message={error} />}
     </form>

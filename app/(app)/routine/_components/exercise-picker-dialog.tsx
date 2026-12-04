@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { Plus, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogTitle,
   DialogTrigger,
@@ -36,14 +38,21 @@ function ExercisePickerForm({
   return (
     <form action={formAction} className="flex min-h-0 flex-1 flex-col gap-4">
       <input type="hidden" name="dayId" value={dayId} />
-      <Input
-        type="search"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        placeholder="Search exercises"
-        aria-label="Search exercises"
-        autoComplete="off"
-      />
+      <div className="relative">
+        <Search
+          className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground"
+          aria-hidden
+        />
+        <Input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search exercises"
+          aria-label="Search exercises"
+          autoComplete="off"
+          className="pl-12"
+        />
+      </div>
       <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto">
         {groups.map((group) => {
           const items = group.exercises.filter((exercise) => !added.has(exercise.id));
@@ -53,7 +62,7 @@ function ExercisePickerForm({
           // Rows are hidden rather than unmounted so ticked boxes survive filtering.
           return (
             <section key={group.muscleGroup} hidden={!hasMatch} className="flex flex-col gap-1">
-              <h3 className="pb-2 text-sm text-muted-foreground">{group.label}</h3>
+              <h3 className="pb-2 text-sm font-medium text-muted-foreground">{group.label}</h3>
               {items.map((exercise) => (
                 <label
                   key={exercise.id}
@@ -70,6 +79,7 @@ function ExercisePickerForm({
       </div>
       <FormError message={error} />
       <Button type="submit" disabled={pending}>
+        <Plus aria-hidden />
         Add selected
       </Button>
     </form>
@@ -87,11 +97,19 @@ export function ExercisePickerDialog({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="secondary" size="sm" />}>
+      <DialogTrigger render={<Button variant="secondary" />}>
+        <Plus aria-hidden />
         Add exercises
       </DialogTrigger>
       <DialogContent className="h-[85dvh]">
-        <DialogTitle>Add to {dayName}</DialogTitle>
+        <div className="flex items-center justify-between gap-2">
+          <DialogTitle className="min-w-0 truncate">Add to {dayName}</DialogTitle>
+          <DialogClose
+            render={<Button variant="ghost" size="icon" aria-label="Close" />}
+          >
+            <X aria-hidden />
+          </DialogClose>
+        </div>
         <ExercisePickerForm
           dayId={dayId}
           groups={groups}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Pencil } from "lucide-react";
+import { Check, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -38,6 +38,7 @@ function RenameDayForm({
       />
       <FormError message={error} />
       <Button type="submit" disabled={pending}>
+        <Check aria-hidden />
         Save
       </Button>
     </form>
@@ -60,7 +61,7 @@ export function RenameDayDialog({
         render={<Button variant="ghost" size="icon" />}
         aria-label={`Rename ${name}`}
       >
-        <Pencil className="size-4" aria-hidden />
+        <Pencil aria-hidden />
       </DialogTrigger>
       <DialogContent>
         <DialogTitle>Rename day</DialogTitle>

@@ -5,8 +5,11 @@ import { cn } from "@/lib/utils";
 import type { MonthWorkout } from "../_types";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+// A small dot under the number marks today, whether or not it was trained.
+const TODAY_DOT =
+  "after:absolute after:bottom-1.5 after:size-1 after:rounded-full after:bg-current";
 const DAY_CLASS =
-  "flex size-10 items-center justify-center rounded-full text-sm tabular-nums outline-none";
+  "relative flex aspect-square w-full max-w-11 items-center justify-center rounded-full text-sm tabular-nums outline-none";
 
 type Props = {
   month: string;
@@ -25,13 +28,13 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
   }
 
   return (
-    <div role="table" aria-label={formatMonthLabel(month)} className="flex flex-col gap-2">
+    <div role="table" aria-label={formatMonthLabel(month)} className="flex flex-col gap-1">
       <div role="row" className="grid grid-cols-7 justify-items-center">
         {WEEKDAYS.map((weekday) => (
           <div
             key={weekday}
             role="columnheader"
-            className="flex h-8 items-center text-xs text-muted-foreground"
+            className="flex h-8 items-center text-xs font-medium text-muted-foreground"
           >
             {weekday}
           </div>
@@ -40,12 +43,12 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
       {weeks.map((week, index) => (
         <div key={index} role="row" className="grid grid-cols-7 justify-items-center">
           {week.map((cell, slot) => {
-            if (!cell) return <div key={slot} aria-hidden className="size-10" />;
+            if (!cell) return <div key={slot} aria-hidden className="aspect-square w-full max-w-11" />;
             const workoutId = firstByDate.get(cell.date);
             const count = countByDate.get(cell.date) ?? 0;
             const isToday = cell.date === today;
             return (
-              <div key={cell.date} role="cell">
+              <div key={cell.date} role="cell" className="flex w-full justify-center">
                 {workoutId ? (
                   <Link
                     href={`/workout/${workoutId}`}
@@ -53,7 +56,8 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
                     aria-current={isToday ? "date" : undefined}
                     className={cn(
                       DAY_CLASS,
-                      "bg-field font-semibold text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+                      "bg-foreground font-semibold text-background transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring",
+                      isToday && TODAY_DOT,
                     )}
                   >
                     {cell.day}
@@ -64,7 +68,7 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
                     className={cn(
                       DAY_CLASS,
                       isToday
-                        ? "bg-card font-semibold text-foreground"
+                        ? cn("bg-field font-semibold text-foreground", TODAY_DOT)
                         : "text-muted-foreground",
                     )}
                   >

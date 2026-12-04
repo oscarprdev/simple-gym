@@ -11,7 +11,7 @@ export function LoggedSets({
 }) {
   return (
     <section aria-label="Today" className="flex flex-col gap-1">
-      <h3 className="text-sm text-muted-foreground">Today</h3>
+      <h3 className="text-sm font-medium text-muted-foreground">Today</h3>
       {sets.length === 0 ? (
         <p className="text-sm text-muted-foreground">No sets logged yet.</p>
       ) : (

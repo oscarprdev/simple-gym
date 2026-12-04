@@ -24,6 +24,7 @@ function DeleteDayForm({ dayId, onDone }: { dayId: string; onDone: () => void })
       <FormError message={error} />
       <div className="flex flex-col gap-3">
         <Button type="submit" variant="destructive" disabled={pending}>
+          <Trash2 aria-hidden />
           Delete day
         </Button>
         <AlertDialogClose render={<Button variant="secondary" />}>
@@ -50,7 +51,7 @@ export function DeleteDayDialog({
         render={<Button variant="ghost" size="icon" />}
         aria-label={`Delete ${name}`}
       >
-        <Trash2 className="size-4" aria-hidden />
+        <Trash2 aria-hidden />
       </AlertDialogTrigger>
       <AlertDialogContent>
         <div className="flex flex-col gap-2">

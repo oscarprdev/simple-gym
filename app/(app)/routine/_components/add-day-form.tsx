@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { addDay } from "../actions";
@@ -21,7 +22,8 @@ export function AddDayForm() {
           maxLength={40}
           required
         />
-        <Button type="submit" disabled={pending} className="h-12">
+        <Button type="submit" disabled={pending} className="h-12 shrink-0">
+          <Plus aria-hidden />
           Add day
         </Button>
       </div>

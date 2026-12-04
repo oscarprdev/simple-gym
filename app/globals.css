@@ -35,6 +35,10 @@
 }
 
 @layer base {
+  /* One icon stroke for the whole app; size comes from `size-5` (20px) or the Button. */
+  svg.lucide {
+    stroke-width: 1.75;
+  }
   body {
     @apply bg-background text-foreground font-sans;
   }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -15,6 +15,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Simple Gym",
   description: "Personal gym tracker",
+};
+
+// viewport-fit=cover makes env(safe-area-inset-*) report real values on iOS.
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#0f120f",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
