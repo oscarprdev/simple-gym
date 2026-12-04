@@ -44,6 +44,12 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - Server actions import shared plumbing from `lib/actions.ts` (`ActionState`, `parseId`, `run`, `done`, `invalidRequest`; plain module, no `"use server"`). Keep `requireSession`, parsing, `revalidatePath` and `redirect` outside `run`. Feature-specific messages stay in the feature.
 - Forms use `hooks/use-action-form.ts` (`useActionForm`) and `components/ui/form-error.tsx` (`FormError`).
 
+## Calendar
+
+- `/calendar` is a server page with no client state; month comes from `?month=YYYY-MM`, validated by `resolveMonth` in `lib/calendar.ts` (falls back to the current month; max 60 months back, never future). Prev/next are plain `Link`s.
+- `lib/calendar.ts` holds pure UTC date math (`buildMonthGrid`, Monday-first); never build dates with local time.
+- A day is "trained" when its workout has at least one set (inner join); one query per visible month on `workouts.date` (no extra index needed at this scale).
+
 ## Features
 
 Update this list when a slice ships.
@@ -52,4 +58,4 @@ Update this list when a slice ships.
 - [x] Exercise catalog (120 ES exercises)
 - [x] Routine builder (days, exercises per day; no reordering yet)
 - [x] Workout logging with previous sessions per exercise
-- [ ] Calendar of trained days
+- [x] Calendar of trained days (`/calendar?month=YYYY-MM`)

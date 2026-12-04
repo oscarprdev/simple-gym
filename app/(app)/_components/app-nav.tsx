@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/routine", label: "Routine" },
+  { href: "/calendar", label: "Calendar" },
 ] as const;
 
 export function AppNav() {
