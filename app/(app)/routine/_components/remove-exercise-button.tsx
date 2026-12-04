@@ -1,6 +1,10 @@
+"use client";
+
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useActionForm } from "../_hooks/use-action-form";
 import { removeExercise } from "../actions";
+import { FormError } from "./form-error";
 
 export function RemoveExerciseButton({
   entryId,
@@ -9,17 +13,21 @@ export function RemoveExerciseButton({
   entryId: string;
   name: string;
 }) {
+  const { error, formAction, pending } = useActionForm(removeExercise);
+
   return (
-    <form action={removeExercise}>
+    <form action={formAction}>
       <input type="hidden" name="entryId" value={entryId} />
       <Button
         type="submit"
         variant="ghost"
         size="icon"
+        disabled={pending}
         aria-label={`Remove ${name}`}
       >
         <X className="size-4" aria-hidden />
       </Button>
+      {error && <FormError message={error} />}
     </form>
   );
 }

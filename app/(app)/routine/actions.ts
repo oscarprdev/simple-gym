@@ -25,7 +25,23 @@ const invalidName = {
   error: `Enter a name up to ${NAME_MAX_LENGTH} characters.`,
 };
 const invalidRequest = { error: "Something went wrong. Please try again." };
+const dayMissing = { error: "This day no longer exists." };
+const failed = { error: "Something went wrong. Try again." };
 const done: ActionState = { error: null };
+
+/** Runs DB work and maps a thrown error to an inline ActionState error. */
+async function run(
+  work: () => Promise<ActionState | void>,
+): Promise<ActionState> {
+  try {
+    const result = await work();
+    if (result) return result;
+  } catch {
+    return failed;
+  }
+  revalidatePath("/routine");
+  return done;
+}
 
 export async function addDay(
   _prev: ActionState,
@@ -35,13 +51,12 @@ export async function addDay(
   const name = parseName(formData.get("name"));
   if (!name) return invalidName;
 
-  const [{ last }] = await db
-    .select({ last: max(routineDays.position) })
-    .from(routineDays);
-  await db.insert(routineDays).values({ name, position: (last ?? -1) + 1 });
-
-  revalidatePath("/routine");
-  return done;
+  return run(async () => {
+    const [{ last }] = await db
+      .select({ last: max(routineDays.position) })
+      .from(routineDays);
+    await db.insert(routineDays).values({ name, position: (last ?? -1) + 1 });
+  });
 }
 
 export async function renameDay(
@@ -54,10 +69,14 @@ export async function renameDay(
   if (!dayId) return invalidRequest;
   if (!name) return invalidName;
 
-  await db.update(routineDays).set({ name }).where(eq(routineDays.id, dayId));
-
-  revalidatePath("/routine");
-  return done;
+  return run(async () => {
+    const rows = await db
+      .update(routineDays)
+      .set({ name })
+      .where(eq(routineDays.id, dayId))
+      .returning({ id: routineDays.id });
+    if (rows.length === 0) return dayMissing;
+  });
 }
 
 export async function deleteDay(
@@ -68,10 +87,13 @@ export async function deleteDay(
   const dayId = parseId(formData.get("dayId"));
   if (!dayId) return invalidRequest;
 
-  await db.delete(routineDays).where(eq(routineDays.id, dayId));
-
-  revalidatePath("/routine");
-  return done;
+  return run(async () => {
+    const rows = await db
+      .delete(routineDays)
+      .where(eq(routineDays.id, dayId))
+      .returning({ id: routineDays.id });
+    if (rows.length === 0) return dayMissing;
+  });
 }
 
 export async function addExercises(
@@ -114,14 +136,19 @@ export async function addExercises(
   return done;
 }
 
-export async function removeExercise(formData: FormData): Promise<void> {
+export async function removeExercise(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
   await requireSession();
   const entryId = parseId(formData.get("entryId"));
-  if (!entryId) return;
+  if (!entryId) return invalidRequest;
 
-  await db
-    .delete(routineDayExercises)
-    .where(eq(routineDayExercises.id, entryId));
-
-  revalidatePath("/routine");
+  return run(async () => {
+    const rows = await db
+      .delete(routineDayExercises)
+      .where(eq(routineDayExercises.id, entryId))
+      .returning({ id: routineDayExercises.id });
+    if (rows.length === 0) return { error: "This exercise no longer exists." };
+  });
 }
