@@ -22,7 +22,7 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - Design: dark, calm, no borders. Hierarchy through spacing and font size/weight only. Tokens in `app/globals.css` (bg #0F120F, card #181B18, radius 14px, round buttons, inset inputs). Motion follows the "Motion" section below.
 - Layout: every screen is `Page` + `PageHeader` (`components/ui/page.tsx`: max-w-md, md:max-w-3xl, px-4, clears the fixed nav and safe-area insets) containing `Bento`/`BentoCard` tiles (`components/ui/bento.tsx`: 2-col grid, 4 on md+, gap-3; `span` full/half/stack, `size` compact p-4 / default p-5 / tall; use `bentoCardVariants` for link tiles). Page title text-3xl, tile title text-xl, label text-sm font-medium muted. Spacing base unit is 4px.
 - Collapsible tiles use native `<details>/<summary>` (no JS state; `open` only sets the initial state). Never put buttons inside `<summary>`; actions go in the body. Routine day tiles start collapsed unless there is a single day.
-- Home leads with today's workout (`Today` tile, primary button); other days are quieter (secondary buttons). With no workout today, all days are equal under "Pick today's session".
+- Home leads with ONE `TodayCard` (see Today card below); there is no list of days.
 - Icons: `lucide-react` named imports only. 20px (`size-5`, Buttons set it themselves), stroke 1.75 set globally in `globals.css`. Decorative icons get `aria-hidden`; icon-only buttons need `aria-label`. Trash2 deletes data, X removes an item from a list.
 - Mobile-first (design at 390px): touch targets >= 44px (`Button` has no smaller size), inputs >= 16px, `dvh` never `vh`, fixed elements respect `env(safe-area-inset-*)` (root `viewport` uses `viewportFit: "cover"`), dialogs are full-width bottom sheets below `sm`.
 - Code, comments and UI copy in English. Exercise names stay Spanish (data).
@@ -45,7 +45,7 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 
 - Schema: `workouts` (dayId nullable fk set null, `dayName` snapshot, `date` as 'YYYY-MM-DD') and `workout_sets` (cascade on workout, `weight` numeric(6,2) in kg read as a JS number, index on `exercise_id`).
 - "Today" always comes from `lib/date.ts` (`APP_TIMEZONE`, default Europe/Madrid); never `toISOString().slice(0, 10)`. Call it after `requireSession()` so the clock is not read during prerender.
-- Home (`app/(app)/`) starts or resumes today's workout per day; `/workout/[id]` logs sets. Sets list is server-driven (no client state); add/delete are server actions with `revalidatePath`.
+- Home (`app/(app)/`) starts or resumes today's workout via the Today card; `/workout/[id]` logs sets. Sets list is server-driven (no client state); add/delete are server actions with `revalidatePath`.
 - History per exercise comes from one window-function query (last 3 sessions, current workout excluded).
 - Server actions import shared plumbing from `lib/actions.ts` (`ActionState`, `parseId`, `run`, `done`, `invalidRequest`; plain module, no `"use server"`). Keep `requireSession`, parsing, `revalidatePath` and `redirect` outside `run`. Feature-specific messages stay in the feature.
 - Forms use `hooks/use-action-form.ts` (`useActionForm`) and `components/ui/form-error.tsx` (`FormError`).
@@ -81,9 +81,16 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - `lib/calendar.ts` holds pure UTC date math (`buildMonthGrid`, Monday-first); never build dates with local time.
 - A day is "trained" when its workout has at least one set (inner join); one query per visible month on `workouts.date` (no extra index needed at this scale).
 
+## Today card (Home)
+
+- `getHomeCard` (`_queries.ts`) = routine days + template counts + `getTodayWorkouts` (ONE query, correlated counts: template exercises, completed exercises, sets, volume) + last workout's day. State is decided by pure `getTodayCardState` in `app/(app)/_utils.ts` (tested): active = latest of today not completed, else the latest one. Completed = completed exercises >= template exercises and > 0 (a deleted day has 0 template exercises, so completions > 0 counts and it cannot be switched).
+- States: none (day select + Start workout; default = day after the most recent workout in routine order, wrapping; first day without history; no days = link to /routine), in progress (`n/total exercises done`, Continue workout, `Change workout` select), completed (totals, View workout, select to train another day with no warning).
+- Switch rule: `switchWorkout` discards the active workout ONLY while it is not fully completed (the dialog states the sets that will be lost). Order matters (no transactions): create or reuse the new day's workout first, then delete the old one; refuses same day or an already completed workout.
+- `components/ui/select.tsx` wraps base-ui Select (field surface, `.ui-popover`, hidden input via `name`). `StartDayForm` stays uncontrolled; `ChangeWorkout` holds one justified `useState` to hand the picked day to the dialog.
+
 ## Dashboard (Home)
 
-- Home keeps today's session tiles on top (awaited by the page); the summary bento below streams in its own `<Suspense>` with `DashboardSkeleton`. The page starts `getDashboardData(today)` BEFORE awaiting `getHomeDays` and passes the promise to `<Dashboard>`, which awaits it, so both run in parallel (no waterfall). No schema change, no migration.
+- Home keeps the Today card on top (awaited by the page); the summary bento below streams in its own `<Suspense>` with `DashboardSkeleton`. The page starts `getDashboardData(today)` BEFORE awaiting `getHomeCard` and passes the promise to `<Dashboard>`, which awaits it, so both run in parallel (no waterfall). No schema change, no migration.
 - Code: pure math in `lib/stats.ts` (Monday weeks as UTC string math, bucketing, streaks, ratios, ranking), queries in `app/(app)/_dashboard/_queries.ts` (4 aggregate queries in one `Promise.all`: workouts+volume, goals+lifts, PR window query, routine day count), tiles in `_dashboard/_components/`. Shared UI: `components/ui/ring.tsx` (hand-drawn SVG ring, `pathLength=1`) and `progress-bar.tsx` (also used by the workout goal row).
 - Metrics: week = Monday to Sunday in `APP_TIMEZONE`. Volume = sum(reps x weight) kg over all sets. A session = a workout with at least one set.
   - Rings (outer to inner, one hue in lightness steps): sessions this week / routine days; volume this week vs last week (fill capped at 100%, legend shows the real % and delta; no baseline when last week is empty); goals reached / total goals.
