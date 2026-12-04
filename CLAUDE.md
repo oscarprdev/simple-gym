@@ -17,6 +17,8 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - Minimal `useState`/`useEffect`: prefer server data, form actions, `useActionState`, derive during render. Justify any `useState` with a one-line comment.
 - Every server action calls `requireSession()` first, then validates input by hand (no zod). Revalidate with `revalidatePath`.
 - `cookies()`/`headers()` reads must sit inside `<Suspense>` (cacheComponents).
+- Loading states: skeletons mirror the real layout (same spacing/heights, no shift). Primitive in `components/ui/skeleton.tsx`; compositions live in each route's `_components/` and are wired through the route's `loading.tsx` (whole-route fallback; keep real static text like headings). The `(app)` layout's `<Suspense>` uses `PageSkeleton`; the nav stays outside it.
+- Skeletons are presentational (no state/effects), `role="status"` + `aria-busy` with an `sr-only` label. Pulse uses `motion-safe:` so it respects reduced motion. Don't stack `loading.tsx` and a `<Suspense>` around the same data.
 - Design: dark, calm, no borders. Hierarchy through spacing and font size/weight only. Tokens in `app/globals.css` (bg #0F120F, card #181B18, radius 14px, round buttons, inset inputs). No animation unless asked.
 - Code, comments and UI copy in English. Exercise names stay Spanish (data).
 - Conventional commits, no AI attribution.
