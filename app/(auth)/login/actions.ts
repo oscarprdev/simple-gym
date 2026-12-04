@@ -10,18 +10,18 @@ export async function login(
   _prev: LoginState,
   formData: FormData,
 ): Promise<LoginState> {
-  const email = String(formData.get("email") ?? "").trim();
+  const username = String(formData.get("username") ?? "").trim();
   const password = String(formData.get("password") ?? "");
 
-  if (!email || !password) {
-    return { error: "Enter your email and password." };
+  if (!username || !password) {
+    return { error: "Enter your username and password." };
   }
 
   try {
-    await auth.api.signInEmail({ body: { email, password } });
+    await auth.api.signInUsername({ body: { username, password } });
   } catch (error) {
     if (error instanceof APIError) {
-      return { error: "Invalid email or password." };
+      return { error: "Invalid username or password." };
     }
     throw error;
   }
