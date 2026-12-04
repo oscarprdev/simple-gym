@@ -3,6 +3,12 @@
 import { useState } from "react";
 import { Plus, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
@@ -11,12 +17,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import type { CatalogGroup } from "../_types";
-import { useActionForm } from "@/hooks/use-action-form";
-import { useExerciseSearch } from "../_hooks/use-exercise-search";
-import { addExercises } from "../actions";
 import { FormError } from "@/components/ui/form-error";
+import { Input } from "@/components/ui/input";
+import { ToggleChip } from "@/components/ui/toggle-chip";
+import { useActionForm } from "@/hooks/use-action-form";
+import { useExercisePicker } from "../_hooks/use-exercise-picker";
+import type { CatalogGroup } from "../_types";
+import { addExercises } from "../actions";
 
 type PickerFormProps = {
   dayId: string;
@@ -32,8 +39,12 @@ function ExercisePickerForm({
   onDone,
 }: PickerFormProps) {
   const { error, formAction, pending } = useActionForm(addExercises, onDone);
-  const { query, setQuery, visibleIds } = useExerciseSearch(groups);
+  const picker = useExercisePicker(groups, addedIds);
+  // Ticked ids drive the submit label; rows are hidden, never unmounted, so they survive filtering.
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const added = new Set(addedIds);
+  const selectedCount = selectedIds.length;
+  const noMatches = picker.visibleIds.size === 0;
 
   return (
     <form action={formAction} className="flex min-h-0 flex-1 flex-col gap-4">
@@ -45,42 +56,110 @@ function ExercisePickerForm({
         />
         <Input
           type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search exercises"
+          value={picker.query}
+          onChange={(event) => picker.setQuery(event.target.value)}
+          placeholder="Search exercises or muscles"
           aria-label="Search exercises"
           autoComplete="off"
           className="pl-12"
         />
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto">
-        {groups.map((group) => {
-          const items = group.exercises.filter((exercise) => !added.has(exercise.id));
-          const hasMatch = items.some((exercise) => visibleIds.has(exercise.id));
-          if (items.length === 0) return null;
+      <div
+        role="group"
+        aria-label="Filter by muscle group"
+        className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <ToggleChip
+          pressed={picker.filters.length === 0}
+          onPressedChange={() => picker.clearFilters()}
+        >
+          All
+        </ToggleChip>
+        {groups.map((group) => (
+          <ToggleChip
+            key={group.muscleGroup}
+            pressed={picker.filters.includes(group.muscleGroup)}
+            onPressedChange={() => picker.toggleFilter(group.muscleGroup)}
+          >
+            {group.label}
+          </ToggleChip>
+        ))}
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
+        {noMatches ? (
+          <div className="flex flex-col items-start gap-3 py-2">
+            <p className="text-base text-muted-foreground">
+              {picker.isFiltering
+                ? "No exercises match"
+                : "Every exercise is already in this day."}
+            </p>
+            {picker.isFiltering ? (
+              <Button type="button" variant="secondary" onClick={picker.reset}>
+                <X aria-hidden />
+                Clear filters
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
+        <Accordion
+          multiple
+          value={picker.openGroups}
+          onValueChange={picker.setOpenGroups}
+          className="flex flex-col gap-1"
+        >
+          {groups.map((group) => {
+            const items = group.exercises.filter((exercise) => !added.has(exercise.id));
+            const count = picker.counts.get(group.muscleGroup) ?? 0;
+            if (items.length === 0) return null;
 
-          // Rows are hidden rather than unmounted so ticked boxes survive filtering.
-          return (
-            <section key={group.muscleGroup} hidden={!hasMatch} className="flex flex-col gap-1">
-              <h3 className="pb-2 text-sm font-medium text-muted-foreground">{group.label}</h3>
-              {items.map((exercise) => (
-                <label
-                  key={exercise.id}
-                  hidden={!visibleIds.has(exercise.id)}
-                  className="flex min-h-11 items-center justify-between gap-4 text-base"
-                >
-                  {exercise.name}
-                  <Checkbox name="exerciseId" value={exercise.id} />
-                </label>
-              ))}
-            </section>
-          );
-        })}
+            return (
+              <AccordionItem
+                key={group.muscleGroup}
+                value={group.muscleGroup}
+                hidden={count === 0}
+              >
+                <AccordionTrigger>
+                  <span className="flex min-w-0 items-baseline gap-2">
+                    <span className="truncate text-base font-medium">{group.label}</span>
+                    <span className="text-sm text-muted-foreground tabular-nums">{count}</span>
+                  </span>
+                </AccordionTrigger>
+                <AccordionPanel>
+                  <div className="flex flex-col pb-2">
+                    {items.map((exercise) => (
+                      <label
+                        key={exercise.id}
+                        hidden={!picker.visibleIds.has(exercise.id)}
+                        className="flex min-h-11 items-center justify-between gap-4 text-base"
+                      >
+                        {exercise.name}
+                        <Checkbox
+                          name="exerciseId"
+                          value={exercise.id}
+                          checked={selectedIds.includes(exercise.id)}
+                          onCheckedChange={(checked) =>
+                            setSelectedIds((current) =>
+                              checked
+                                ? [...current, exercise.id]
+                                : current.filter((id) => id !== exercise.id),
+                            )
+                          }
+                        />
+                      </label>
+                    ))}
+                  </div>
+                </AccordionPanel>
+              </AccordionItem>
+            );
+          })}
+        </Accordion>
       </div>
       <FormError message={error} />
       <Button type="submit" disabled={pending}>
         <Plus aria-hidden />
-        Add selected
+        {selectedCount === 0
+          ? "Add exercises"
+          : `Add ${selectedCount} ${selectedCount === 1 ? "exercise" : "exercises"}`}
       </Button>
     </form>
   );

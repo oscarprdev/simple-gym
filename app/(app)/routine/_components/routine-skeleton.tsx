@@ -15,10 +15,10 @@ import {
 } from "./routine-layout";
 
 /**
- * Mirrors `RoutineView`: header, collapsed day tiles (summary row with name,
- * count and chevron, 92px each; three is the usual number of days) and the
- * add-day tile. Day tiles open collapsed in the real page, except when there
- * is a single day, which is rare enough to ignore here.
+ * Mirrors `RoutineView`: header, the add-day tile first, then collapsed day
+ * tiles (summary row with name, count and chevron, 92px each; three is the
+ * usual number of days). Day tiles open collapsed in the real page, except when
+ * there is a single day, which is rare enough to ignore here.
  */
 export function RoutineSkeleton() {
   return (
@@ -29,6 +29,15 @@ export function RoutineSkeleton() {
         description={<Skeleton className="h-lh w-56" />}
       />
       <Bento as="ul">
+        <BentoCard as="li" size="compact">
+          <div className={ADD_DAY_FORM}>
+            <div className={ADD_DAY_ROW}>
+              <Skeleton className={cn(INPUT_HEIGHT, "min-w-0 flex-1 rounded-xl")} />
+              <Skeleton className={cn(ADD_DAY_BUTTON_HEIGHT, "w-32 shrink-0 rounded-full")} />
+            </div>
+            <div className={FORM_ERROR_MIN_HEIGHT} />
+          </div>
+        </BentoCard>
         {[0, 1, 2].map((key) => (
           <BentoCard as="li" key={key} span="stack" className="p-0">
             <div className={DAY_SUMMARY_LAYOUT}>
@@ -40,15 +49,6 @@ export function RoutineSkeleton() {
             </div>
           </BentoCard>
         ))}
-        <BentoCard as="li" size="compact">
-          <div className={ADD_DAY_FORM}>
-            <div className={ADD_DAY_ROW}>
-              <Skeleton className={cn(INPUT_HEIGHT, "min-w-0 flex-1 rounded-xl")} />
-              <Skeleton className={cn(ADD_DAY_BUTTON_HEIGHT, "w-32 shrink-0 rounded-full")} />
-            </div>
-            <div className={FORM_ERROR_MIN_HEIGHT} />
-          </div>
-        </BentoCard>
       </Bento>
     </Page>
   );

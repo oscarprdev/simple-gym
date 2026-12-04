@@ -205,6 +205,25 @@
 }
 
 /*
+ * Accordion panel (components/ui/accordion.tsx): base-ui measures the open height
+ * into --accordion-panel-height and keeps the panel mounted while it transitions
+ * (data-starting-style / data-ending-style). Height is the one layout property we
+ * animate here, on a short list inside a sheet, same exception as <details>.
+ */
+.ui-accordion-panel {
+  height: var(--accordion-panel-height);
+  overflow: clip;
+  transition: height var(--motion-enter) var(--ease-out);
+}
+.ui-accordion-panel[data-starting-style],
+.ui-accordion-panel[data-ending-style] {
+  height: 0;
+}
+.ui-accordion-panel[data-ending-style] {
+  transition-duration: var(--motion-exit);
+}
+
+/*
  * React <ViewTransition> (workout screen): a completed tile fades/scales out,
  * its chip fades in. `default="none"` on the components keeps everything else
  * static, and the root snapshot is not cross-faded.
