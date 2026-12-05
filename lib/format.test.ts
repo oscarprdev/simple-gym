@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDecimal, formatNumber, getInitial } from "./format";
+import { formatDecimal, formatElapsed, formatNumber, getInitial } from "./format";
 
 describe("formatNumber", () => {
   it("rounds and groups thousands", () => {
@@ -38,5 +38,21 @@ describe("getInitial", () => {
   it("falls back to a placeholder for an empty name", () => {
     expect(getInitial("")).toBe("?");
     expect(getInitial("   ")).toBe("?");
+  });
+});
+
+describe("formatElapsed", () => {
+  it("formats mm:ss", () => {
+    expect(formatElapsed(0)).toBe("00:00");
+    expect(formatElapsed(83_000)).toBe("01:23");
+    expect(formatElapsed(59_999)).toBe("00:59");
+  });
+  it("switches to h:mm:ss past one hour", () => {
+    expect(formatElapsed(3_600_000)).toBe("1:00:00");
+    expect(formatElapsed(3_725_000)).toBe("1:02:05");
+  });
+  it("clamps negatives and invalid values to 00:00", () => {
+    expect(formatElapsed(-5000)).toBe("00:00");
+    expect(formatElapsed(Number.NaN)).toBe("00:00");
   });
 });

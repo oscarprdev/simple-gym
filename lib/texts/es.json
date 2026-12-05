@@ -241,7 +241,9 @@
   },
   "workout": {
     "header": {
-      "completed": "Completados {done}/{total}"
+      "completed": "Completados {done}/{total}",
+      "rest": "Descanso {time}",
+      "restPlaceholder": "--:--"
     },
     "emptyDay": "Este día no tiene ejercicios. Añádelos en tu rutina.",
     "completedLabel": "Completados",
