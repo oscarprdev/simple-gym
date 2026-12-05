@@ -79,6 +79,7 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - Plan line (`PlanLine`, under the tile title and in the edit sheet): "Plan: N series · logged de N", or a Check + "Plan cumplido" once logged >= planned (`getPlanProgress` in `_utils.ts`). `WorkoutExercise.plannedSets` = `routine_day_exercises.sets`, read by the template query already in the `getWorkoutDetail` batch; null (no line) when the day was deleted or the exercise left the template.
 - The plan is only a hint: it never blocks adding sets nor the Complete button, and the add-set prefill ignores it.
 - Pending tiles stay compact: no history or no sets render a single muted line instead of a headed section.
+- Sets per muscle group (`MuscleSetsSummary`, under the completed strip, above pending tiles): `getLoggedMuscleSets` (`_utils.ts`, tested) feeds every exercise's logged set count to `computePlannedPoints` (same credit map and fixed group order as the dashboard, groups > 0 only, `formatSets` decimals). Data comes from the already-loaded detail (`WorkoutExercise.muscleGroup` is selected in the existing queries, no extra query). Hidden while no set is logged; no skeleton (data-dependent height). No plan comparison.
 - Chip opens `ExerciseSheet` (bottom sheet): edit/delete sets, add set, reopen. It renders from server props, so it stays in sync after each action's `revalidatePath`; no client state.
 
 ## Goals

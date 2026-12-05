@@ -1,3 +1,5 @@
+import type { MuscleGroup } from "@/lib/muscle-load";
+
 export type LoggedSet = { id: string; reps: number; weight: number };
 
 export type PastSet = { reps: number; weight: number };
@@ -24,6 +26,7 @@ export type LiftStats = {
 export type WorkoutExercise = {
   exerciseId: string;
   name: string;
+  muscleGroup: MuscleGroup;
   sets: LoggedSet[];
   /** Up to 3 previous sessions of this exercise, most recent first. */
   history: PastSession[];

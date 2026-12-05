@@ -6,6 +6,7 @@ import {
   getPlanProgress,
   suggestSet,
   getTotals,
+  getLoggedMuscleSets,
   isNewPr,
   splitExercises,
 } from "./_utils";
@@ -27,9 +28,11 @@ const exercise = (
   name: string,
   completedAt: number | null,
   sets: LoggedSet[] = [],
+  muscleGroup: WorkoutExercise["muscleGroup"] = "chest",
 ): WorkoutExercise => ({
   exerciseId: name,
   name,
+  muscleGroup,
   sets,
   history: [],
   completedAt,
@@ -203,5 +206,32 @@ describe("getPlanProgress", () => {
   it("handles a plan of one", () => {
     expect(getPlanProgress(1, 0)).toEqual({ kind: "in-progress", planned: 1, logged: 0 });
     expect(getPlanProgress(1, 1)).toEqual({ kind: "done", planned: 1, logged: 1 });
+  });
+});
+
+describe("getLoggedMuscleSets", () => {
+  it("is empty when nothing is logged", () => {
+    expect(getLoggedMuscleSets([exercise("Press", null)])).toEqual([]);
+  });
+
+  it("credits secondaries with the dashboard map, in fixed group order", () => {
+    const result = getLoggedMuscleSets([
+      exercise("Remo", null, [set(8, 50, "a")], "back"),
+      exercise("Press", null, [set(8, 60, "b"), set(8, 60, "c")], "chest"),
+    ]);
+    expect(result).toEqual([
+      { group: "chest", points: 2 },
+      { group: "back", points: 1 },
+      { group: "biceps", points: 0.5 },
+      { group: "triceps", points: 1 },
+    ]);
+  });
+
+  it("sums exercises of the same group and counts completed ones", () => {
+    const result = getLoggedMuscleSets([
+      exercise("Curl", 100, [set(10, 15, "a")], "biceps"),
+      exercise("Martillo", null, [set(10, 12, "b"), set(10, 12, "c")], "biceps"),
+    ]);
+    expect(result).toEqual([{ group: "biceps", points: 3 }]);
   });
 });

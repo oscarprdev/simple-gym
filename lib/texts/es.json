@@ -237,6 +237,11 @@
     },
     "emptyDay": "Este día no tiene ejercicios. Añádelos en tu rutina.",
     "completedLabel": "Completados",
+    "muscles": {
+      "label": "Series por grupo",
+      "item": "{group} {points}",
+      "separator": " · "
+    },
     "completedChip": "{name}, completado. Abrir detalles",
     "set": {
       "bodyweight": "{reps} reps",

@@ -1,4 +1,5 @@
 import { formatDecimal } from "@/lib/format";
+import { computePlannedPoints, type PlannedPoint } from "@/lib/muscle-load";
 import { t } from "@/lib/texts";
 import type {
   Goal,
@@ -34,6 +35,17 @@ export function splitExercises(exercises: WorkoutExercise[]) {
     .filter((e) => e.completedAt !== null)
     .sort((a, b) => a.completedAt! - b.completedAt!);
   return { pending, completed };
+}
+
+/**
+ * Sets logged so far in this workout -> credited points per muscle group, with
+ * the same credit map and group order as the dashboard (`computePlannedPoints`
+ * is the shared "sets per group" math). Only groups with points > 0.
+ */
+export function getLoggedMuscleSets(exercises: WorkoutExercise[]): PlannedPoint[] {
+  return computePlannedPoints(
+    exercises.map((exercise) => ({ group: exercise.muscleGroup, sets: exercise.sets.length })),
+  );
 }
 
 export function getTotals(exercises: WorkoutExercise[]) {

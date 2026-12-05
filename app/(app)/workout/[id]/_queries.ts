@@ -162,6 +162,7 @@ export async function getWorkoutDetail(
           .select({
             exerciseId: exercises.id,
             name: exercises.name,
+            muscleGroup: exercises.muscleGroup,
             plannedSets: routineDayExercises.sets,
           })
           .from(routineDayExercises)
@@ -174,6 +175,7 @@ export async function getWorkoutDetail(
         id: workoutSets.id,
         exerciseId: workoutSets.exerciseId,
         name: exercises.name,
+        muscleGroup: exercises.muscleGroup,
         reps: workoutSets.reps,
         weight: workoutSets.weight,
       })
@@ -185,6 +187,7 @@ export async function getWorkoutDetail(
       .select({
         exerciseId: workoutExercises.exerciseId,
         name: exercises.name,
+        muscleGroup: exercises.muscleGroup,
         completedAt: workoutExercises.completedAt,
       })
       .from(workoutExercises)
@@ -196,17 +199,21 @@ export async function getWorkoutDetail(
 
   // Template exercises first; logged exercises no longer in the template
   // (e.g. the day was deleted) are appended so logged data never disappears.
-  const base = template.map(({ exerciseId, name }) => ({ exerciseId, name }));
+  const base = template.map(({ exerciseId, name, muscleGroup }) => ({ exerciseId, name, muscleGroup }));
   for (const set of sets) {
     if (!base.some((exercise) => exercise.exerciseId === set.exerciseId)) {
-      base.push({ exerciseId: set.exerciseId, name: set.name });
+      base.push({ exerciseId: set.exerciseId, name: set.name, muscleGroup: set.muscleGroup });
     }
   }
 
   // Completed exercises always show, even if no longer in template or sets.
   for (const completion of completions) {
     if (!base.some((exercise) => exercise.exerciseId === completion.exerciseId)) {
-      base.push({ exerciseId: completion.exerciseId, name: completion.name });
+      base.push({
+        exerciseId: completion.exerciseId,
+        name: completion.name,
+        muscleGroup: completion.muscleGroup,
+      });
     }
   }
   const plannedSets = new Map(
@@ -220,9 +227,10 @@ export async function getWorkoutDetail(
     id: workout.id,
     dayName: workout.dayName,
     date: workout.date,
-    exercises: base.map(({ exerciseId, name }) => ({
+    exercises: base.map(({ exerciseId, name, muscleGroup }) => ({
       exerciseId,
       name,
+      muscleGroup,
       sets: sets
         .filter((set) => set.exerciseId === exerciseId)
         .map(({ id, reps, weight }) => ({ id, reps, weight })),

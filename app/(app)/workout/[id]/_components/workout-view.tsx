@@ -8,6 +8,7 @@ import { ClosingTile } from "./closing-tile";
 import { CompletedStrip } from "./completed-strip";
 import { DeleteWorkoutDialog } from "./delete-workout-dialog";
 import { ExerciseTile } from "./exercise-tile";
+import { MuscleSetsSummary } from "./muscle-sets-summary";
 import { WorkoutHeader } from "./workout-header";
 import { WORKOUT_PAGE_PADDING } from "./workout-layout";
 
@@ -24,6 +25,7 @@ export function WorkoutView({ workout }: { workout: WorkoutDetail }) {
         total={total}
       />
       <CompletedStrip workoutId={workout.id} exercises={completed} />
+      <MuscleSetsSummary exercises={workout.exercises} />
       {total === 0 ? (
         <Bento>
           <BentoCard as="section" size="compact">
