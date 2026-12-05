@@ -20,7 +20,7 @@ import { auth } from "@/lib/auth";
 import { todayInAppTimezone } from "@/lib/date";
 import { requireSession } from "@/lib/session";
 import { t } from "@/lib/texts";
-import { workoutExerciseTotal } from "./_sql";
+import { workoutCompletedCount, workoutExerciseTotal } from "./_sql";
 import { getTodayWorkouts } from "./_queries";
 import { getTodayCardState } from "./_utils";
 
@@ -126,9 +126,7 @@ export async function switchWorkout(
     await db.delete(workouts).where(
       and(
         eq(workouts.id, active.id),
-        sql`(
-          select count(*) from ${workoutExercises} where ${workoutExercises.workoutId} = ${workouts.id}
-        ) < greatest(1, ${workoutExerciseTotal})`,
+        sql`${workoutCompletedCount} < greatest(1, ${workoutExerciseTotal})`,
       ),
     );
   });

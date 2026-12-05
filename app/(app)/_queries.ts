@@ -3,11 +3,10 @@ import { db } from "@/db";
 import {
   routineDayExercises,
   routineDays,
-  workoutExercises,
   workoutSets,
   workouts,
 } from "@/db/schema";
-import { workoutExerciseTotal } from "./_sql";
+import { workoutCompletedCount, workoutExerciseTotal } from "./_sql";
 import type { TodayWorkout } from "./_utils";
 
 export type HomeDay = {
@@ -32,9 +31,9 @@ export async function getTodayWorkouts(today: string): Promise<TodayWorkout[]> {
       dayId: workouts.dayId,
       dayName: workouts.dayName,
       createdAt: workouts.createdAt,
-      // Template + added exercises: the number to complete.
+      // Every exercise of the workout (same set as the workout page).
       templateCount: workoutExerciseTotal,
-      completedCount: sql<number>`(select count(*)::int from ${workoutExercises} where ${workoutExercises.workoutId} = ${workouts.id})`,
+      completedCount: workoutCompletedCount,
       sets: sql<number>`(select count(*)::int from ${workoutSets} where ${workoutSets.workoutId} = ${workouts.id})`,
     })
     .from(workouts)
