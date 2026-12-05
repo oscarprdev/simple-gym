@@ -4,7 +4,7 @@ import {
   formatSet,
   getGoalProgress,
   getPlanProgress,
-  getSuggestion,
+  suggestSet,
   getTotals,
   isNewPr,
   splitExercises,
@@ -148,20 +148,29 @@ describe("getTotals", () => {
   });
 });
 
-describe("formatSet / getSuggestion", () => {
+describe("formatSet / suggestSet", () => {
   it("formats weighted and bodyweight sets", () => {
     expect(formatSet({ reps: 8, weight: 40 })).toBe("8 × 40 kg");
     expect(formatSet({ reps: 8, weight: 0 })).toBe("8 reps");
     expect(formatSet({ reps: 8, weight: 72.5 })).toBe("8 × 72,5 kg");
   });
 
-  it("suggests the previous session's set at the same position", () => {
-    const history = [{ workoutId: "w", date: "2026-12-01", sets: [{ reps: 10, weight: 50 }, { reps: 8, weight: 55 }] }];
-    expect(getSuggestion([], history)).toEqual({ reps: 10, weight: 50 });
-    expect(getSuggestion([set(10, 50)], history)).toEqual({ reps: 8, weight: 55 });
-    // Past the previous count: last set logged today.
-    expect(getSuggestion([set(1, 1), set(2, 2)], history)).toEqual(set(2, 2));
-    expect(getSuggestion([], [])).toBeNull();
+  it("suggests the last set logged in this workout first", () => {
+    const history = [{ workoutId: "w", date: "2026-12-01", sets: [{ reps: 10, weight: 50 }] }];
+    expect(suggestSet([set(1, 1), set(2, 2)], history)).toEqual({ reps: 2, weight: 2 });
+  });
+
+  it("falls back to the last set of the most recent session", () => {
+    const history = [
+      { workoutId: "w", date: "2026-12-01", sets: [{ reps: 10, weight: 50 }, { reps: 8, weight: 55 }] },
+      { workoutId: "v", date: "2026-11-28", sets: [{ reps: 5, weight: 99 }] },
+    ];
+    expect(suggestSet([], history)).toEqual({ reps: 8, weight: 55 });
+  });
+
+  it("defaults to 10 x 20 without any history", () => {
+    expect(suggestSet([], [])).toEqual({ reps: 10, weight: 20 });
+    expect(suggestSet([], [{ workoutId: "w", date: "2026-12-01", sets: [] }])).toEqual({ reps: 10, weight: 20 });
   });
 });
 

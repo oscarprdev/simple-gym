@@ -15,17 +15,16 @@ export function formatSet({ reps, weight }: PastSet): string {
     : t("workout.set.weighted", { reps, weight: formatDecimal(weight) });
 }
 
+/** Prefill used when an exercise has no history and nothing logged yet. */
+export const DEFAULT_SET: PastSet = { reps: 10, weight: 20 };
+
 /**
- * Suggested numbers for the next set: the previous session's set at the same
- * position, else the last set logged today, else the last set of the previous
- * session.
+ * Prefill for the add-set wheels: the last set logged today, else the last set
+ * of the most recent past session, else `DEFAULT_SET`.
  */
-export function getSuggestion(
-  sets: LoggedSet[],
-  history: PastSession[],
-): PastSet | null {
-  const previous = history[0]?.sets ?? [];
-  return previous[sets.length] ?? sets.at(-1) ?? previous.at(-1) ?? null;
+export function suggestSet(sets: LoggedSet[], history: PastSession[]): PastSet {
+  const last = sets.at(-1) ?? history.find((session) => session.sets.length > 0)?.sets.at(-1);
+  return last ? { reps: last.reps, weight: last.weight } : DEFAULT_SET;
 }
 
 /** Pending exercises keep template order; completed ones follow completion order. */

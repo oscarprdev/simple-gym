@@ -1,6 +1,6 @@
 import { BentoCard } from "@/components/ui/bento";
 import type { WorkoutExercise } from "../_types";
-import { getSuggestion, isNewPr } from "../_utils";
+import { suggestSet, isNewPr } from "../_utils";
 import { AddSetForm } from "./add-set-form";
 import { CompleteExerciseButton } from "./complete-exercise-button";
 import { GoalRow } from "./goal-row";
@@ -17,7 +17,7 @@ export function ExerciseTile({
   workoutId: string;
   exercise: WorkoutExercise;
 }) {
-  const suggestion = getSuggestion(exercise.sets, exercise.history);
+  const suggestion = suggestSet(exercise.sets, exercise.history);
 
   return (
     <BentoCard as="li" span="stack">
@@ -45,8 +45,8 @@ export function ExerciseTile({
           key={exercise.sets.length}
           workoutId={workoutId}
           exerciseId={exercise.exerciseId}
-          defaultReps={suggestion?.reps}
-          defaultWeight={suggestion?.weight}
+          defaultReps={suggestion.reps}
+          defaultWeight={suggestion.weight}
         />
         <CompleteExerciseButton
           workoutId={workoutId}

@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dialog";
 import { t } from "@/lib/texts";
 import type { WorkoutExercise } from "../_types";
-import { getSuggestion } from "../_utils";
+import { suggestSet } from "../_utils";
 import { AddSetForm } from "./add-set-form";
 import { GoalRow } from "./goal-row";
 import { EditSetRow } from "./edit-set-row";
@@ -23,7 +23,7 @@ export function ExerciseSheet({
   workoutId: string;
   exercise: WorkoutExercise;
 }) {
-  const suggestion = getSuggestion(exercise.sets, exercise.history);
+  const suggestion = suggestSet(exercise.sets, exercise.history);
 
   return (
     <DialogContent>
@@ -70,8 +70,8 @@ export function ExerciseSheet({
           key={exercise.sets.length}
           workoutId={workoutId}
           exerciseId={exercise.exerciseId}
-          defaultReps={suggestion?.reps}
-          defaultWeight={suggestion?.weight}
+          defaultReps={suggestion.reps}
+          defaultWeight={suggestion.weight}
         />
       </div>
       <ReopenExerciseButton
