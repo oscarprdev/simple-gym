@@ -2,7 +2,6 @@ import { CalendarDays, Target } from "lucide-react";
 import { Bento, BentoCard } from "@/components/ui/bento";
 import {
   BUTTON_ICON_SIZE,
-  FORM_ERROR_MIN_HEIGHT,
   PROGRESS_TRACK,
 } from "@/components/ui/control-sizes";
 import { Page } from "@/components/ui/page";
@@ -23,6 +22,7 @@ import {
   HISTORY_SECTION,
   HISTORY_SESSION,
   HISTORY_SETS_TEXT,
+  SET_ADD_BUTTON,
   SET_FIELD,
   SET_FIELD_LABEL_TEXT,
   SET_FIELDS_ROW,
@@ -49,8 +49,8 @@ const SESSIONS = [0, 1, 2];
  *   rendering it would push every first-visit tile down.
  * - Tile (~674px): title 28 + plan line 20 (8 gap), goal row 70 (90 when its detail wraps), history
  *   list of 3 sessions 188 (a first-time lift is a single 20px line), "No sets
- *   logged yet" 20 (a tile with sets grows by 24 + 44 per set), add-set form
- *   160 and Complete exercise 48, with 20px gaps and padding.
+ *   logged yet" 20 (a tile with sets grows by 24 + 44 per set), add-set row
+ *   76 and Complete exercise 48, with 20px gaps and padding.
  * Text placeholders are `h-lh` blocks using the real text classes.
  */
 export function WorkoutSkeleton() {
@@ -111,9 +111,8 @@ export function WorkoutSkeleton() {
                       <Skeleton className={cn(SET_INPUT_HEIGHT, "rounded-xl")} />
                     </div>
                   ))}
+                  <Skeleton className={cn(BUTTON_ICON_SIZE, SET_ADD_BUTTON, "rounded-full")} />
                 </div>
-                <Skeleton className={cn(ACTION_BUTTON_HEIGHT, "rounded-full")} />
-                <div className={FORM_ERROR_MIN_HEIGHT} />
               </div>
               <Skeleton className={cn(ACTION_BUTTON_HEIGHT, "rounded-full")} />
             </div>

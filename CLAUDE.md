@@ -53,6 +53,7 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - Home (`app/(app)/`) starts or resumes today's workout via the Today card; `/workout/[id]` logs sets. Sets list is server-driven (no client state); add/delete are server actions with `revalidatePath`.
 - History per exercise comes from one window-function query (last 3 sessions, current workout excluded).
 - Server actions import shared plumbing from `lib/actions.ts` (`ActionState`, `parseId`, `run`, `done`, `invalidRequest`; plain module, no `"use server"`). Keep `requireSession`, parsing, `revalidatePath` and `redirect` outside `run`. Feature-specific messages stay in the feature.
+- Add-set form is a single row (`[Reps] [Peso] [round +]`, `grid-cols-[1fr_1fr_auto]`). `FormError` takes no height when empty (`sr-only` live region, no reserved band or gap); it joins the flow only with a message.
 - Forms use `hooks/use-action-form.ts` (`useActionForm`) and `components/ui/form-error.tsx` (`FormError`).
 
 ## Routine ordering

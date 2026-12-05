@@ -7,7 +7,7 @@ import { FormError } from "@/components/ui/form-error";
 import { t } from "@/lib/texts";
 import { useAddSetForm } from "../_hooks/use-add-set-form";
 import {
-  ACTION_BUTTON_HEIGHT,
+  SET_ADD_BUTTON,
   SET_FIELD,
   SET_FIELD_LABEL_TEXT,
   SET_FIELDS_ROW,
@@ -55,11 +55,16 @@ export function AddSetForm({
             required
           />
         </label>
+        <Button
+          type="submit"
+          size="icon"
+          disabled={pending}
+          aria-label={t("workout.addSet.submit")}
+          className={SET_ADD_BUTTON}
+        >
+          <Plus aria-hidden />
+        </Button>
       </div>
-      <Button type="submit" disabled={pending} variant="secondary" className={ACTION_BUTTON_HEIGHT}>
-        <Plus aria-hidden />
-        {t("workout.addSet.submit")}
-      </Button>
       <FormError message={error} />
     </form>
   );

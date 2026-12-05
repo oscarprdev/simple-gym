@@ -28,11 +28,14 @@ export const HISTORY_LABEL_TEXT = "text-sm font-medium";
 export const HISTORY_DATE_TEXT = "text-xs";
 export const HISTORY_SETS_TEXT = "text-base";
 
-/** Bottom of the tile: add-set form (160px) stacked over Complete exercise (48px). */
+/** Bottom of the tile: add-set row (56 + label 16 + 4 = 76px) over Complete exercise (48px). */
 export const ACTIONS_STACK = "flex flex-col gap-3";
 export const SET_FORM = "flex flex-col gap-2";
-export const SET_FIELDS_ROW = "flex gap-3";
-export const SET_FIELD = "flex min-w-0 flex-1 flex-col gap-1";
+/** Reps, weight and the round add button in ONE row (also at 360px). */
+export const SET_FIELDS_ROW = "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-3";
+export const SET_FIELD = "flex min-w-0 flex-col gap-1";
+/** Centres the 44px add button on the 56px input (6px = (56 - 44) / 2). */
+export const SET_ADD_BUTTON = "mb-1.5";
 export const SET_FIELD_LABEL_TEXT = "text-xs";
 export const SET_INPUT_HEIGHT = "h-14";
 export const ACTION_BUTTON_HEIGHT = "h-12";

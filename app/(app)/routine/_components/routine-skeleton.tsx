@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { Bento, BentoCard } from "@/components/ui/bento";
-import { FORM_ERROR_MIN_HEIGHT, INPUT_HEIGHT } from "@/components/ui/control-sizes";
+import { INPUT_HEIGHT } from "@/components/ui/control-sizes";
 import { Page, PageHeader } from "@/components/ui/page";
 import { Skeleton } from "@/components/ui/skeleton";
 import { t } from "@/lib/texts";
@@ -37,7 +37,6 @@ export function RoutineSkeleton() {
               <Skeleton className={cn(INPUT_HEIGHT, "min-w-0 flex-1 rounded-xl")} />
               <Skeleton className={cn(ADD_DAY_BUTTON_HEIGHT, "w-32 shrink-0 rounded-full")} />
             </div>
-            <div className={FORM_ERROR_MIN_HEIGHT} />
           </div>
         </BentoCard>
         {[0, 1, 2].map((key) => (

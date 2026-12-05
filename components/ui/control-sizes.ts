@@ -13,7 +13,5 @@ export const BUTTON_ICON_SIZE = "size-11";
 export const SELECT_TRIGGER_MIN_HEIGHT = "min-h-11";
 /** Default `Input` height. */
 export const INPUT_HEIGHT = "h-12";
-/** Space `FormError` always reserves, even when empty. */
-export const FORM_ERROR_MIN_HEIGHT = "min-h-5";
 /** Slim progress bar track (`ProgressBar`, workout header progress). */
 export const PROGRESS_TRACK = "h-1.5 rounded-full";
