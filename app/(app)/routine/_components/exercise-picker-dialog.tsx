@@ -143,7 +143,7 @@ function ExercisePickerForm({
                       <label
                         key={exercise.id}
                         hidden={!picker.visibleIds.has(exercise.id)}
-                        className="flex min-h-11 items-center justify-between gap-4 text-base"
+                        className="flex min-h-11 items-center justify-between gap-4 text-sm"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           {exercise.name}
