@@ -2,12 +2,15 @@ import { ChevronDown, Dumbbell } from "lucide-react";
 import { BentoCard } from "@/components/ui/bento";
 import { t, tn } from "@/lib/texts";
 import type { CatalogGroup, RoutineDay } from "../_types";
+import { otherDayNames, totalPlannedSets, type ExercisePlacement } from "../_utils";
 import { DeleteDayDialog } from "./delete-day-dialog";
+import { PlannedPointsBreakdown, plannedPointsLine } from "./planned-points";
 import { ExercisePickerDialog } from "./exercise-picker-dialog";
 import { RenameDayDialog } from "./rename-day-dialog";
 import {
   DAY_COUNT_TEXT,
   DAY_NAME_TEXT,
+  DAY_POINTS_TEXT,
   DAY_SUMMARY_LAYOUT,
   DAY_SUMMARY_TEXT,
 } from "./routine-layout";
@@ -21,13 +24,23 @@ import { SortableExerciseList } from "./sortable-exercise-list";
 export function DayCard({
   day,
   groups,
+  placements,
   defaultOpen = false,
 }: {
   day: RoutineDay;
   groups: CatalogGroup[];
+  /** exerciseId -> every day containing it, built once for the whole routine. */
+  placements: Record<string, ExercisePlacement[]>;
   defaultOpen?: boolean;
 }) {
   const count = day.exercises.length;
+  const addedIds = day.exercises.map((exercise) => exercise.exerciseId);
+  // Only exercises that live in OTHER days (the picker hides this day's own).
+  const otherDays: Record<string, string[]> = {};
+  for (const exerciseId of Object.keys(placements)) {
+    const names = otherDayNames(placements, exerciseId, day.id);
+    if (names.length > 0) otherDays[exerciseId] = names;
+  }
 
   return (
     <BentoCard as="li" span="stack" className="p-0">
@@ -35,9 +48,23 @@ export function DayCard({
         <summary className={`${DAY_SUMMARY_LAYOUT} cursor-pointer list-none rounded-card outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden`}>
           <span className={DAY_SUMMARY_TEXT}>
             <h2 className={`truncate ${DAY_NAME_TEXT}`}>{day.name}</h2>
-            <span className={`${DAY_COUNT_TEXT} text-muted-foreground tabular-nums`}>
-              {tn("units.exercise", count)}
-            </span>
+            {count === 0 ? (
+              <span className={`${DAY_COUNT_TEXT} text-muted-foreground`}>
+                {t("routine.summary.empty")}
+              </span>
+            ) : (
+              <>
+                <span className={`${DAY_COUNT_TEXT} text-muted-foreground tabular-nums`}>
+                  {t("routine.summary.counts", {
+                    exercises: tn("units.exercise", count),
+                    sets: tn("units.set", totalPlannedSets(day.exercises)),
+                  })}
+                </span>
+                <span className={`${DAY_POINTS_TEXT} text-muted-foreground tabular-nums`}>
+                  {plannedPointsLine(day.exercises)}
+                </span>
+              </>
+            )}
           </span>
           <ChevronDown
             className="size-5 shrink-0 text-muted-foreground transition-[rotate] duration-(--motion-enter) group-open:rotate-180"
@@ -51,7 +78,10 @@ export function DayCard({
               {t("routine.noExercises")}
             </p>
           ) : (
-            <SortableExerciseList dayId={day.id} exercises={day.exercises} />
+            <>
+              <SortableExerciseList dayId={day.id} exercises={day.exercises} />
+              <PlannedPointsBreakdown exercises={day.exercises} />
+            </>
           )}
           <div className="flex items-center gap-1">
             <div className="flex-1 [&>button]:w-full">
@@ -59,7 +89,8 @@ export function DayCard({
                 dayId={day.id}
                 dayName={day.name}
                 groups={groups}
-                addedIds={day.exercises.map((exercise) => exercise.exerciseId)}
+                addedIds={addedIds}
+                otherDays={otherDays}
               />
             </div>
             <RenameDayDialog dayId={day.id} name={day.name} />

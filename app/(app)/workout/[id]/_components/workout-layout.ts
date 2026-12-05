@@ -14,6 +14,10 @@ export const HEADER_STATUS_TEXT = "text-sm font-medium";
 
 /** Exercise tile pieces, top to bottom. */
 export const TILE_TITLE_TEXT = "text-xl font-semibold";
+/** Title block: title, optional PR badge and plan line. */
+export const TILE_HEADER = "flex flex-col items-start gap-2";
+/** Plan line (one 20px line): "Plan: 3 series · 2 de 3". */
+export const PLAN_LINE = "flex items-center gap-2 text-sm text-muted-foreground tabular-nums";
 /** Goal row with a goal: 70px (one-line detail) to 90px (two lines). */
 export const GOAL_ROW_LAYOUT = "flex min-h-11 flex-col justify-center gap-1.5 py-1";
 /** One-line empty states ("First time — no history yet", "No sets logged yet"). */

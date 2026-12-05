@@ -12,6 +12,7 @@ import { getSuggestion } from "../_utils";
 import { AddSetForm } from "./add-set-form";
 import { GoalRow } from "./goal-row";
 import { EditSetRow } from "./edit-set-row";
+import { PlanLine } from "./plan-line";
 import { ReopenExerciseButton } from "./reopen-exercise-button";
 
 /** Bottom sheet for a completed exercise; props come from server data, so it stays in sync after each action. */
@@ -34,6 +35,7 @@ export function ExerciseSheet({
           <X aria-hidden />
         </DialogClose>
       </div>
+      <PlanLine plannedSets={exercise.plannedSets} loggedSets={exercise.sets.length} />
       <DialogDescription className="sr-only">
         {t("workout.sheet.description")}
       </DialogDescription>

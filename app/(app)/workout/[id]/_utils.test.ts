@@ -3,6 +3,7 @@ import type { LiftStats, LoggedSet, WorkoutExercise } from "./_types";
 import {
   formatSet,
   getGoalProgress,
+  getPlanProgress,
   getSuggestion,
   getTotals,
   isNewPr,
@@ -32,6 +33,7 @@ const exercise = (
   sets,
   history: [],
   completedAt,
+  plannedSets: null,
   goal: null,
   stats: stats(),
 });
@@ -160,5 +162,37 @@ describe("formatSet / getSuggestion", () => {
     // Past the previous count: last set logged today.
     expect(getSuggestion([set(1, 1), set(2, 2)], history)).toEqual(set(2, 2));
     expect(getSuggestion([], [])).toBeNull();
+  });
+});
+
+describe("getPlanProgress", () => {
+  it("is none without a plan", () => {
+    expect(getPlanProgress(null, 2)).toEqual({ kind: "none" });
+  });
+
+  it("is none for a non-positive plan", () => {
+    expect(getPlanProgress(0, 0)).toEqual({ kind: "none" });
+    expect(getPlanProgress(-1, 2)).toEqual({ kind: "none" });
+  });
+
+  it("is in progress at 0 logged sets", () => {
+    expect(getPlanProgress(3, 0)).toEqual({ kind: "in-progress", planned: 3, logged: 0 });
+  });
+
+  it("is in progress below the plan", () => {
+    expect(getPlanProgress(3, 1)).toEqual({ kind: "in-progress", planned: 3, logged: 1 });
+  });
+
+  it("is done exactly at the plan", () => {
+    expect(getPlanProgress(3, 3)).toEqual({ kind: "done", planned: 3, logged: 3 });
+  });
+
+  it("stays done above the plan (never blocks extra sets)", () => {
+    expect(getPlanProgress(3, 5)).toEqual({ kind: "done", planned: 3, logged: 5 });
+  });
+
+  it("handles a plan of one", () => {
+    expect(getPlanProgress(1, 0)).toEqual({ kind: "in-progress", planned: 1, logged: 0 });
+    expect(getPlanProgress(1, 1)).toEqual({ kind: "done", planned: 1, logged: 1 });
   });
 });

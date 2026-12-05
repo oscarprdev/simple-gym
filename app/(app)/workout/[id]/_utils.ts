@@ -81,3 +81,21 @@ export function isNewPr(sets: LoggedSet[], previousHeaviest: number | null): boo
   const today = Math.max(0, ...sets.map((set) => set.weight));
   return today > previousHeaviest;
 }
+
+export type PlanProgress =
+  | { kind: "none" }
+  | { kind: "in-progress"; planned: number; logged: number }
+  | { kind: "done"; planned: number; logged: number };
+
+/** Planned sets are a hint only: it never limits logging or completing. */
+export function getPlanProgress(
+  plannedSets: number | null,
+  loggedSets: number,
+): PlanProgress {
+  if (plannedSets === null || plannedSets <= 0) return { kind: "none" };
+  return {
+    kind: loggedSets >= plannedSets ? "done" : "in-progress",
+    planned: plannedSets,
+    logged: loggedSets,
+  };
+}

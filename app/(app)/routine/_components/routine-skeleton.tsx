@@ -11,14 +11,15 @@ import {
   ADD_DAY_ROW,
   DAY_COUNT_TEXT,
   DAY_NAME_TEXT,
+  DAY_POINTS_TEXT,
   DAY_SUMMARY_LAYOUT,
   DAY_SUMMARY_TEXT,
 } from "./routine-layout";
 
 /**
  * Mirrors `RoutineView`: header, the add-day tile first, then collapsed day
- * tiles (summary row with name, count and chevron, 92px each; three is the
- * usual number of days). Day tiles open collapsed in the real page, except when
+ * tiles (summary row with name, counts line, planned-points line (one line, the
+ * common case) and chevron; three is the usual number of days). Day tiles open collapsed in the real page, except when
  * there is a single day, which is rare enough to ignore here.
  */
 export function RoutineSkeleton() {
@@ -44,7 +45,8 @@ export function RoutineSkeleton() {
             <div className={DAY_SUMMARY_LAYOUT}>
               <span className={DAY_SUMMARY_TEXT}>
                 <Skeleton className={cn("h-lh w-32", DAY_NAME_TEXT)} />
-                <Skeleton className={cn("h-lh w-20", DAY_COUNT_TEXT)} />
+                <Skeleton className={cn("h-lh w-40", DAY_COUNT_TEXT)} />
+                <Skeleton className={cn("h-lh w-56 max-w-full", DAY_POINTS_TEXT)} />
               </span>
               <ChevronDown className="size-5 shrink-0 text-muted-foreground" aria-hidden />
             </div>

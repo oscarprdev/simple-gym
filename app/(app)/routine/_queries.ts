@@ -2,6 +2,7 @@ import { asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { EXERCISE_CATALOG } from "@/db/exercises";
 import { exercises, routineDayExercises, routineDays } from "@/db/schema";
+import { MUSCLE_LABELS } from "@/lib/muscle-load";
 import type { CatalogGroup, RoutineDay } from "./_types";
 
 export async function getRoutineDays(): Promise<RoutineDay[]> {
@@ -13,6 +14,8 @@ export async function getRoutineDays(): Promise<RoutineDay[]> {
         dayId: routineDayExercises.dayId,
         exerciseId: routineDayExercises.exerciseId,
         name: exercises.name,
+        muscleGroup: exercises.muscleGroup,
+        sets: routineDayExercises.sets,
       })
       .from(routineDayExercises)
       .innerJoin(exercises, eq(exercises.id, routineDayExercises.exerciseId))
@@ -24,7 +27,14 @@ export async function getRoutineDays(): Promise<RoutineDay[]> {
     name: day.name,
     exercises: entries
       .filter((entry) => entry.dayId === day.id)
-      .map(({ entryId, exerciseId, name }) => ({ entryId, exerciseId, name })),
+      .map((entry) => ({
+        entryId: entry.entryId,
+        exerciseId: entry.exerciseId,
+        name: entry.name,
+        muscleGroup: entry.muscleGroup,
+        groupLabel: MUSCLE_LABELS[entry.muscleGroup],
+        sets: entry.sets,
+      })),
   }));
 }
 

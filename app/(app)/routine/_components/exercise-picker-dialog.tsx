@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Search, X } from "lucide-react";
+import { Plus, Search, Star, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -30,6 +30,8 @@ type PickerFormProps = {
   dayId: string;
   groups: CatalogGroup[];
   addedIds: string[];
+  /** exerciseId -> names of the OTHER days that already contain it. */
+  otherDays: Record<string, string[]>;
   onDone: () => void;
 };
 
@@ -37,6 +39,7 @@ function ExercisePickerForm({
   dayId,
   groups,
   addedIds,
+  otherDays,
   onDone,
 }: PickerFormProps) {
   const { error, formAction, pending } = useActionForm(addExercises, onDone);
@@ -133,7 +136,22 @@ function ExercisePickerForm({
                         hidden={!picker.visibleIds.has(exercise.id)}
                         className="flex min-h-11 items-center justify-between gap-4 text-base"
                       >
-                        {exercise.name}
+                        <span className="flex min-w-0 items-center gap-2">
+                          {exercise.name}
+                          {otherDays[exercise.id] ? (
+                            <>
+                              <Star
+                                className="size-4 shrink-0 fill-current text-muted-foreground"
+                                aria-hidden
+                              />
+                              <span className="sr-only">
+                                {t("routine.picker.alreadyIn", {
+                                  days: otherDays[exercise.id].join(", "),
+                                })}
+                              </span>
+                            </>
+                          ) : null}
+                        </span>
                         <Checkbox
                           name="exerciseId"
                           value={exercise.id}
@@ -171,6 +189,7 @@ export function ExercisePickerDialog({
   dayName,
   groups,
   addedIds,
+  otherDays,
 }: Omit<PickerFormProps, "onDone"> & { dayName: string }) {
   // Open state must be controlled so the dialog can close after adding.
   const [open, setOpen] = useState(false);
@@ -194,6 +213,7 @@ export function ExercisePickerDialog({
           dayId={dayId}
           groups={groups}
           addedIds={addedIds}
+          otherDays={otherDays}
           onDone={() => setOpen(false)}
         />
       </DialogContent>

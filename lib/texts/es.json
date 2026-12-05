@@ -51,7 +51,8 @@
     "setNotFound": "Esta serie ya no existe.",
     "logSetFirst": "Registra al menos una serie antes de completar este ejercicio.",
     "exerciseNotCompleted": "Este ejercicio no está completado.",
-    "workoutNotFound": "Este entrenamiento ya no existe."
+    "workoutNotFound": "Este entrenamiento ya no existe.",
+    "invalidPlannedSets": "Las series deben ser un número entero de 1 a 20."
   },
   "a11y": {
     "signOut": "Cerrar sesión",
@@ -192,7 +193,22 @@
       "reorder": "Reordenar {name}",
       "fallbackName": "ejercicio"
     },
+    "sets": {
+      "decrease": "Quitar una serie a {name}",
+      "increase": "Añadir una serie a {name}"
+    },
+    "summary": {
+      "counts": "{exercises} · {sets}",
+      "empty": "Sin ejercicios todavía"
+    },
+    "plan": {
+      "label": "Series planificadas",
+      "item": "{group} {points}",
+      "separator": " · ",
+      "hint": "1 serie cuenta 1 para el grupo principal y ½ para los secundarios."
+    },
     "picker": {
+      "alreadyIn": "Ya está en {days}",
       "add": "Añadir ejercicios",
       "addCount": {
         "one": "Añadir {count} ejercicio",
@@ -239,6 +255,19 @@
       "reps": "Reps",
       "weight": "Peso (kg)",
       "submit": "Añadir serie"
+    },
+    "plan": {
+      "label": { "one": "Plan: {count} serie", "other": "Plan: {count} series" },
+      "progress": "{logged} de {planned}",
+      "done": "Plan cumplido",
+      "aria": {
+        "one": "Plan de {count} serie. Hechas hoy: {logged}.",
+        "other": "Plan de {count} series. Hechas hoy: {logged}."
+      },
+      "ariaDone": {
+        "one": "Plan cumplido: {logged} series hechas de {count} planificada.",
+        "other": "Plan cumplido: {logged} series hechas de {count} planificadas."
+      }
     },
     "completeExercise": "Completar ejercicio",
     "reopenExercise": "Reabrir ejercicio",

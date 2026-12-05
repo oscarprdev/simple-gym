@@ -4,6 +4,7 @@ import {
   MUSCLE_CONTRIBUTIONS,
   compareMuscleSets,
   computeMuscleSets,
+  computePlannedPoints,
   formatSets,
   formatSetsDelta,
 } from "./muscle-load";
@@ -80,5 +81,84 @@ describe("formatSetsDelta", () => {
     expect(formatSetsDelta(2)).toBe("+2");
     expect(formatSetsDelta(-1.5)).toBe("−1,5");
     expect(formatSetsDelta(0)).toBe("=");
+  });
+});
+
+describe("computePlannedPoints", () => {
+  it("is empty for an empty day", () => {
+    expect(computePlannedPoints([])).toEqual([]);
+  });
+
+  it("credits sets x weight: chest 4+3+3 sets -> chest 10 + triceps 5", () => {
+    expect(
+      computePlannedPoints([
+        { group: "chest", sets: 4 },
+        { group: "chest", sets: 3 },
+        { group: "chest", sets: 3 },
+      ]),
+    ).toEqual([
+      { group: "chest", points: 10 },
+      { group: "triceps", points: 5 },
+    ]);
+  });
+
+  it("gives biceps half of the back sets on top of direct biceps sets", () => {
+    expect(
+      computePlannedPoints([
+        { group: "back", sets: 3 },
+        { group: "biceps", sets: 3 },
+      ]),
+    ).toEqual([
+      { group: "back", points: 3 },
+      { group: "biceps", points: 4.5 },
+    ]);
+  });
+
+  it("sums halves from chest and back with direct triceps", () => {
+    expect(
+      computePlannedPoints([
+        { group: "chest", sets: 3 },
+        { group: "back", sets: 3 },
+        { group: "triceps", sets: 2 },
+      ]),
+    ).toEqual([
+      { group: "chest", points: 3 },
+      { group: "back", points: 3 },
+      { group: "biceps", points: 1.5 },
+      { group: "triceps", points: 3.5 },
+    ]);
+  });
+
+  it("ignores sets that are 0, negative or NaN", () => {
+    expect(
+      computePlannedPoints([
+        { group: "legs", sets: 0 },
+        { group: "legs", sets: -2 },
+        { group: "legs", sets: Number.NaN },
+      ]),
+    ).toEqual([]);
+  });
+
+  it("ignores unknown groups", () => {
+    expect(
+      computePlannedPoints([
+        { group: "cardio" as never, sets: 5 },
+        { group: "abs", sets: 2 },
+      ]),
+    ).toEqual([{ group: "abs", points: 2 }]);
+  });
+
+  it("keeps the fixed MUSCLE_GROUPS order whatever the input order", () => {
+    const result = computePlannedPoints(
+      (["calves", "abs", "glutes", "legs", "chest"] as const).map((group) => ({ group, sets: 1 })),
+    );
+    expect(result.map((item) => item.group)).toEqual([
+      "chest",
+      "triceps",
+      "legs",
+      "glutes",
+      "abs",
+      "calves",
+    ]);
   });
 });

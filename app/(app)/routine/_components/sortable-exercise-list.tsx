@@ -23,6 +23,7 @@ import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 import { useReorderExercises } from "../_hooks/use-reorder-exercises";
 import type { RoutineExercise } from "../_types";
+import { PlannedSetsStepper } from "./planned-sets-stepper";
 import { RemoveExerciseButton } from "./remove-exercise-button";
 
 const screenReaderInstructions = {
@@ -140,26 +141,37 @@ function SortableRow({ exercise }: { exercise: RoutineExercise }) {
           .join(", "),
       }}
       className={cn(
-        "relative flex min-h-12 items-center gap-1 rounded-xl py-1",
+        "relative flex min-h-12 flex-col rounded-xl py-1",
         isDragging && "z-10 scale-[1.02] bg-secondary",
       )}
     >
-      <button
-        type="button"
-        ref={setActivatorNodeRef}
-        {...attributes}
-        {...listeners}
-        aria-label={t("routine.exercise.reorder", { name: exercise.name })}
-        className="-ml-2 flex size-11 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-muted-foreground/50 outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
-      >
-        <GripVertical className="size-5" aria-hidden />
-      </button>
-      <span className="min-w-0 flex-1 text-base leading-snug text-pretty">
-        {exercise.name}
-      </span>
-      <span className="-mr-2 shrink-0">
-        <RemoveExerciseButton entryId={exercise.entryId} name={exercise.name} />
-      </span>
+      <div className="flex items-center gap-1">
+        <button
+          type="button"
+          ref={setActivatorNodeRef}
+          {...attributes}
+          {...listeners}
+          aria-label={t("routine.exercise.reorder", { name: exercise.name })}
+          className="-ml-2 flex size-11 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-muted-foreground/50 outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
+        >
+          <GripVertical className="size-5" aria-hidden />
+        </button>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-base leading-snug text-pretty">{exercise.name}</span>
+          <span className="text-sm text-muted-foreground">{exercise.groupLabel}</span>
+        </span>
+        <span className="-mr-2 shrink-0">
+          <RemoveExerciseButton entryId={exercise.entryId} name={exercise.name} />
+        </span>
+      </div>
+      {/* Aligned under the name: handle 44px - 8px overlap + 4px gap = 40px. */}
+      <div className="pl-10">
+        <PlannedSetsStepper
+          entryId={exercise.entryId}
+          name={exercise.name}
+          sets={exercise.sets}
+        />
+      </div>
     </li>
   );
 }

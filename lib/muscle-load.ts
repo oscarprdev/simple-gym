@@ -81,3 +81,25 @@ export function formatSetsDelta(delta: number): string {
   if (delta === 0) return "=";
   return `${delta > 0 ? "+" : "−"}${formatSets(Math.abs(delta))}`;
 }
+
+export type PlannedPoint = { group: MuscleGroup; points: number };
+
+/**
+ * Planned sets per exercise -> credited points per muscle group, same credit
+ * map as the logged sets (`computeMuscleSets`). Only groups with points > 0, in
+ * the fixed MUSCLE_GROUPS order. Entries with sets that are not > 0 are ignored.
+ */
+export function computePlannedPoints(
+  entries: ReadonlyArray<{ group: MuscleGroup; sets: number }>,
+): PlannedPoint[] {
+  const setsByGroup: Record<string, number> = {};
+  for (const { group, sets } of entries) {
+    if (!(sets > 0)) continue;
+    setsByGroup[group] = (setsByGroup[group] ?? 0) + sets;
+  }
+  const credited = computeMuscleSets(setsByGroup);
+  return MUSCLE_GROUPS.filter((group) => credited[group] > 0).map((group) => ({
+    group,
+    points: credited[group],
+  }));
+}

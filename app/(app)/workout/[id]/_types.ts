@@ -29,6 +29,8 @@ export type WorkoutExercise = {
   history: PastSession[];
   /** Completion time (epoch ms); null while the exercise is pending. */
   completedAt: number | null;
+  /** Planned sets from the day template; null when there is no plan for it. */
+  plannedSets: number | null;
   goal: Goal | null;
   stats: LiftStats;
 };

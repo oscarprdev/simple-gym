@@ -13,6 +13,7 @@ import {
 } from "@/lib/actions";
 import { requireSession } from "@/lib/session";
 import { t } from "@/lib/texts";
+import { parsePlannedSets } from "./_utils";
 
 const NAME_MAX_LENGTH = 40;
 
@@ -141,6 +142,27 @@ export async function removeExercise(
   return mutateRoutine(async () => {
     const rows = await db
       .delete(routineDayExercises)
+      .where(eq(routineDayExercises.id, entryId))
+      .returning({ id: routineDayExercises.id });
+    if (rows.length === 0) return { error: t("errors.exerciseNotFound") };
+  });
+}
+
+/** Sets the planned sets (1-20) of one day entry; scoped by entry id. */
+export async function updatePlannedSets(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requireSession();
+  const entryId = parseId(formData.get("entryId"));
+  if (!entryId) return invalidRequest;
+  const sets = parsePlannedSets(formData.get("sets"));
+  if (sets === null) return { error: t("errors.invalidPlannedSets") };
+
+  return mutateRoutine(async () => {
+    const rows = await db
+      .update(routineDayExercises)
+      .set({ sets })
       .where(eq(routineDayExercises.id, entryId))
       .returning({ id: routineDayExercises.id });
     if (rows.length === 0) return { error: t("errors.exerciseNotFound") };

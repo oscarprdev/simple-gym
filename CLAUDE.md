@@ -62,6 +62,12 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - `reorderExercises(dayId, orderedEntryIds)` in `routine/actions.ts` takes `routine_day_exercises.id` values, requires the set to equal the day's current set, and writes all positions in ONE `UPDATE ... FROM (VALUES ...)` (neon-http has no transactions). Revalidates `/routine` and `/workout/[id]`.
 - Client state is `useOptimistic` + `useTransition` in `_hooks/use-reorder-exercises.ts`: instant reorder, automatic rollback on failure, inline error. New exercises still append (max position + 1).
 
+## Routine planning
+
+- `routine_day_exercises.sets` (integer NOT NULL default 3, DB CHECK 1-20, migration `0008_equal_kingpin.sql`) = planned sets per exercise. New exercises from the picker take the default. `updatePlannedSets` (`routine/actions.ts`, validated by `parsePlannedSets` in `routine/_utils.ts`) is driven by `PlannedSetsStepper` (minus/plus submit buttons, no client state).
+- Planned points per day = `computePlannedPoints([{ group, sets }])` in `lib/muscle-load.ts`, same `MUSCLE_CONTRIBUTIONS` credit map as the dashboard (each entry credits `sets` to its group, `sets * 0.5` to secondaries). Only groups > 0, fixed `MUSCLE_GROUPS` order. Collapsed summary: "N ejercicios · M series" (raw sum) + points line (`line-clamp-2`); expanded body: `PlannedPointsBreakdown` + the rule hint.
+- Each row shows its muscle group label (resolved server-side in `getRoutineDays`). The picker shows a filled `Star` + sr-only "Ya está en X, Y" for exercises that belong to OTHER days: `exercisePlacements(days)` (`routine/_utils.ts`) is built once in `RoutineView` from the already-fetched days (no extra query) and each `DayCard` passes its slice (`otherDays`) to the picker.
+
 ## Workout session
 
 - Model: table `workout_exercises` (unique `workout_id` + `exercise_id`, `completed_at`). A row means the exercise is completed; reopening deletes the row. No status column.
@@ -69,6 +75,8 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - `getWorkoutDetail` loads completions in the same parallel batch; each exercise carries `completedAt` (epoch ms). `splitExercises` gives pending (template order) and completed (completion order).
 - Page layout: sticky `WorkoutHeader` (day, date, `Completed n/total` text with no bar, overflow menu with Delete workout via a detached AlertDialog handle) > `CompletedStrip` of chips (check icon + exercise name only; they open the edit sheet) > pending `ExerciseTile`s > `ClosingTile` when all are done.
 - Auto-reopen: `deleteSet` is scoped by `workoutId` + `setId` (hidden fields) and, when the exercise has no sets left, deletes its `workout_exercises` row in the same action. `parseReps`/`parseWeight` live in `workout/[id]/_validation.ts` (plain module).
+- Plan line (`PlanLine`, under the tile title and in the edit sheet): "Plan: N series · logged de N", or a Check + "Plan cumplido" once logged >= planned (`getPlanProgress` in `_utils.ts`). `WorkoutExercise.plannedSets` = `routine_day_exercises.sets`, read by the template query already in the `getWorkoutDetail` batch; null (no line) when the day was deleted or the exercise left the template.
+- The plan is only a hint: it never blocks adding sets nor the Complete button, and the add-set prefill ignores it.
 - Pending tiles stay compact: no history or no sets render a single muted line instead of a headed section.
 - Chip opens `ExerciseSheet` (bottom sheet): edit/delete sets, add set, reopen. It renders from server props, so it stays in sync after each action's `revalidatePath`; no client state.
 

@@ -26,8 +26,10 @@ import {
   SET_FIELD,
   SET_FIELD_LABEL_TEXT,
   SET_FIELDS_ROW,
+  PLAN_LINE,
   SET_FORM,
   SET_INPUT_HEIGHT,
+  TILE_HEADER,
   TILE_TITLE_TEXT,
   WORKOUT_HEADER_LAYOUT,
 } from "./workout-layout";
@@ -39,13 +41,13 @@ const SESSIONS = [0, 1, 2];
 
 /**
  * Mirrors `WorkoutView` for the common case: an in-progress workout whose
- * pending tiles each have a goal, history and no sets yet.
+ * pending tiles each have a plan line, a goal, history and no sets yet.
  *
  * - Header: the real sticky header classes (safe-area top), date row, title and
  *   `Completed n/total` line. Always present when the day has exercises.
  * - Completed strip: omitted. It only exists once an exercise is done, and
  *   rendering it would push every first-visit tile down.
- * - Tile (~646px): title 28, goal row 70 (90 when its detail wraps), history
+ * - Tile (~674px): title 28 + plan line 20 (8 gap), goal row 70 (90 when its detail wraps), history
  *   list of 3 sessions 188 (a first-time lift is a single 20px line), "No sets
  *   logged yet" 20 (a tile with sets grows by 24 + 44 per set), add-set form
  *   160 and Complete exercise 48, with 20px gaps and padding.
@@ -71,7 +73,10 @@ export function WorkoutSkeleton() {
       <Bento as="ul">
         {TILES.map((key) => (
           <BentoCard as="li" key={key} span="stack">
-            <Skeleton className={cn("h-lh w-1/2", TILE_TITLE_TEXT)} />
+            <div className={TILE_HEADER}>
+              <Skeleton className={cn("h-lh w-1/2", TILE_TITLE_TEXT)} />
+              <Skeleton className={cn("h-lh w-36", PLAN_LINE)} />
+            </div>
 
             <div className={GOAL_ROW_LAYOUT}>
               <span className="flex items-center gap-2">

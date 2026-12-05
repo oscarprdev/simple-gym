@@ -159,7 +159,11 @@ export async function getWorkoutDetail(
   const [template, sets, completions, history, goalsAndStats] = await Promise.all([
     workout.dayId
       ? db
-          .select({ exerciseId: exercises.id, name: exercises.name })
+          .select({
+            exerciseId: exercises.id,
+            name: exercises.name,
+            plannedSets: routineDayExercises.sets,
+          })
           .from(routineDayExercises)
           .innerJoin(exercises, eq(exercises.id, routineDayExercises.exerciseId))
           .where(eq(routineDayExercises.dayId, workout.dayId))
@@ -205,6 +209,9 @@ export async function getWorkoutDetail(
       base.push({ exerciseId: completion.exerciseId, name: completion.name });
     }
   }
+  const plannedSets = new Map(
+    template.map((entry) => [entry.exerciseId, entry.plannedSets]),
+  );
   const completedAt = new Map(
     completions.map((c) => [c.exerciseId, c.completedAt.getTime()]),
   );
@@ -221,6 +228,7 @@ export async function getWorkoutDetail(
         .map(({ id, reps, weight }) => ({ id, reps, weight })),
       history: history.get(exerciseId) ?? [],
       completedAt: completedAt.get(exerciseId) ?? null,
+      plannedSets: plannedSets.get(exerciseId) ?? null,
       goal: goalsAndStats.get(exerciseId)?.goal ?? null,
       stats: goalsAndStats.get(exerciseId)?.stats ?? NO_STATS,
     })),
