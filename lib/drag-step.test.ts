@@ -49,7 +49,7 @@ describe("dragPosition", () => {
 
 describe("wheelPose", () => {
   it("is biggest and opaque at the centre", () => {
-    expect(wheelPose(0)).toEqual({ scale: 1.25, opacity: 1 });
+    expect(wheelPose(0)).toEqual({ scale: 1.8, opacity: 1 });
   });
   it("shrinks and fades with distance, symmetric", () => {
     expect(wheelPose(1).scale).toBeLessThan(wheelPose(0).scale);

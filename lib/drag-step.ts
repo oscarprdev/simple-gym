@@ -41,7 +41,7 @@ export function dragPosition({
 export function wheelPose(distance: number): { scale: number; opacity: number } {
   const d = Math.abs(distance);
   return {
-    scale: Math.max(0.6, 1.25 - 0.3 * d),
+    scale: Math.max(0.6, 1.8 - 0.7 * d),
     opacity: Math.max(0, 1 - 0.4 * d),
   };
 }
