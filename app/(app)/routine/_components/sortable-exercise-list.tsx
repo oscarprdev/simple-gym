@@ -19,6 +19,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { GripVertical } from "lucide-react";
 import { FormError } from "@/components/ui/form-error";
+import { ROW_META_HOVER, ROW_NAME_HOVER } from "@/components/ui/row-hover";
 import { MUTABLE_STAGGER, staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
@@ -144,7 +145,7 @@ function SortableRow({ exercise, index }: { exercise: RoutineExercise; index: nu
       }}
       className={cn(
         // Opacity-only entrance: a transform animation would fight dnd-kit's inline transform.
-        "animate-list-fade relative flex min-h-12 flex-col rounded-xl py-1",
+        "animate-list-fade group/row relative flex min-h-12 flex-col rounded-xl py-1",
         isDragging && "z-10 scale-[1.02] bg-secondary",
       )}
     >
@@ -160,8 +161,8 @@ function SortableRow({ exercise, index }: { exercise: RoutineExercise; index: nu
           <GripVertical className="size-5" aria-hidden />
         </button>
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-base leading-snug text-pretty">{exercise.name}</span>
-          <span className="text-sm text-muted-foreground">{exercise.groupLabel}</span>
+          <span className={`text-base leading-snug text-pretty ${ROW_NAME_HOVER}`}>{exercise.name}</span>
+          <span className={`text-sm text-muted-foreground ${ROW_META_HOVER}`}>{exercise.groupLabel}</span>
         </span>
         <PlannedSetsPicker
           entryId={exercise.entryId}

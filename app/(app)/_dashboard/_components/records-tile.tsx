@@ -3,6 +3,7 @@ import { BentoCard } from "@/components/ui/bento";
 import { formatDayMonth } from "@/lib/date";
 import type { PersonalRecord } from "@/lib/stats";
 import { formatDecimal } from "@/lib/format";
+import { ROW_HOVER } from "@/components/ui/row-hover";
 import { staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import { TileLabel } from "./tile-label";
@@ -25,7 +26,7 @@ export function RecordsTile({ records }: { records: PersonalRecord[] }) {
             <li
               key={`${record.exerciseId}-${record.date}`}
               style={staggerStyle(index)}
-              className="animate-list-item flex items-baseline justify-between gap-3"
+              className={`animate-list-item flex items-baseline justify-between gap-3 ${ROW_HOVER}`}
             >
               <div className="flex min-w-0 flex-col">
                 <span className={`truncate ${ROW_PRIMARY_TEXT}`}>{record.name}</span>

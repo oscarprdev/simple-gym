@@ -71,6 +71,8 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--foreground);
   --color-muted-foreground: var(--muted-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-muted: var(--highlight-muted);
   --color-destructive: var(--destructive);
   --color-ring: var(--ring);
   --radius-card: var(--radius);
@@ -85,6 +87,9 @@
   --field: #212521;
   --foreground: #ececea;
   --muted-foreground: #71726f;
+  /* Hover/focus brightening of list rows: name -> highlight, secondary text -> highlight-muted. */
+  --highlight: #ffffff;
+  --highlight-muted: #a9aaa6;
   --primary: #ecedea;
   --primary-foreground: #0f120f;
   --secondary: #212521;

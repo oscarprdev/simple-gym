@@ -1,6 +1,7 @@
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ROW_HOVER } from "./row-hover";
 
 const Accordion = AccordionPrimitive.Root;
 
@@ -26,6 +27,7 @@ function AccordionTrigger({
         data-slot="accordion-trigger"
         className={cn(
           "group flex min-h-11 flex-1 items-center justify-between gap-3 rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          ROW_HOVER,
           className,
         )}
         {...props}

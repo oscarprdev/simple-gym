@@ -1,4 +1,5 @@
 import { ViewTransition } from "react";
+import { ROW_HOVER } from "@/components/ui/row-hover";
 import { MUTABLE_STAGGER, staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import type { LoggedSet } from "../_types";
@@ -27,7 +28,7 @@ export function LoggedSets({
           <ViewTransition key={set.id} exit="list-exit" default="none">
             <li
               style={staggerStyle(index, MUTABLE_STAGGER)}
-              className="animate-list-item flex min-h-11 items-center justify-between gap-2"
+              className={`animate-list-item flex min-h-11 items-center justify-between gap-2 ${ROW_HOVER}`}
             >
               <span className="flex items-baseline gap-4 tabular-nums">
                 <span className="w-5 text-sm text-muted-foreground">

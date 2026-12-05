@@ -20,7 +20,7 @@ function LinkChip({
       aria-current={selected ? "true" : undefined}
       className={cn(
         CHIP_BOX,
-        "bg-field text-foreground outline-none transition-[background-color,color,scale] duration-(--motion-press) select-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground",
+        "bg-field text-foreground not-aria-[current=true]:hover:text-highlight outline-none transition-[background-color,color,scale] duration-(--motion-press) select-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground",
         className,
       )}
       {...props}

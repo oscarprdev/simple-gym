@@ -21,6 +21,7 @@ import { FormError } from "@/components/ui/form-error";
 import { Input } from "@/components/ui/input";
 import { ToggleChip } from "@/components/ui/toggle-chip";
 import { useActionForm } from "@/hooks/use-action-form";
+import { ROW_HOVER } from "@/components/ui/row-hover";
 import { staggerStyle } from "@/lib/stagger";
 import { t, tn } from "@/lib/texts";
 import { useExercisePicker } from "../_hooks/use-exercise-picker";
@@ -141,7 +142,9 @@ function ExercisePickerForm({
                 <AccordionTrigger>
                   <span className="flex min-w-0 items-baseline gap-2">
                     <span className="truncate text-base font-medium">{group.label}</span>
-                    <span className="text-sm text-muted-foreground tabular-nums">{count}</span>
+                    <span className="text-sm text-muted-foreground tabular-nums transition-colors group-hover:text-highlight-muted">
+                      {count}
+                    </span>
                   </span>
                 </AccordionTrigger>
                 <AccordionPanel>
@@ -151,7 +154,7 @@ function ExercisePickerForm({
                         key={exercise.id}
                         hidden={!picker.visibleIds.has(exercise.id)}
                         style={staggerStyle(itemIndex)}
-                        className="animate-list-item flex min-h-11 items-center justify-between gap-4 text-sm"
+                        className={`animate-list-item flex min-h-11 items-center justify-between gap-4 text-sm ${ROW_HOVER} has-focus-visible:text-highlight`}
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           {exercise.name}

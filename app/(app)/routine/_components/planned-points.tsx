@@ -1,4 +1,5 @@
 import { computePlannedPoints, formatSets, MUSCLE_LABELS } from "@/lib/muscle-load";
+import { ROW_HOVER } from "@/components/ui/row-hover";
 import { MUTABLE_STAGGER, staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import type { RoutineExercise } from "../_types";
@@ -38,7 +39,7 @@ export function PlannedPointsBreakdown({ exercises }: { exercises: RoutineExerci
           <li
             key={group}
             style={staggerStyle(index, MUTABLE_STAGGER)}
-            className={`animate-list-item ${PLAN_ROW}`}
+            className={`animate-list-item ${PLAN_ROW} ${ROW_HOVER}`}
           >
             <span className="truncate text-sm">{MUSCLE_LABELS[group]}</span>
             <div aria-hidden className={`${PLAN_BAR_TRACK} overflow-hidden bg-field`}>

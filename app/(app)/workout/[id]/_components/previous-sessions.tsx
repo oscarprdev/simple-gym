@@ -1,4 +1,5 @@
 import { formatDateLabel } from "@/lib/date";
+import { ROW_HOVER } from "@/components/ui/row-hover";
 import { staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import type { PastSession } from "../_types";
@@ -31,7 +32,7 @@ export function PreviousSessions({ sessions }: { sessions: PastSession[] }) {
           <li
             key={session.workoutId}
             style={staggerStyle(index)}
-            className={`animate-list-item ${HISTORY_SESSION}`}
+            className={`animate-list-item ${HISTORY_SESSION} ${ROW_HOVER}`}
           >
             <span className={`${HISTORY_DATE_TEXT} text-muted-foreground tabular-nums`}>
               {formatDateLabel(session.date)}

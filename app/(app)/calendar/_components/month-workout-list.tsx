@@ -1,3 +1,4 @@
+import { ROW_HOVER, ROW_META_HOVER } from "@/components/ui/row-hover";
 import { staggerStyle } from "@/lib/stagger";
 import { t, tn } from "@/lib/texts";
 import Link from "next/link";
@@ -27,11 +28,11 @@ export function MonthWorkoutList({ workouts }: { workouts: MonthWorkout[] }) {
             <li key={workout.id} style={staggerStyle(index)} className="animate-list-item">
               <Link
                 href={`/workout/${workout.id}`}
-                className={`${WORKOUT_ROW_LAYOUT} rounded-xl outline-none transition-[background-color,scale] duration-(--motion-press) hover:bg-field active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-ring`}
+                className={`group/row ${WORKOUT_ROW_LAYOUT} ${ROW_HOVER} rounded-xl outline-none transition-[background-color,color,scale] duration-(--motion-press) hover:bg-field active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-ring`}
               >
                 <div className="flex min-w-0 flex-col">
                   <span className={`truncate ${WORKOUT_NAME_TEXT}`}>{workout.dayName}</span>
-                  <span className={`${WORKOUT_META_TEXT} text-muted-foreground`}>
+                  <span className={`${WORKOUT_META_TEXT} text-muted-foreground ${ROW_META_HOVER}`}>
                     {formatDateLabel(workout.date)}
                   </span>
                 </div>
