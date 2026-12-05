@@ -23,7 +23,7 @@ import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 import { useReorderExercises } from "../_hooks/use-reorder-exercises";
 import type { RoutineExercise } from "../_types";
-import { PlannedSetsStepper } from "./planned-sets-stepper";
+import { PlannedSetsPicker } from "./planned-sets-picker";
 import { RemoveExerciseButton } from "./remove-exercise-button";
 
 const screenReaderInstructions = {
@@ -145,7 +145,7 @@ function SortableRow({ exercise }: { exercise: RoutineExercise }) {
         isDragging && "z-10 scale-[1.02] bg-secondary",
       )}
     >
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-2">
         <button
           type="button"
           ref={setActivatorNodeRef}
@@ -160,17 +160,14 @@ function SortableRow({ exercise }: { exercise: RoutineExercise }) {
           <span className="text-base leading-snug text-pretty">{exercise.name}</span>
           <span className="text-sm text-muted-foreground">{exercise.groupLabel}</span>
         </span>
-        <span className="-mr-2 shrink-0">
-          <RemoveExerciseButton entryId={exercise.entryId} name={exercise.name} />
-        </span>
-      </div>
-      {/* Aligned under the name: handle 44px - 8px overlap + 4px gap = 40px. */}
-      <div className="pl-10">
-        <PlannedSetsStepper
+        <PlannedSetsPicker
           entryId={exercise.entryId}
           name={exercise.name}
           sets={exercise.sets}
         />
+        <span className="-mr-2 shrink-0">
+          <RemoveExerciseButton entryId={exercise.entryId} name={exercise.name} />
+        </span>
       </div>
     </li>
   );

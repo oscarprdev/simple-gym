@@ -194,8 +194,7 @@
       "fallbackName": "ejercicio"
     },
     "sets": {
-      "decrease": "Quitar una serie a {name}",
-      "increase": "Añadir una serie a {name}"
+      "label": "Series planificadas de {name}"
     },
     "summary": {
       "counts": "{exercises} · {sets}",
