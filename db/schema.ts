@@ -174,6 +174,27 @@ export const workoutExercises = pgTable(
   (table) => [unique().on(table.workoutId, table.exerciseId)],
 );
 
+// Exercises added to ONE workout on the fly (not to the routine template). Shown
+// after the template exercises in creation order; completion and sets live in
+// workout_exercises / workout_sets like any other exercise.
+export const workoutAddedExercises = pgTable(
+  "workout_added_exercises",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    workoutId: text("workout_id")
+      .notNull()
+      .references(() => workouts.id, { onDelete: "cascade" }),
+    exerciseId: text("exercise_id")
+      .notNull()
+      .references(() => exercises.id),
+    position: integer("position").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [unique().on(table.workoutId, table.exerciseId)],
+);
+
 // One goal per exercise (single user): target weight x target reps.
 export const exerciseGoals = pgTable("exercise_goals", {
   id: text("id")

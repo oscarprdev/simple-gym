@@ -64,6 +64,13 @@
       "when": 1796466839936,
       "tag": "0008_equal_kingpin",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796503743961,
+      "tag": "0009_small_taskmaster",
+      "breakpoints": true
     }
   ]
 }
