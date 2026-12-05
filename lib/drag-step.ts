@@ -74,3 +74,69 @@ export function wheelItems({
   }
   return items;
 }
+
+/** The wheel keeps turning for at most this many extra numbers after release. */
+export const MAX_MOMENTUM_STEPS = 3;
+/** Releases slower than this (px/ms) just stop; no momentum. */
+const MIN_FLING_SPEED = 0.25;
+/** Coasting time constant (ms): distance travelled after release = speed x tau. */
+const MOMENTUM_TAU_MS = 120;
+/** A finger that rested this long before release has no velocity. */
+const REST_MS = 100;
+
+export type PointerSample = { y: number; t: number };
+
+/**
+ * Vertical pointer velocity in px/ms (down positive) from the samples of the
+ * last `windowMs` before `now`. 0 when the finger rested or data is too thin.
+ */
+export function pointerVelocity(samples: PointerSample[], now: number, windowMs = 80): number {
+  const last = samples.at(-1);
+  if (!last || now - last.t > REST_MS) return 0;
+  const recent = samples.filter((sample) => sample.t >= last.t - windowMs);
+  const first = recent[0];
+  const dt = last.t - first.t;
+  if (recent.length < 2 || dt <= 0) return 0;
+  return (last.y - first.y) / dt;
+}
+
+/**
+ * Extra numbers the wheel coasts through after release (signed in value
+ * direction: dragging up = positive). Capped at `MAX_MOMENTUM_STEPS`.
+ */
+export function momentumSteps(velocityPxPerMs: number, stepPx: number, maxSteps = MAX_MOMENTUM_STEPS): number {
+  const speed = Math.abs(velocityPxPerMs);
+  if (!Number.isFinite(speed) || speed < MIN_FLING_SPEED || stepPx <= 0) return 0;
+  const steps = Math.min(maxSteps, Math.round((speed * MOMENTUM_TAU_MS) / stepPx));
+  return velocityPxPerMs < 0 ? steps : steps === 0 ? 0 : -steps;
+}
+
+/** Coasting animation length (ms) for a number of extra steps. */
+export function momentumDuration(steps: number): number {
+  const n = Math.abs(steps);
+  return n === 0 ? 0 : 160 + 90 * n;
+}
+
+/** Decelerating ease: fast start, gentle stop (t clamped to 0..1). */
+export function easeOutCubic(t: number): number {
+  const c = Math.min(1, Math.max(0, t));
+  return 1 - (1 - c) ** 3;
+}
+
+/** Nearest value on the grid `origin + k * step`, clamped to [min, max]. */
+export function snapToGrid({
+  position,
+  origin,
+  step = 1,
+  min,
+  max,
+}: {
+  position: number;
+  origin: number;
+  step?: number;
+  min: number;
+  max: number;
+}): number {
+  const snapped = cleanNumber(origin + Math.round((position - origin) / step) * step);
+  return Math.min(max, Math.max(min, snapped));
+}
