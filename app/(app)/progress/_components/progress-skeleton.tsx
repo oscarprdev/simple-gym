@@ -1,3 +1,4 @@
+import { t } from "@/lib/texts";
 import { Bento, BentoCard, BentoLabel } from "@/components/ui/bento";
 import { CHIP_BOX } from "@/components/ui/chip-layout";
 import { Page, PageHeader } from "@/components/ui/page";
@@ -26,7 +27,7 @@ function StatSkeleton({ label, span }: { label: string; span?: "half" }) {
       <BentoLabel>{label}</BentoLabel>
       <div className={cn("flex items-baseline gap-1", STAT_VALUE_TEXT)}>
         <Skeleton className="h-lh w-16" />
-        <span className={STAT_UNIT_TEXT}>kg</span>
+        <span className={STAT_UNIT_TEXT}>{t("common.kg")}</span>
       </div>
       <Skeleton className={cn("h-lh w-16", STAT_CAPTION_TEXT)} />
     </BentoCard>
@@ -41,22 +42,22 @@ function StatSkeleton({ label, span }: { label: string; span?: "half" }) {
 export function ProgressSkeleton() {
   return (
     <Page role="status" aria-busy="true">
-      <span className="sr-only">Loading</span>
-      <PageHeader title="Progress" />
+      <span className="sr-only">{t("common.loading")}</span>
+      <PageHeader title={t("progress.title")} />
       <Bento>
         <BentoCard as="div" size="compact" className="gap-4">
-          {["Muscle group", "Exercise"].map((label) => (
-            <div key={label} className={FILTER_GROUP}>
-              <BentoLabel>{label}</BentoLabel>
+          {(["muscleGroup", "exercise"] as const).map((key) => (
+            <div key={key} className={FILTER_GROUP}>
+              <BentoLabel>{t(`progress.filters.${key}`)}</BentoLabel>
               <div className={CHIP_SCROLL_ROW}>
-                {CHIPS.map((key) => (
-                  <Skeleton key={key} className={cn(CHIP_BOX, "w-24 shrink-0 rounded-full")} />
+                {CHIPS.map((chip) => (
+                  <Skeleton key={chip} className={cn(CHIP_BOX, "w-24 shrink-0 rounded-full")} />
                 ))}
               </div>
             </div>
           ))}
           <div className={FILTER_GROUP}>
-            <BentoLabel>Range</BentoLabel>
+            <BentoLabel>{t("progress.filters.range")}</BentoLabel>
             <div className={RANGE_ROW}>
               {RANGES.map((key) => (
                 <Skeleton key={key} className={cn(CHIP_BOX, RANGE_CHIP, "rounded-full")} />
@@ -64,9 +65,9 @@ export function ProgressSkeleton() {
             </div>
           </div>
         </BentoCard>
-        <StatSkeleton label="Best" span="half" />
-        <StatSkeleton label="Latest" span="half" />
-        <StatSkeleton label="Change" />
+        <StatSkeleton label={t("progress.stats.best")} span="half" />
+        <StatSkeleton label={t("progress.stats.latest")} span="half" />
+        <StatSkeleton label={t("progress.stats.change")} />
         <BentoCard as="div" size="compact">
           <div className="flex flex-col gap-1">
             <Skeleton className={cn("h-lh w-2/3", CHART_TITLE_TEXT)} />

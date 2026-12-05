@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MAX_MONTHS_BACK,
   adjacentMonths,
+  formatMonthLabel,
   buildMonthGrid,
   monthRange,
   resolveMonth,
@@ -99,5 +100,12 @@ describe("monthRange", () => {
 
   it("rolls over the year", () => {
     expect(monthRange("2026-12")).toEqual({ start: "2026-12-01", end: "2027-01-01" });
+  });
+});
+
+describe("formatMonthLabel", () => {
+  it("returns the Spanish month name and year, capitalized", () => {
+    expect(formatMonthLabel("2026-12")).toBe("Diciembre 2026");
+    expect(formatMonthLabel("2026-03")).toBe("Marzo 2026");
   });
 });

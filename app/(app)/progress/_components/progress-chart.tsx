@@ -1,8 +1,8 @@
+import { t, tn } from "@/lib/texts";
 import { useId } from "react";
 import { BentoCard } from "@/components/ui/bento";
 import { formatDateLabel, formatDayMonth } from "@/lib/date";
 import {
-  RANGE_LABELS,
   buildChartGeometry,
   formatWeight,
   summarizeProgress,
@@ -17,7 +17,9 @@ const MAX_DOTS = 45;
 const AXIS_TEXT = "fill-muted-foreground text-[11px] tabular-nums";
 
 function rangeCaption(range: ProgressRange) {
-  return range === "all" ? "All time" : `Last ${range} days (${RANGE_LABELS[range]})`;
+  return range === "all"
+    ? t("progress.chart.rangeAll")
+    : t("progress.chart.rangeDays", { days: range, label: t(`progress.ranges.${range}`) });
 }
 
 /**
@@ -45,7 +47,7 @@ export function ProgressChart({
         <h2 id="chart-title" className={CHART_TITLE_TEXT}>
           {exerciseName}
         </h2>
-        <p className={STAT_CAPTION_TEXT}>Max weight per day · {rangeCaption(range)}</p>
+        <p className={STAT_CAPTION_TEXT}>{t("progress.chart.caption", { range: rangeCaption(range) })}</p>
       </div>
 
       {summary ? (
@@ -53,9 +55,14 @@ export function ProgressChart({
           <svg
             viewBox={`0 0 ${BOX.width} ${BOX.height}`}
             role="img"
-            aria-label={`${exerciseName}, max weight per day: ${points.length} ${
-              points.length === 1 ? "session" : "sessions"
-            } from ${formatDayMonth(summary.first.date)} to ${formatDayMonth(summary.latest.date)}. Best ${formatWeight(summary.best.weight)} kg, latest ${formatWeight(summary.latest.weight)} kg.`}
+            aria-label={t("progress.chart.summary", {
+              exercise: exerciseName,
+              sessions: tn("progress.chart.sessions", points.length),
+              from: formatDayMonth(summary.first.date),
+              to: formatDayMonth(summary.latest.date),
+              best: formatWeight(summary.best.weight),
+              latest: formatWeight(summary.latest.weight),
+            })}
             className="h-auto w-full text-foreground"
           >
             <defs>
@@ -144,18 +151,18 @@ export function ProgressChart({
                     textAnchor={point.anchor}
                     className="fill-foreground text-[11px] font-medium tabular-nums"
                   >
-                    Best {formatWeight(point.weight)} kg
+                    {t("progress.chart.bestLabel", { weight: formatWeight(point.weight) })}
                   </text>
                 ))}
             </g>
           </svg>
 
           <table className="sr-only">
-            <caption>Max weight per day, {exerciseName}</caption>
+            <caption>{t("progress.chart.tableCaption", { exercise: exerciseName })}</caption>
             <thead>
               <tr>
-                <th scope="col">Date</th>
-                <th scope="col">Max weight (kg)</th>
+                <th scope="col">{t("progress.chart.colDate")}</th>
+                <th scope="col">{t("progress.chart.colWeight")}</th>
               </tr>
             </thead>
             <tbody>
@@ -170,7 +177,7 @@ export function ProgressChart({
         </>
       ) : (
         <p className={`${CHART_ASPECT} flex items-center justify-center text-center text-sm text-balance text-muted-foreground`}>
-          No sets in this range. Try a longer one.
+          {t("progress.chart.noSets")}
         </p>
       )}
     </BentoCard>

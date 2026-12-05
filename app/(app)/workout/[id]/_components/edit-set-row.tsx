@@ -58,7 +58,7 @@ export function EditSetRow({
             required
           />
           <span aria-hidden className="text-sm text-muted-foreground">
-            kg
+            {t("common.kg")}
           </span>
           <Button
             type="submit"

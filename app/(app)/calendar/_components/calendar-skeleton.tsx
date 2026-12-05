@@ -1,3 +1,4 @@
+import { t } from "@/lib/texts";
 import { ChevronRight } from "lucide-react";
 import { Bento, BentoCard, BentoLabel } from "@/components/ui/bento";
 import { Page, PageHeader } from "@/components/ui/page";
@@ -31,8 +32,8 @@ const ROWS = [0, 1, 2];
 export function CalendarSkeleton() {
   return (
     <Page role="status" aria-busy="true">
-      <span className="sr-only">Loading</span>
-      <PageHeader title="Calendar" />
+      <span className="sr-only">{t("common.loading")}</span>
+      <PageHeader title={t("calendar.title")} />
       <Bento>
         <BentoCard as="div" span="stack" size="compact" className={MONTH_CARD_GAP}>
           <div className="flex items-center justify-between">
@@ -53,7 +54,7 @@ export function CalendarSkeleton() {
           <MonthLegend />
         </BentoCard>
         <BentoCard as="div" span="stack" size="compact">
-          <BentoLabel className={WORKOUT_LABEL_PADDING}>Workouts</BentoLabel>
+          <BentoLabel className={WORKOUT_LABEL_PADDING}>{t("calendar.workouts")}</BentoLabel>
           <div className="flex flex-col">
             {ROWS.map((key) => (
               <div key={key} className={WORKOUT_ROW_LAYOUT}>

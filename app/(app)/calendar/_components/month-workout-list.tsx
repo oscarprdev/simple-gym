@@ -1,3 +1,4 @@
+import { t, tn } from "@/lib/texts";
 import Link from "next/link";
 import { ChevronRight, Dumbbell } from "lucide-react";
 import { BentoCard, BentoLabel } from "@/components/ui/bento";
@@ -13,11 +14,11 @@ import {
 export function MonthWorkoutList({ workouts }: { workouts: MonthWorkout[] }) {
   return (
     <BentoCard as="section" span="stack" size="compact">
-      <BentoLabel className={WORKOUT_LABEL_PADDING}>Workouts</BentoLabel>
+      <BentoLabel className={WORKOUT_LABEL_PADDING}>{t("calendar.workouts")}</BentoLabel>
       {workouts.length === 0 ? (
         <p className="flex items-center gap-2 px-2 pb-2 text-sm text-muted-foreground">
           <Dumbbell className="size-5" aria-hidden />
-          No workouts this month
+          {t("calendar.empty")}
         </p>
       ) : (
         <ul className="flex flex-col">
@@ -34,7 +35,7 @@ export function MonthWorkoutList({ workouts }: { workouts: MonthWorkout[] }) {
                   </span>
                 </div>
                 <span className="flex shrink-0 items-center gap-1 text-sm text-muted-foreground tabular-nums">
-                  {workout.setCount === 1 ? "1 set" : `${workout.setCount} sets`}
+                  {tn("units.set", workout.setCount)}
                   <ChevronRight className="size-5" aria-hidden />
                 </span>
               </Link>

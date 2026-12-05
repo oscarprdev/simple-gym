@@ -1,9 +1,9 @@
+import { t } from "@/lib/texts";
 import { BentoCard, BentoLabel } from "@/components/ui/bento";
 import { LinkChip } from "@/components/ui/link-chip";
 import { EXERCISE_CATALOG, type MuscleGroup } from "@/db/exercises";
 import {
   RANGES,
-  RANGE_LABELS,
   exercisesOfGroup,
   groupsWithData,
   progressHref,
@@ -33,9 +33,9 @@ export function ProgressFilters({
   const exercises = group ? exercisesOfGroup(options, group) : [];
 
   return (
-    <BentoCard as="section" aria-label="Filters" size="compact" className="gap-4">
+    <BentoCard as="section" aria-label={t("progress.filters.label")} size="compact" className="gap-4">
       <div className={FILTER_GROUP}>
-        <BentoLabel id="group-label">Muscle group</BentoLabel>
+        <BentoLabel id="group-label">{t("progress.filters.muscleGroup")}</BentoLabel>
         <div role="group" aria-labelledby="group-label" className={CHIP_SCROLL_ROW}>
           {groupsWithData(options).map((key) => (
             <LinkChip
@@ -50,7 +50,7 @@ export function ProgressFilters({
       </div>
 
       <div className={FILTER_GROUP}>
-        <BentoLabel id="exercise-label">Exercise</BentoLabel>
+        <BentoLabel id="exercise-label">{t("progress.filters.exercise")}</BentoLabel>
         <div role="group" aria-labelledby="exercise-label" className={CHIP_SCROLL_ROW}>
           {exercises.map((exercise) => (
             <LinkChip
@@ -65,7 +65,7 @@ export function ProgressFilters({
       </div>
 
       <div className={FILTER_GROUP}>
-        <BentoLabel id="range-label">Range</BentoLabel>
+        <BentoLabel id="range-label">{t("progress.filters.range")}</BentoLabel>
         <div role="group" aria-labelledby="range-label" className={RANGE_ROW}>
           {RANGES.map((key) => (
             <LinkChip
@@ -74,7 +74,7 @@ export function ProgressFilters({
               selected={key === range}
               className={cn(RANGE_CHIP)}
             >
-              {RANGE_LABELS[key]}
+              {t(`progress.ranges.${key}`)}
             </LinkChip>
           ))}
         </div>

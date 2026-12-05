@@ -1,3 +1,4 @@
+import { t } from "@/lib/texts";
 import { requireSession } from "@/lib/session";
 import { todayInAppTimezone } from "@/lib/date";
 import { adjacentMonths, buildMonthGrid, resolveMonth } from "@/lib/calendar";
@@ -23,7 +24,7 @@ export default async function CalendarPage({
 
   return (
     <Page>
-      <PageHeader title="Calendar" />
+      <PageHeader title={t("calendar.title")} />
       <Bento>
         <BentoCard as="section" span="stack" size="compact" className={MONTH_CARD_GAP}>
           <MonthHeader month={month} {...adjacentMonths(month, today)} />

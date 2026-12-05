@@ -1,3 +1,4 @@
+import { t } from "@/lib/texts";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatMonthLabel } from "@/lib/calendar";
@@ -31,11 +32,11 @@ function MonthLink({
 export function MonthHeader({ month, prev, next }: Props) {
   return (
     <div className="flex items-center justify-between">
-      <MonthLink month={prev} label="Previous month">
+      <MonthLink month={prev} label={t("calendar.prevMonth")}>
         <ChevronLeft aria-hidden="true" className="size-5" />
       </MonthLink>
       <h2 className={`${MONTH_TITLE_TEXT} text-balance`}>{formatMonthLabel(month)}</h2>
-      <MonthLink month={next} label="Next month">
+      <MonthLink month={next} label={t("calendar.nextMonth")}>
         <ChevronRight aria-hidden="true" className="size-5" />
       </MonthLink>
     </div>

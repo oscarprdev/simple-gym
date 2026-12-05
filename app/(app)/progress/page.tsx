@@ -1,3 +1,4 @@
+import { t } from "@/lib/texts";
 import { Bento, BentoCard } from "@/components/ui/bento";
 import { Page, PageHeader } from "@/components/ui/page";
 import { todayInAppTimezone } from "@/lib/date";
@@ -34,11 +35,11 @@ export default async function ProgressPage({ searchParams }: PageProps<"/progres
   if (!selected) {
     return (
       <Page>
-        <PageHeader title="Progress" />
+        <PageHeader title={t("progress.title")} />
         <Bento>
           <BentoCard as="section" size="compact">
             <p className="py-6 text-center text-muted-foreground text-balance">
-              Log a workout to see your progress
+              {t("progress.empty")}
             </p>
           </BentoCard>
         </Bento>
@@ -54,7 +55,7 @@ export default async function ProgressPage({ searchParams }: PageProps<"/progres
 
   return (
     <Page>
-      <PageHeader title="Progress" />
+      <PageHeader title={t("progress.title")} />
       <Bento>
         <ProgressFilters options={options} selection={selection} />
         {summary ? <SummaryTiles summary={summary} /> : null}

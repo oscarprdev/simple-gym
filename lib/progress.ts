@@ -1,3 +1,4 @@
+import { APP_LOCALE } from "./format";
 import { MUSCLE_GROUPS, type MuscleGroup } from "@/db/exercises";
 
 /** Pure logic for the Progress screen: params, date ranges, summary and chart geometry. */
@@ -5,13 +6,6 @@ import { MUSCLE_GROUPS, type MuscleGroup } from "@/db/exercises";
 export const RANGES = ["30", "90", "180", "365", "all"] as const;
 export type ProgressRange = (typeof RANGES)[number];
 export const DEFAULT_RANGE: ProgressRange = "90";
-export const RANGE_LABELS: Record<ProgressRange, string> = {
-  "30": "1M",
-  "90": "3M",
-  "180": "6M",
-  "365": "1Y",
-  all: "All",
-};
 
 /** An exercise that has at least one logged set, with its last training date. */
 export type ExerciseOption = {
@@ -146,32 +140,32 @@ export function summarizeProgress(points: readonly SeriesPoint[]): ProgressSumma
   return { best, latest, first, change: { kg, percent } };
 }
 
-const weightFormat = new Intl.NumberFormat("en-GB", {
+const weightFormat = new Intl.NumberFormat(APP_LOCALE, {
   maximumFractionDigits: 2,
   useGrouping: false,
 });
-const signedFormat = new Intl.NumberFormat("en-GB", {
+const signedFormat = new Intl.NumberFormat(APP_LOCALE, {
   maximumFractionDigits: 2,
   useGrouping: false,
   signDisplay: "exceptZero",
 });
-const percentFormat = new Intl.NumberFormat("en-GB", {
+const percentFormat = new Intl.NumberFormat(APP_LOCALE, {
   maximumFractionDigits: 1,
   useGrouping: false,
   signDisplay: "exceptZero",
 });
 
-/** 82.5 -> "82.5", 80 -> "80" (no unit). */
+/** 82.5 -> "82,5", 80 -> "80" (no unit). */
 export function formatWeight(value: number): string {
   return weightFormat.format(value);
 }
 
-/** 2.5 -> "+2.5", -2.5 -> "-2.5", 0 -> "0". */
+/** 2.5 -> "+2,5", -2.5 -> "-2,5", 0 -> "0". */
 export function formatSigned(value: number): string {
   return signedFormat.format(value);
 }
 
-/** 3.1 -> "+3.1%". */
+/** 3.1 -> "+3,1%". */
 export function formatPercent(value: number): string {
   return `${percentFormat.format(value)}%`;
 }

@@ -7,6 +7,7 @@
     "loading": "Cargando",
     "cancel": "Cancelar",
     "close": "Cerrar",
+    "kg": "kg",
     "setsAndExercises": "{sets} · {exercises}"
   },
   "units": {
@@ -15,8 +16,7 @@
     "exerciseDone": {
       "one": "{count} ejercicio hecho",
       "other": "{count} ejercicios hechos"
-    },
-    "week": { "one": "{count} semana", "other": "{count} semanas" }
+    }
   },
   "nav": {
     "label": "Principal",
@@ -287,6 +287,56 @@
       "description": "Se borrarán todas las series registradas en él. Esta acción no se puede deshacer.",
       "confirm": "Borrar entrenamiento",
       "menuLabel": "Opciones del entrenamiento"
+    }
+  },
+  "calendar": {
+    "title": "Calendario",
+    "weekdays": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "prevMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "legend": { "trained": "Entrenado", "today": "Hoy" },
+    "dayTrained": "{date}, entrenado",
+    "dayWorkouts": "{date}, {count} entrenamientos",
+    "workouts": "Entrenamientos",
+    "empty": "Sin entrenamientos este mes"
+  },
+  "progress": {
+    "title": "Progreso",
+    "empty": "Registra un entrenamiento para ver tu progreso",
+    "filters": {
+      "label": "Filtros",
+      "muscleGroup": "Grupo muscular",
+      "exercise": "Ejercicio",
+      "range": "Rango"
+    },
+    "ranges": { "30": "1M", "90": "3M", "180": "6M", "365": "1A", "all": "Todo" },
+    "stats": {
+      "best": "Mejor",
+      "latest": "Último",
+      "change": "Cambio",
+      "changeEmpty": "Registra otra sesión para ver un cambio",
+      "since": "Desde {date}",
+      "sinceWithPercent": "{percent} desde {date}"
+    },
+    "chart": {
+      "caption": "Peso máximo por día · {range}",
+      "rangeAll": "Todo el historial",
+      "rangeDays": "Últimos {days} días ({label})",
+      "sessions": { "one": "{count} sesión", "other": "{count} sesiones" },
+      "summary": "{exercise}, peso máximo por día: {sessions}, del {from} al {to}. Mejor: {best} kg, último: {latest} kg.",
+      "bestLabel": "Mejor {weight} kg",
+      "tableCaption": "Peso máximo por día, {exercise}",
+      "colDate": "Fecha",
+      "colWeight": "Peso máximo (kg)",
+      "noSets": "Sin series en este rango. Prueba uno más largo."
     }
   }
 }

@@ -1,3 +1,4 @@
+import { t } from "@/lib/texts";
 import Link from "next/link";
 import { formatDateLabel } from "@/lib/date";
 import { formatMonthLabel, type CalendarWeek } from "@/lib/calendar";
@@ -5,7 +6,7 @@ import { cn } from "@/lib/utils";
 import type { MonthWorkout } from "../_types";
 import { DAY_CELL_BOX, GRID_LAYOUT, GRID_ROW } from "./calendar-layout";
 
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 // Today is a subtle filled circle; when it is also trained the solid circle gets a dot beneath.
 const TODAY_DOT =
   "after:absolute after:bottom-1.5 after:size-1 after:rounded-full after:bg-current";
@@ -62,7 +63,11 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
                 {workoutId ? (
                   <Link
                     href={`/workout/${workoutId}`}
-                    aria-label={`${formatDateLabel(cell.date)}, ${count > 1 ? `${count} workouts` : "trained"}`}
+                    aria-label={
+                      count > 1
+                        ? t("calendar.dayWorkouts", { date: formatDateLabel(cell.date), count })
+                        : t("calendar.dayTrained", { date: formatDateLabel(cell.date) })
+                    }
                     aria-current={isToday ? "date" : undefined}
                     className={cn(
                       DAY_CLASS,
@@ -104,7 +109,7 @@ export function WeekdayRow() {
           role="columnheader"
           className="flex h-8 items-center text-xs font-medium text-muted-foreground"
         >
-          {weekday}
+          {t(`calendar.weekdays.${weekday}`)}
         </div>
       ))}
     </div>
@@ -117,11 +122,11 @@ export function MonthLegend() {
     <p className="flex items-center justify-center gap-4 pt-2 text-xs text-muted-foreground">
       <span className="flex items-center gap-1.5">
         <span aria-hidden className="size-3 rounded-full bg-foreground" />
-        Trained
+        {t("calendar.legend.trained")}
       </span>
       <span className="flex items-center gap-1.5">
         <span aria-hidden className="size-3 rounded-full bg-field" />
-        Today
+        {t("calendar.legend.today")}
       </span>
     </p>
   );

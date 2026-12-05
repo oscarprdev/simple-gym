@@ -166,17 +166,17 @@ describe("summarizeProgress", () => {
 
 describe("formatters", () => {
   it("trims trailing zeros", () => {
-    expect(formatWeight(82.5)).toBe("82.5");
+    expect(formatWeight(82.5)).toBe("82,5");
     expect(formatWeight(80)).toBe("80");
-    expect(formatWeight(82.25)).toBe("82.25");
+    expect(formatWeight(82.25)).toBe("82,25");
     expect(formatWeight(1250)).toBe("1250");
   });
 
   it("signs changes", () => {
-    expect(formatSigned(2.5)).toBe("+2.5");
-    expect(formatSigned(-2.5)).toBe("-2.5");
+    expect(formatSigned(2.5)).toBe("+2,5");
+    expect(formatSigned(-2.5)).toBe("-2,5");
     expect(formatSigned(0)).toBe("0");
-    expect(formatPercent(3.1)).toBe("+3.1%");
+    expect(formatPercent(3.1)).toBe("+3,1%");
     expect(formatPercent(-10)).toBe("-10%");
   });
 });
