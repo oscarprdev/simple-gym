@@ -28,7 +28,7 @@ import {
   SET_FIELDS_ROW,
   PLAN_LINE,
   SET_FORM,
-  SET_INPUT_HEIGHT,
+  SET_PICKER_PILL,
   TILE_HEADER,
   TILE_TITLE_TEXT,
   WORKOUT_HEADER_LAYOUT,
@@ -109,7 +109,7 @@ export function WorkoutSkeleton() {
                   {[0, 1].map((field) => (
                     <div key={field} className={SET_FIELD}>
                       <Skeleton className={cn("h-lh w-12", SET_FIELD_LABEL_TEXT)} />
-                      <Skeleton className={cn(SET_INPUT_HEIGHT, "rounded-xl")} />
+                      <Skeleton className={cn(SET_PICKER_PILL, "rounded-full")} />
                     </div>
                   ))}
                   <Skeleton className={cn(BUTTON_ICON_SIZE, SET_ADD_BUTTON, "rounded-full")} />

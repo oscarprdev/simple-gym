@@ -18,3 +18,9 @@ export function parseWeight(value: FormDataEntryValue | null): number | null {
   const weight = Number(text.replace(",", "."));
   return weight >= 0 && weight <= WEIGHT_MAX ? weight : null;
 }
+
+/** Wheel picker ranges: reps match `parseReps`; weight is capped lower than the parser so the wheel stays usable. */
+export const REPS_MIN = 1;
+export const WEIGHT_MIN = 0;
+export const WEIGHT_PICKER_MAX = 500;
+export const WEIGHT_STEP = 0.5;

@@ -43,5 +43,6 @@ export const SET_FIELD = "flex min-w-0 flex-col gap-1";
 /** Centres the 44px add button on the 56px input (6px = (56 - 44) / 2). */
 export const SET_ADD_BUTTON = "mb-1.5";
 export const SET_FIELD_LABEL_TEXT = "text-xs";
-export const SET_INPUT_HEIGHT = "h-14";
+/** Wheel pill for reps and weight: 56px tall, fills its grid column. */
+export const SET_PICKER_PILL = "h-14 w-full text-xl font-semibold";
 export const ACTION_BUTTON_HEIGHT = "h-12";

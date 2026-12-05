@@ -3,12 +3,12 @@
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FormError } from "@/components/ui/form-error";
-import { Input } from "@/components/ui/input";
 import { useActionForm } from "@/hooks/use-action-form";
 import { t } from "@/lib/texts";
 import { updateSet } from "../actions";
 import type { LoggedSet } from "../_types";
 import { DeleteSetButton } from "./delete-set-button";
+import { SetNumberField } from "./set-number-field";
 
 export function EditSetRow({
   workoutId,
@@ -21,7 +21,7 @@ export function EditSetRow({
   index: number;
   exerciseName: string;
 }) {
-  const { error, values, formAction, pending } = useActionForm(updateSet);
+  const { error, formAction, pending } = useActionForm(updateSet);
   const position = index + 1;
 
   return (
@@ -36,28 +36,22 @@ export function EditSetRow({
           <span className="w-5 shrink-0 text-sm text-muted-foreground tabular-nums">
             {position}
           </span>
-          <Input
-            name="reps"
-            inputMode="numeric"
-            enterKeyHint="next"
-            autoComplete="off"
-            aria-label={t("workout.editSet.reps", { position, exercise: exerciseName })}
-            defaultValue={values?.reps ?? set.reps}
-            className="h-11 flex-1 px-2 text-center font-semibold tabular-nums"
-            required
+          <SetNumberField
+            kind="reps"
+            initial={set.reps}
+            label={t("workout.editSet.reps", { position, exercise: exerciseName })}
+            disabled={pending}
+            className="flex-1"
           />
           <span aria-hidden className="text-muted-foreground">
             ×
           </span>
-          <Input
-            name="weight"
-            inputMode="decimal"
-            enterKeyHint="done"
-            autoComplete="off"
-            aria-label={t("workout.editSet.weight", { position, exercise: exerciseName })}
-            defaultValue={values?.weight ?? set.weight}
-            className="h-11 flex-1 px-2 text-center font-semibold tabular-nums"
-            required
+          <SetNumberField
+            kind="weight"
+            initial={set.weight}
+            label={t("workout.editSet.weight", { position, exercise: exerciseName })}
+            disabled={pending}
+            className="flex-1"
           />
           <span aria-hidden className="text-sm text-muted-foreground">
             {t("common.kg")}

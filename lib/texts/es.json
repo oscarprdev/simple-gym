@@ -253,6 +253,8 @@
     "addSet": {
       "reps": "Reps",
       "weight": "Peso (kg)",
+      "repsAria": "Repeticiones",
+      "weightAria": "Peso en kg",
       "submit": "Añadir serie"
     },
     "plan": {

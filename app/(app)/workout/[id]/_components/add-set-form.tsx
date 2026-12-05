@@ -2,7 +2,6 @@
 
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { FormError } from "@/components/ui/form-error";
 import { t } from "@/lib/texts";
 import { useAddSetForm } from "../_hooks/use-add-set-form";
@@ -12,8 +11,9 @@ import {
   SET_FIELD_LABEL_TEXT,
   SET_FIELDS_ROW,
   SET_FORM,
-  SET_INPUT_HEIGHT,
+  SET_PICKER_PILL,
 } from "./workout-layout";
+import { SetNumberField } from "./set-number-field";
 
 export function AddSetForm({
   workoutId,
@@ -26,37 +26,38 @@ export function AddSetForm({
   defaultReps?: number;
   defaultWeight?: number;
 }) {
-  const { error, values, formAction, pending } = useAddSetForm();
+  const { error, formAction, pending } = useAddSetForm();
 
   return (
     <form action={formAction} className={SET_FORM}>
       <input type="hidden" name="workoutId" value={workoutId} />
       <input type="hidden" name="exerciseId" value={exerciseId} />
       <div className={SET_FIELDS_ROW}>
-        <label className={SET_FIELD}>
-          <span className={`${SET_FIELD_LABEL_TEXT} text-muted-foreground`}>{t("workout.addSet.reps")}</span>
-          <Input
-            name="reps"
-            inputMode="numeric"
-            enterKeyHint="next"
-            autoComplete="off"
-            defaultValue={values?.reps ?? defaultReps}
-            className={`${SET_INPUT_HEIGHT} text-xl font-semibold tabular-nums`}
-            required
+        <div className={SET_FIELD}>
+          <span aria-hidden className={`${SET_FIELD_LABEL_TEXT} text-muted-foreground`}>
+            {t("workout.addSet.reps")}
+          </span>
+          <SetNumberField
+            kind="reps"
+            initial={defaultReps}
+            label={t("workout.addSet.repsAria")}
+            disabled={pending}
+            className={SET_PICKER_PILL}
           />
-        </label>
-        <label className={SET_FIELD}>
-          <span className={`${SET_FIELD_LABEL_TEXT} text-muted-foreground`}>{t("workout.addSet.weight")}</span>
-          <Input
-            name="weight"
-            inputMode="decimal"
-            enterKeyHint="done"
-            autoComplete="off"
-            defaultValue={values?.weight ?? defaultWeight}
-            className={`${SET_INPUT_HEIGHT} text-xl font-semibold tabular-nums`}
-            required
+        </div>
+        <div className={SET_FIELD}>
+          <span aria-hidden className={`${SET_FIELD_LABEL_TEXT} text-muted-foreground`}>
+            {t("workout.addSet.weight")}
+          </span>
+          <SetNumberField
+            kind="weight"
+            initial={defaultWeight}
+            label={t("workout.addSet.weightAria")}
+            unit={t("common.kg")}
+            disabled={pending}
+            className={SET_PICKER_PILL}
           />
-        </label>
+        </div>
         <Button
           type="submit"
           size="icon"
