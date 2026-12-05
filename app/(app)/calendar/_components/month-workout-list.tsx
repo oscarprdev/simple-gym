@@ -1,3 +1,4 @@
+import { staggerStyle } from "@/lib/stagger";
 import { t, tn } from "@/lib/texts";
 import Link from "next/link";
 import { ChevronRight, Dumbbell } from "lucide-react";
@@ -22,8 +23,8 @@ export function MonthWorkoutList({ workouts }: { workouts: MonthWorkout[] }) {
         </p>
       ) : (
         <ul className="flex flex-col">
-          {workouts.map((workout) => (
-            <li key={workout.id}>
+          {workouts.map((workout, index) => (
+            <li key={workout.id} style={staggerStyle(index)} className="animate-list-item">
               <Link
                 href={`/workout/${workout.id}`}
                 className={`${WORKOUT_ROW_LAYOUT} rounded-xl outline-none transition-[background-color,scale] duration-(--motion-press) hover:bg-field active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-ring`}

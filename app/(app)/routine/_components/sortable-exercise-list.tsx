@@ -19,6 +19,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { GripVertical } from "lucide-react";
 import { FormError } from "@/components/ui/form-error";
+import { MUTABLE_STAGGER, staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 import { useReorderExercises } from "../_hooks/use-reorder-exercises";
@@ -101,8 +102,8 @@ export function SortableExerciseList({
           strategy={verticalListSortingStrategy}
         >
           <ul className="flex flex-col gap-1" aria-busy={pending}>
-            {ordered.map((exercise) => (
-              <SortableRow key={exercise.entryId} exercise={exercise} />
+            {ordered.map((exercise, index) => (
+              <SortableRow key={exercise.entryId} exercise={exercise} index={index} />
             ))}
           </ul>
         </SortableContext>
@@ -112,7 +113,7 @@ export function SortableExerciseList({
   );
 }
 
-function SortableRow({ exercise }: { exercise: RoutineExercise }) {
+function SortableRow({ exercise, index }: { exercise: RoutineExercise; index: number }) {
   const {
     attributes,
     listeners,
@@ -131,6 +132,7 @@ function SortableRow({ exercise }: { exercise: RoutineExercise }) {
     <li
       ref={setNodeRef}
       style={{
+        ...staggerStyle(index, MUTABLE_STAGGER),
         // Lock to the vertical axis and ignore scale so rows keep their size.
         transform: CSS.Transform.toString(
           transform && { ...transform, x: 0, scaleX: 1, scaleY: 1 },
@@ -141,7 +143,8 @@ function SortableRow({ exercise }: { exercise: RoutineExercise }) {
           .join(", "),
       }}
       className={cn(
-        "relative flex min-h-12 flex-col rounded-xl py-1",
+        // Opacity-only entrance: a transform animation would fight dnd-kit's inline transform.
+        "animate-list-fade relative flex min-h-12 flex-col rounded-xl py-1",
         isDragging && "z-10 scale-[1.02] bg-secondary",
       )}
     >

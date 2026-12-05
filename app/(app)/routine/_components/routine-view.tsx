@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { Bento, BentoCard } from "@/components/ui/bento";
 import { Page, PageHeader } from "@/components/ui/page";
 import { t } from "@/lib/texts";
@@ -16,6 +17,7 @@ export function RoutineView({
   // Built once; each day card slices it for its picker (star on exercises of other days).
   const placements = exercisePlacements(days);
 
+  // Each tile sits in a ViewTransition: deleting a day fades it out, default="none" keeps other updates static.
   return (
     <Page>
       <PageHeader
@@ -31,13 +33,14 @@ export function RoutineView({
           <AddDayForm />
         </BentoCard>
         {days.map((day) => (
-          <DayCard
-            key={day.id}
-            day={day}
-            groups={groups}
-            placements={placements}
-            defaultOpen={days.length === 1}
-          />
+          <ViewTransition key={day.id} exit="list-exit" default="none">
+            <DayCard
+              day={day}
+              groups={groups}
+              placements={placements}
+              defaultOpen={days.length === 1}
+            />
+          </ViewTransition>
         ))}
       </Bento>
     </Page>

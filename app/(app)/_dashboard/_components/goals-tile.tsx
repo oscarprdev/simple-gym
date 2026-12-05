@@ -2,6 +2,7 @@ import { Target } from "lucide-react";
 import { BentoCard } from "@/components/ui/bento";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { formatDecimal } from "@/lib/format";
+import { staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import type { DashboardGoal } from "../_queries";
 import { TileLabel } from "./tile-label";
@@ -27,8 +28,12 @@ export function GoalsTile({
         </p>
       ) : (
         <ul className={GOAL_LIST}>
-          {goals.map((goal) => (
-            <li key={goal.exerciseId} className={GOAL_ITEM}>
+          {goals.map((goal, index) => (
+            <li
+              key={goal.exerciseId}
+              style={staggerStyle(index)}
+              className={`animate-list-item ${GOAL_ITEM}`}
+            >
               <div className="flex items-baseline justify-between gap-3">
                 <span className={`truncate ${ROW_PRIMARY_TEXT}`}>{goal.name}</span>
                 <span className="shrink-0 text-sm text-muted-foreground tabular-nums">

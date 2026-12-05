@@ -1,3 +1,5 @@
+import { ViewTransition } from "react";
+import { MUTABLE_STAGGER, staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import type { LoggedSet } from "../_types";
 import { formatSet } from "../_utils";
@@ -22,25 +24,27 @@ export function LoggedSets({
       <h3 className="text-sm font-medium text-muted-foreground">{t("workout.logged.label")}</h3>
       <ol className="flex flex-col">
         {sets.map((set, index) => (
-          <li
-            key={set.id}
-            className="flex min-h-11 items-center justify-between gap-2"
-          >
-            <span className="flex items-baseline gap-4 tabular-nums">
-              <span className="w-5 text-sm text-muted-foreground">
-                {index + 1}
+          <ViewTransition key={set.id} exit="list-exit" default="none">
+            <li
+              style={staggerStyle(index, MUTABLE_STAGGER)}
+              className="animate-list-item flex min-h-11 items-center justify-between gap-2"
+            >
+              <span className="flex items-baseline gap-4 tabular-nums">
+                <span className="w-5 text-sm text-muted-foreground">
+                  {index + 1}
+                </span>
+                <span className="text-xl font-semibold">{formatSet(set)}</span>
               </span>
-              <span className="text-xl font-semibold">{formatSet(set)}</span>
-            </span>
-            <DeleteSetButton
-              workoutId={workoutId}
-              setId={set.id}
-              label={t("workout.editSet.delete", {
-                position: index + 1,
-                exercise: exerciseName,
-              })}
-            />
-          </li>
+              <DeleteSetButton
+                workoutId={workoutId}
+                setId={set.id}
+                label={t("workout.editSet.delete", {
+                  position: index + 1,
+                  exercise: exerciseName,
+                })}
+              />
+            </li>
+          </ViewTransition>
         ))}
       </ol>
     </section>

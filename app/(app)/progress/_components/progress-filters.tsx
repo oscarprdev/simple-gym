@@ -10,6 +10,7 @@ import {
   type ExerciseOption,
   type ProgressSelection,
 } from "@/lib/progress";
+import { staggerStyle } from "@/lib/stagger";
 import { cn } from "@/lib/utils";
 import { CHIP_SCROLL_ROW, FILTER_GROUP, RANGE_CHIP, RANGE_ROW } from "./progress-layout";
 
@@ -37,9 +38,11 @@ export function ProgressFilters({
       <div className={FILTER_GROUP}>
         <BentoLabel id="group-label">{t("progress.filters.muscleGroup")}</BentoLabel>
         <div role="group" aria-labelledby="group-label" className={CHIP_SCROLL_ROW}>
-          {groupsWithData(options).map((key) => (
+          {groupsWithData(options).map((key, index) => (
             <LinkChip
               key={key}
+              style={staggerStyle(index)}
+              className="animate-list-item"
               href={progressHref({ range, group: key, exerciseId: null })}
               selected={key === group}
             >
@@ -52,9 +55,11 @@ export function ProgressFilters({
       <div className={FILTER_GROUP}>
         <BentoLabel id="exercise-label">{t("progress.filters.exercise")}</BentoLabel>
         <div role="group" aria-labelledby="exercise-label" className={CHIP_SCROLL_ROW}>
-          {exercises.map((exercise) => (
+          {exercises.map((exercise, index) => (
             <LinkChip
               key={exercise.id}
+              style={staggerStyle(index)}
+              className="animate-list-item"
               href={progressHref({ range, group, exerciseId: exercise.id })}
               selected={exercise.id === exerciseId}
             >
@@ -67,12 +72,13 @@ export function ProgressFilters({
       <div className={FILTER_GROUP}>
         <BentoLabel id="range-label">{t("progress.filters.range")}</BentoLabel>
         <div role="group" aria-labelledby="range-label" className={RANGE_ROW}>
-          {RANGES.map((key) => (
+          {RANGES.map((key, index) => (
             <LinkChip
               key={key}
+              style={staggerStyle(index)}
               href={progressHref({ range: key, group, exerciseId })}
               selected={key === range}
-              className={cn(RANGE_CHIP)}
+              className={cn("animate-list-item", RANGE_CHIP)}
             >
               {t(`progress.ranges.${key}`)}
             </LinkChip>

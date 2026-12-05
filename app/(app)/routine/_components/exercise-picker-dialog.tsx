@@ -21,6 +21,7 @@ import { FormError } from "@/components/ui/form-error";
 import { Input } from "@/components/ui/input";
 import { ToggleChip } from "@/components/ui/toggle-chip";
 import { useActionForm } from "@/hooks/use-action-form";
+import { staggerStyle } from "@/lib/stagger";
 import { t, tn } from "@/lib/texts";
 import { useExercisePicker } from "../_hooks/use-exercise-picker";
 import type { CatalogGroup } from "../_types";
@@ -79,14 +80,18 @@ function ExercisePickerForm({
         className="-mx-5 -my-1 flex scroll-px-5 gap-2 overflow-x-auto overscroll-x-contain px-5 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <ToggleChip
+          style={staggerStyle(0)}
+          className="animate-list-item"
           pressed={picker.filters.length === 0}
           onPressedChange={() => picker.clearFilters()}
         >
           {t("routine.picker.all")}
         </ToggleChip>
-        {groups.map((group) => (
+        {groups.map((group, index) => (
           <ToggleChip
             key={group.muscleGroup}
+            style={staggerStyle(index + 1)}
+            className="animate-list-item"
             pressed={picker.filters.includes(group.muscleGroup)}
             onPressedChange={() => picker.toggleFilter(group.muscleGroup)}
           >
@@ -116,7 +121,7 @@ function ExercisePickerForm({
           onValueChange={picker.setOpenGroups}
           className="flex flex-col gap-1"
         >
-          {groups.map((group) => {
+          {groups.map((group, groupIndex) => {
             // Starred (in other days) first; keys are exercise ids so React reorders instead of remounting.
             const items = sortStarredFirst(
               group.exercises.filter((exercise) => !added.has(exercise.id)),
@@ -130,6 +135,8 @@ function ExercisePickerForm({
                 key={group.muscleGroup}
                 value={group.muscleGroup}
                 hidden={count === 0}
+                style={staggerStyle(groupIndex)}
+                className="animate-list-item"
               >
                 <AccordionTrigger>
                   <span className="flex min-w-0 items-baseline gap-2">
@@ -139,11 +146,12 @@ function ExercisePickerForm({
                 </AccordionTrigger>
                 <AccordionPanel>
                   <div className="flex flex-col pb-2">
-                    {items.map((exercise) => (
+                    {items.map((exercise, itemIndex) => (
                       <label
                         key={exercise.id}
                         hidden={!picker.visibleIds.has(exercise.id)}
-                        className="flex min-h-11 items-center justify-between gap-4 text-sm"
+                        style={staggerStyle(itemIndex)}
+                        className="animate-list-item flex min-h-11 items-center justify-between gap-4 text-sm"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           {exercise.name}

@@ -1,4 +1,5 @@
 import { formatDateLabel } from "@/lib/date";
+import { staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import type { PastSession } from "../_types";
 import { formatSet } from "../_utils";
@@ -26,8 +27,12 @@ export function PreviousSessions({ sessions }: { sessions: PastSession[] }) {
         {t("workout.history.label")}
       </h3>
       <ul className={HISTORY_SECTION}>
-        {sessions.map((session) => (
-          <li key={session.workoutId} className={HISTORY_SESSION}>
+        {sessions.map((session, index) => (
+          <li
+            key={session.workoutId}
+            style={staggerStyle(index)}
+            className={`animate-list-item ${HISTORY_SESSION}`}
+          >
             <span className={`${HISTORY_DATE_TEXT} text-muted-foreground tabular-nums`}>
               {formatDateLabel(session.date)}
             </span>

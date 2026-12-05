@@ -1,4 +1,5 @@
 import { computePlannedPoints, formatSets, MUSCLE_LABELS } from "@/lib/muscle-load";
+import { MUTABLE_STAGGER, staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import type { RoutineExercise } from "../_types";
 
@@ -33,8 +34,12 @@ export function PlannedPointsBreakdown({ exercises }: { exercises: RoutineExerci
     <section aria-label={t("routine.plan.label")} className="flex flex-col gap-3">
       <h3 className="text-sm font-medium text-muted-foreground">{t("routine.plan.label")}</h3>
       <ul className={PLAN_LIST}>
-        {points.map(({ group, points: value }) => (
-          <li key={group} className={PLAN_ROW}>
+        {points.map(({ group, points: value }, index) => (
+          <li
+            key={group}
+            style={staggerStyle(index, MUTABLE_STAGGER)}
+            className={`animate-list-item ${PLAN_ROW}`}
+          >
             <span className="truncate text-sm">{MUSCLE_LABELS[group]}</span>
             <div aria-hidden className={`${PLAN_BAR_TRACK} overflow-hidden bg-field`}>
               {/* scaleX instead of width: compositor-only. */}

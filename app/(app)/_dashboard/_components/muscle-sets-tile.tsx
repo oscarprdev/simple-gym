@@ -5,6 +5,7 @@ import {
   formatSets,
   formatSetsDelta,
 } from "@/lib/muscle-load";
+import { staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import type { DashboardData } from "../_queries";
 import { TileLabel } from "./tile-label";
@@ -47,7 +48,11 @@ export function MuscleSetsTile({ muscles }: { muscles: DashboardData["muscles"] 
               const { sets, delta } = muscles[group];
               const fraction = sets === 0 ? 0 : Math.max(MIN_BAR_FRACTION, sets / max);
               return (
-                <div key={group} className={MUSCLE_ROW}>
+                <div
+                  key={group}
+                  style={staggerStyle(index)}
+                  className={`animate-list-item ${MUSCLE_ROW}`}
+                >
                   <span className={MUSCLE_LABEL_TEXT}>{MUSCLE_LABELS[group]}</span>
                   <div className={`${MUSCLE_BAR_TRACK} overflow-hidden bg-field`}>
                     {/* scaleX instead of width: compositor-only; grows on mount. */}
