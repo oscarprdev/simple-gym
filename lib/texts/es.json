@@ -209,6 +209,11 @@
       "separator": " · ",
       "hint": "1 serie cuenta 1 para el grupo principal y ½ para los secundarios."
     },
+    "removeExercise": {
+      "title": "¿Quitar {name}?",
+      "description": "Se quitará de este día de tu rutina. Lo que ya hayas registrado en tus entrenamientos se conserva.",
+      "confirm": "Quitar ejercicio"
+    },
     "picker": {
       "alreadyIn": "Ya está en {days}",
       "add": "Añadir ejercicios",
