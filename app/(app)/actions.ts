@@ -7,7 +7,6 @@ import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
   routineDays,
-  workoutExercises,
   workouts,
 } from "@/db/schema";
 import {
