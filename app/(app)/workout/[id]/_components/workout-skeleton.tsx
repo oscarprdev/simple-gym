@@ -32,6 +32,7 @@ import {
   TILE_HEADER,
   TILE_TITLE_TEXT,
   WORKOUT_HEADER_LAYOUT,
+  WORKOUT_PAGE_PADDING,
 } from "./workout-layout";
 
 /** Pending tiles per screen; two already fill the viewport (a tile is ~650px). */
@@ -55,7 +56,7 @@ const SESSIONS = [0, 1, 2];
  */
 export function WorkoutSkeleton() {
   return (
-    <Page role="status" aria-busy="true">
+    <Page role="status" aria-busy="true" className={WORKOUT_PAGE_PADDING}>
       <span className="sr-only">{t("common.loading")}</span>
       <div className={WORKOUT_HEADER_LAYOUT}>
         <div className={HEADER_ROW}>

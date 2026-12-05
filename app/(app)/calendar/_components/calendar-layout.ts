@@ -7,8 +7,11 @@
 export const MONTH_NAV_SIZE = "size-11";
 export const MONTH_TITLE_TEXT = "text-lg font-semibold";
 
-/** Month card: header, grid and legend sit 4px apart. */
-export const MONTH_CARD_GAP = "gap-1";
+/**
+ * Month card: header, grid and legend sit 4px apart. px-2 (not the tile's p-4)
+ * so 7 columns still get >= 44px at 360px: (328 - 16) / 7 = 44.6.
+ */
+export const MONTH_CARD_GAP = "gap-1 px-2";
 /** Weekday header + week rows stack. */
 export const GRID_LAYOUT = "flex flex-col gap-1";
 /** One 7-column row (weekday header or a week). */

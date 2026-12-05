@@ -39,10 +39,11 @@ export function EditSetRow({
           <Input
             name="reps"
             inputMode="numeric"
+            enterKeyHint="next"
             autoComplete="off"
             aria-label={t("workout.editSet.reps", { position, exercise: exerciseName })}
             defaultValue={values?.reps ?? set.reps}
-            className="h-11 flex-1 px-3 text-center font-semibold tabular-nums"
+            className="h-11 flex-1 px-2 text-center font-semibold tabular-nums"
             required
           />
           <span aria-hidden className="text-muted-foreground">
@@ -51,10 +52,11 @@ export function EditSetRow({
           <Input
             name="weight"
             inputMode="decimal"
+            enterKeyHint="done"
             autoComplete="off"
             aria-label={t("workout.editSet.weight", { position, exercise: exerciseName })}
             defaultValue={values?.weight ?? set.weight}
-            className="h-11 flex-1 px-3 text-center font-semibold tabular-nums"
+            className="h-11 flex-1 px-2 text-center font-semibold tabular-nums"
             required
           />
           <span aria-hidden className="text-sm text-muted-foreground">

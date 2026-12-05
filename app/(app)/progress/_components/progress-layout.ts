@@ -5,9 +5,9 @@
 
 /** Label + chip row stack inside the filters tile. */
 export const FILTER_GROUP = "flex flex-col gap-2";
-/** One horizontally scrollable chip row that bleeds to the tile edge (tile padding is p-5). */
+/** One horizontally scrollable chip row that bleeds to the tile edge (tile padding is p-4, `size="compact"`; -my-1/py-1 keeps the focus ring unclipped). */
 export const CHIP_SCROLL_ROW =
-  "-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+  "-mx-4 -my-1 flex scroll-px-4 gap-2 overflow-x-auto overscroll-x-contain px-4 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 /** Five equal range chips. */
 export const RANGE_ROW = "grid grid-cols-5 gap-2";
 export const RANGE_CHIP = "px-0";

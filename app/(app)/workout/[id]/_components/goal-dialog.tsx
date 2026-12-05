@@ -42,6 +42,7 @@ function GoalForm({
           <Input
             name="weight"
             inputMode="decimal"
+            enterKeyHint="next"
             autoComplete="off"
             defaultValue={values?.weight ?? goal?.weight}
             className="h-14 text-xl font-semibold tabular-nums"
@@ -53,6 +54,7 @@ function GoalForm({
           <Input
             name="reps"
             inputMode="numeric"
+            enterKeyHint="done"
             autoComplete="off"
             defaultValue={values?.reps ?? goal?.reps}
             className="h-14 text-xl font-semibold tabular-nums"
@@ -130,7 +132,7 @@ export function GoalDialog({
         <DialogDescription>
           {t("workout.goal.description", { exercise: exerciseName })}
         </DialogDescription>
-        <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
+        <div className="flex min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain">
           <GoalForm
             workoutId={workoutId}
             exerciseId={exerciseId}

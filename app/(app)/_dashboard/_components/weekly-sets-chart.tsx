@@ -32,7 +32,7 @@ export function WeeklySetsChart({ weeks }: { weeks: WeekBucket[] }) {
                   className={
                     isCurrent
                       ? "animate-grow-y w-full origin-bottom rounded-md bg-foreground"
-                      : "animate-grow-y w-full origin-bottom rounded-md bg-foreground/30"
+                      : "animate-grow-y w-full origin-bottom rounded-md bg-foreground/40"
                   }
                   // Height is static layout; the bar grows from the baseline with scaleY.
                   style={{ height: `${height}%`, animationDelay: `${index * 30}ms` }}

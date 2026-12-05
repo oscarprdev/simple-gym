@@ -39,7 +39,7 @@ export function ExerciseSheet({
       <DialogDescription className="sr-only">
         {t("workout.sheet.description")}
       </DialogDescription>
-      <div className="flex min-h-0 flex-col gap-5 overflow-y-auto">
+      <div className="flex min-h-0 flex-col gap-5 overflow-y-auto overscroll-contain">
         <section aria-label={t("workout.sheet.sets")} className="flex flex-col gap-1">
           <h3 className="text-sm font-medium text-muted-foreground">{t("workout.sheet.sets")}</h3>
           {exercise.sets.length === 0 ? (

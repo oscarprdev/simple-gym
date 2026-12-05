@@ -23,7 +23,7 @@ export function RemoveExerciseButton({
         type="submit"
         variant="ghost"
         size="icon"
-        className="text-muted-foreground/50 hover:text-foreground"
+        className="text-muted-foreground hover:text-foreground"
         disabled={pending}
         aria-label={t("routine.exercise.remove", { name })}
       >

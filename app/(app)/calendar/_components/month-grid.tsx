@@ -71,7 +71,7 @@ export function MonthGrid({ month, weeks, today, workouts }: Props) {
                     aria-current={isToday ? "date" : undefined}
                     className={cn(
                       DAY_CLASS,
-                      "bg-foreground font-semibold text-background transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring",
+                      "bg-foreground font-semibold text-background transition-[opacity,scale] duration-(--motion-press) hover:opacity-90 active:scale-95 focus-visible:ring-2 focus-visible:ring-ring",
                       isToday && TODAY_DOT,
                     )}
                   >

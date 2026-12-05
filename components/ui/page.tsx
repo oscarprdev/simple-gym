@@ -3,14 +3,15 @@ import { cn } from "@/lib/utils";
 
 /**
  * Page shell: centered column (max-w-md on phones, 3xl on md+), 16px gutters,
- * safe-area aware top, and bottom padding that clears the fixed nav (80px + inset).
+ * safe-area aware top, and bottom padding that clears the fixed nav
+ * (`--nav-height` from globals.css + 40px + inset).
  */
 function Page({ className, ...props }: React.ComponentProps<"main">) {
   return (
     <main
       data-slot="page"
       className={cn(
-        "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-4 pt-[calc(2rem+env(safe-area-inset-top))] pb-[calc(6rem+env(safe-area-inset-bottom))] md:max-w-3xl md:px-6 md:pt-[calc(3rem+env(safe-area-inset-top))]",
+        "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-4 pt-[calc(2rem+env(safe-area-inset-top))] pb-[calc(var(--nav-height)+2.5rem+env(safe-area-inset-bottom))] md:max-w-3xl md:px-6 md:pt-[calc(3rem+env(safe-area-inset-top))]",
         className,
       )}
       {...props}

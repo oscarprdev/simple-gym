@@ -54,7 +54,7 @@ export function AppNav() {
                 aria-label={t(labelKey)}
                 aria-current={index === activeIndex ? "page" : undefined}
                 className={cn(
-                  "flex min-h-14 items-center justify-center rounded-full text-muted-foreground transition-[color,scale] duration-(--motion-press) outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95",
+                  "flex min-h-(--nav-height) items-center justify-center rounded-full text-muted-foreground transition-[color,scale] duration-(--motion-press) outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95",
                   index === activeIndex && "text-foreground",
                 )}
               >

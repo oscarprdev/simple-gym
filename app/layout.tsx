@@ -19,9 +19,13 @@ export const metadata: Metadata = {
 };
 
 // viewport-fit=cover makes env(safe-area-inset-*) report real values on iOS.
+// Zoom stays enabled (no maximumScale / userScalable) for accessibility.
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   viewportFit: "cover",
   themeColor: "#0f120f",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,7 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      {/* Side padding keeps content out of the notch in landscape. */}
+      <body className="flex min-h-dvh flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">{children}</body>
     </html>
   );
 }

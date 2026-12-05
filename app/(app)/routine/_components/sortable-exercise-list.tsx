@@ -152,7 +152,7 @@ function SortableRow({ exercise }: { exercise: RoutineExercise }) {
           {...attributes}
           {...listeners}
           aria-label={t("routine.exercise.reorder", { name: exercise.name })}
-          className="-ml-2 flex size-11 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-muted-foreground/50 outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
+          className="-ml-2 flex size-11 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-muted-foreground outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
         >
           <GripVertical className="size-5" aria-hidden />
         </button>

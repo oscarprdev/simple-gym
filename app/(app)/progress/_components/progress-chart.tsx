@@ -11,10 +11,11 @@ import {
 } from "@/lib/progress";
 import { CHART_ASPECT, CHART_TITLE_TEXT, STAT_CAPTION_TEXT } from "./progress-layout";
 
-const BOX = { width: 320, height: 200, padding: { top: 28, right: 12, bottom: 24, left: 36 } };
+// The 320-wide viewBox renders at ~296px on a 360px phone (x0.93), so 12 units ~ 11px: never smaller.
+const BOX = { width: 320, height: 200, padding: { top: 28, right: 12, bottom: 24, left: 40 } };
 /** Above this many points the small dots become noise; best and last stay. */
 const MAX_DOTS = 45;
-const AXIS_TEXT = "fill-muted-foreground text-[11px] tabular-nums";
+const AXIS_TEXT = "fill-muted-foreground text-xs tabular-nums";
 
 function rangeCaption(range: ProgressRange) {
   return range === "all"
@@ -149,7 +150,7 @@ export function ProgressChart({
                     x={point.x}
                     y={point.y - 14}
                     textAnchor={point.anchor}
-                    className="fill-foreground text-[11px] font-medium tabular-nums"
+                    className="fill-foreground text-xs font-medium tabular-nums"
                   >
                     {t("progress.chart.bestLabel", { weight: formatWeight(point.weight) })}
                   </text>

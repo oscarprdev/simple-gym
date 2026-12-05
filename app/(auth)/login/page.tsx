@@ -11,7 +11,7 @@ import { LoginContainer } from "./_components/login-container";
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-dvh items-center justify-center px-4 py-[calc(1rem+env(safe-area-inset-top))]">
+    <main className="flex min-h-dvh items-center justify-center px-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))]">
       <Card className="w-full max-w-sm gap-6 p-6">
         <CardHeader>
           <span className="mb-2 flex size-11 items-center justify-center rounded-full bg-field">

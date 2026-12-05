@@ -4,6 +4,12 @@
  * Each constant must be used by both a real component and the skeleton.
  */
 
+/**
+ * Page top padding on this screen: the sticky header already adds the top
+ * inset to its own padding, so the page must not add it twice at rest.
+ */
+export const WORKOUT_PAGE_PADDING = "pt-8 md:pt-12";
+
 /** Sticky header: safe-area top, bleeds to the page edges, 126px + inset. */
 export const WORKOUT_HEADER_LAYOUT =
   "sticky top-0 z-20 -mx-4 -mt-2 flex flex-col gap-3 bg-background px-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-3 md:-mx-6 md:px-6";

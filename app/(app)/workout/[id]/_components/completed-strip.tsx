@@ -14,7 +14,7 @@ export function CompletedStrip({
 
   return (
     <section aria-label={t("workout.completedLabel")}>
-      <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 md:-mx-6 md:px-6">
+      <ul className="-mx-4 -my-1 flex snap-x scroll-px-4 gap-2 overflow-x-auto overscroll-x-contain px-4 py-1 [scrollbar-width:none] md:-mx-6 md:px-6 md:scroll-px-6 [&::-webkit-scrollbar]:hidden">
         {exercises.map((exercise) => (
           <ViewTransition
             key={exercise.exerciseId}

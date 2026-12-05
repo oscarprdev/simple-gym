@@ -17,7 +17,7 @@ export function WorkoutMenu() {
         <EllipsisVertical aria-hidden />
       </Menu.Trigger>
       <Menu.Portal>
-        <Menu.Positioner align="end" sideOffset={8} className="z-50">
+        <Menu.Positioner align="end" sideOffset={8} collisionPadding={8} className="z-50">
           <Menu.Popup className="ui-popover min-w-48 rounded-card bg-card p-1 text-card-foreground outline-none">
             <Menu.Item
               onClick={() => deleteWorkoutDialog.open(null)}

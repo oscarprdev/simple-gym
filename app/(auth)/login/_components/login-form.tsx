@@ -20,6 +20,10 @@ export function LoginForm({ action, error, isPending }: LoginFormProps) {
           name="username"
           type="text"
           autoComplete="username"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="next"
           required
         />
       </div>
@@ -30,6 +34,7 @@ export function LoginForm({ action, error, isPending }: LoginFormProps) {
           name="password"
           type="password"
           autoComplete="current-password"
+          enterKeyHint="go"
           required
         />
       </div>

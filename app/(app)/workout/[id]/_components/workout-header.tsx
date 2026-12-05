@@ -30,7 +30,7 @@ export function WorkoutHeader({
             <CalendarDays className="size-5" aria-hidden />
             {formatDateLabel(date)}
           </p>
-          <h1 className="text-3xl font-semibold text-balance">{dayName}</h1>
+          <h1 className="text-3xl font-semibold text-balance wrap-break-word">{dayName}</h1>
         </div>
         <WorkoutMenu />
       </div>

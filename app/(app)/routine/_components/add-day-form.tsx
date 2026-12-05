@@ -25,6 +25,7 @@ export function AddDayForm() {
           placeholder={t("routine.addDay.placeholder")}
           aria-label={t("routine.dayName")}
           autoComplete="off"
+          enterKeyHint="done"
           maxLength={40}
           required
         />

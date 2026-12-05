@@ -91,6 +91,7 @@ const SETS = [
     layout: `${app}/workout/[id]/_components/workout-layout.ts`,
     real: [
       `${app}/workout/[id]/_components/workout-header.tsx`,
+      `${app}/workout/[id]/_components/workout-view.tsx`,
       `${app}/workout/[id]/_components/exercise-tile.tsx`,
       `${app}/workout/[id]/_components/plan-line.tsx`,
       `${app}/workout/[id]/_components/goal-row.tsx`,

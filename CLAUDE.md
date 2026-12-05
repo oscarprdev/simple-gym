@@ -114,6 +114,17 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
   - Recent PRs: window function `max(weight) over (partition by exercise_id order by date, created_at rows between unbounded preceding and 1 preceding)`; a PR is a set strictly heavier than all earlier sets, the first-ever set is not a PR; last 30 days, best per exercise and day, newest 5.
   - Goals tile: up to 3 unreached goals closest to done, using `getGoalProgress` from `workout/[id]/_utils.ts` (same definition as the workout screen).
 
+## Mobile rules
+
+- Viewport (`app/layout.tsx`): `width=device-width`, `initialScale 1`, `viewportFit cover`, `themeColor`; zoom is never disabled. `html` and `body` both paint `--background`; `body` is `min-h-dvh` with left/right inset padding.
+- Safe areas: `Page` top/bottom, the sticky workout header, the nav and every sheet add `env(safe-area-inset-*)`. Page bottom padding = `var(--nav-height)` + 2.5rem + inset; change the nav height only through `--nav-height`.
+- Targets >= 44px (`Button`, `LinkChip`, nav, handle, stepper, summary rows) with >= 8px between sibling controls. Only exceptions: contiguous list rows and the calendar grid (44px cells, 4px gaps; the card uses `px-2` so 7 columns fit 44px at 360).
+- Inputs: text >= 16px (`Input`, `SelectTrigger` use `text-base`), set `inputMode`, `enterKeyHint`, `autoComplete`; text-like fields add `autoCapitalize="none" autoCorrect="off"`. `Input` has `scroll-mt-40` so a focused field clears the sticky header.
+- Sheets (`Dialog`/`AlertDialog`): `max-h-[85dvh]`, own `overflow-y-auto overscroll-contain`, bottom inset padding; popups (`Select`, `Menu`) use `collisionPadding={8}`. z-order: header 20 < nav 30 < backdrop 40 < sheet/popover 50 (later portal wins).
+- No horizontal page scroll: chip rows are the only `overflow-x-auto`, bleed with the tile's own padding (`-mx-4 px-4` in p-4 tiles, `-mx-5 px-5` in sheets), hide the scrollbar and keep `-my-1 py-1` so focus rings are not clipped. Long names use `min-w-0` + `truncate`, `line-clamp` or `wrap-break-word`.
+- `globals.css` base sets `touch-action: manipulation`, transparent tap highlight and `text-size-adjust`. Tailwind v4 `hover:` is already `@media (hover: hover)`; never write bare `:hover` CSS.
+- Contrast: `--muted-foreground` #71726F is 3.90:1 on bg, 3.59:1 on card, 3.21:1 on field (below 4.5:1 for small text). Do not dim it further (no `/50`), and keep icon-only controls at full muted.
+
 ## Motion
 
 - Fast and calm, CSS-first, no animation library. Tokens live in `app/globals.css` (`@theme static`): `--ease-out`, `--ease-in-out`, `--motion-press` 120ms, `--motion-fast` 150ms, `--motion-enter` 220ms, `--motion-sheet` 260ms, `--motion-exit` 180ms, `--motion-draw` 600ms. Tailwind's `transition-*` default to 150ms `--ease-out`.
@@ -152,4 +163,4 @@ Update this list when a slice ships.
 - `/progress` is server-driven through `?group=<muscle group key>&exercise=<uuid>&range=30|90|180|365|all`, validated by `resolveProgressParams` in `lib/progress.ts` (invalid values fall back, never throw). With no params it opens the most recently logged exercise.
 - Queries live in `app/(app)/progress/_queries.ts`: exercises with at least one logged set (+ last date) and the heaviest set per workout date for one exercise. Dates go out as `to_char(date, 'YYYY-MM-DD')`, weights are `max()` converted with `Number()`.
 - The chart is hand-drawn SVG (`buildChartGeometry`: x proportional to the date, nice y scale, best and last points flagged). The data is also exposed through an sr-only table and a `role="img"` summary. Filter chips are `components/ui/link-chip.tsx` (links, `chip-layout.ts` holds the shared sizes).
-- The bottom nav is icons only: `aria-label` per link, `size-6` icons, `min-h-14`. Items derive from `LINKS.length` through `--nav-count`; the sliding bubble width is `(100%-2rem)/var(--nav-count)`.
+- The bottom nav is icons only: `aria-label` per link, `size-6` icons, `min-h-(--nav-height)` (`--nav-height` 3.5rem in `globals.css`, also read by `Page` bottom padding). Items derive from `LINKS.length` through `--nav-count`; the sliding bubble width is `(100%-2rem)/var(--nav-count)`.

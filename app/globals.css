@@ -86,6 +86,8 @@
   --destructive: #e5736b;
   --ring: #71726f;
   --radius: 14px;
+  /* Fixed bottom nav: link height. Page bottom padding and the nav both read it. */
+  --nav-height: 3.5rem;
 }
 
 @layer base {
@@ -93,8 +95,26 @@
   svg.lucide {
     stroke-width: 1.75;
   }
+  /* Painted on html too, so rubber-band overscroll never flashes the UA white. */
+  html {
+    background-color: var(--background);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
   body {
     @apply bg-background text-foreground font-sans;
+  }
+  /* No double-tap-to-zoom delay on controls; pinch zoom still works. */
+  a,
+  button,
+  summary,
+  label,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
   }
 }
 

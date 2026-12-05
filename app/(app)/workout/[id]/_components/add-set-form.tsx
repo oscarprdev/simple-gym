@@ -38,6 +38,7 @@ export function AddSetForm({
           <Input
             name="reps"
             inputMode="numeric"
+            enterKeyHint="next"
             autoComplete="off"
             defaultValue={values?.reps ?? defaultReps}
             className={`${SET_INPUT_HEIGHT} text-xl font-semibold tabular-nums`}
@@ -49,6 +50,7 @@ export function AddSetForm({
           <Input
             name="weight"
             inputMode="decimal"
+            enterKeyHint="done"
             autoComplete="off"
             defaultValue={values?.weight ?? defaultWeight}
             className={`${SET_INPUT_HEIGHT} text-xl font-semibold tabular-nums`}

@@ -9,13 +9,14 @@ import { CompletedStrip } from "./completed-strip";
 import { DeleteWorkoutDialog } from "./delete-workout-dialog";
 import { ExerciseTile } from "./exercise-tile";
 import { WorkoutHeader } from "./workout-header";
+import { WORKOUT_PAGE_PADDING } from "./workout-layout";
 
 export function WorkoutView({ workout }: { workout: WorkoutDetail }) {
   const { pending, completed } = splitExercises(workout.exercises);
   const total = workout.exercises.length;
 
   return (
-    <Page>
+    <Page className={WORKOUT_PAGE_PADDING}>
       <WorkoutHeader
         dayName={workout.dayName}
         date={workout.date}

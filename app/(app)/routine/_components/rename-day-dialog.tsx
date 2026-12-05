@@ -34,6 +34,7 @@ function RenameDayForm({
         defaultValue={values?.name ?? name}
         aria-label={t("routine.dayName")}
         autoComplete="off"
+        enterKeyHint="done"
         maxLength={40}
         required
       />

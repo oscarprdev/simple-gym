@@ -22,7 +22,7 @@ export function ExerciseTile({
   return (
     <BentoCard as="li" span="stack">
       <div className={TILE_HEADER}>
-        <h2 className={`${TILE_TITLE_TEXT} text-pretty`}>{exercise.name}</h2>
+        <h2 className={`${TILE_TITLE_TEXT} text-pretty wrap-break-word`}>{exercise.name}</h2>
         {isNewPr(exercise.sets, exercise.stats.previousHeaviest) ? <PrBadge /> : null}
         <PlanLine plannedSets={exercise.plannedSets} loggedSets={exercise.sets.length} />
       </div>

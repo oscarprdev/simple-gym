@@ -48,12 +48,13 @@ function SelectContent({
       <SelectPrimitive.Positioner
         alignItemWithTrigger={false}
         sideOffset={8}
+        collisionPadding={8}
         className="z-50 w-(--anchor-width) min-w-48"
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
           className={cn(
-            "ui-popover max-h-(--available-height) overflow-y-auto rounded-card bg-field p-1 text-foreground outline-none",
+            "ui-popover max-h-(--available-height) overflow-y-auto overscroll-contain rounded-card bg-field p-1 text-foreground outline-none",
             className,
           )}
           {...props}

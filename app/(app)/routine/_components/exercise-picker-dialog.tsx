@@ -65,13 +65,17 @@ function ExercisePickerForm({
           placeholder={t("routine.picker.searchPlaceholder")}
           aria-label={t("routine.picker.searchLabel")}
           autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="search"
           className="pl-12"
         />
       </div>
       <div
         role="group"
         aria-label={t("routine.picker.filterLabel")}
-        className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 -my-1 flex scroll-px-5 gap-2 overflow-x-auto overscroll-x-contain px-5 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <ToggleChip
           pressed={picker.filters.length === 0}
@@ -89,7 +93,7 @@ function ExercisePickerForm({
           </ToggleChip>
         ))}
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain">
         {noMatches ? (
           <div className="flex flex-col items-start gap-3 py-2">
             <p className="text-base text-muted-foreground">
