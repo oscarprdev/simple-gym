@@ -2,6 +2,7 @@
 
 import { useOptimistic, useState, useTransition } from "react";
 import { arrayMove } from "@dnd-kit/sortable";
+import { t } from "@/lib/texts";
 import { reorderExercises } from "../actions";
 import type { RoutineExercise } from "../_types";
 
@@ -39,7 +40,7 @@ export function useReorderExercises(
         if (result.error) setError(result.error);
       } catch {
         // A thrown action must not reach the error boundary and blank the page.
-        setError("Something went wrong. Try again.");
+        setError(t("errors.generic"));
       }
     });
   }

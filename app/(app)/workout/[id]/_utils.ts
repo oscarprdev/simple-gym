@@ -1,3 +1,5 @@
+import { formatDecimal } from "@/lib/format";
+import { t } from "@/lib/texts";
 import type {
   Goal,
   LiftStats,
@@ -8,7 +10,9 @@ import type {
 } from "./_types";
 
 export function formatSet({ reps, weight }: PastSet): string {
-  return weight === 0 ? `${reps} reps` : `${reps} × ${weight} kg`;
+  return weight === 0
+    ? t("workout.set.bodyweight", { reps })
+    : t("workout.set.weighted", { reps, weight: formatDecimal(weight) });
 }
 
 /**

@@ -13,11 +13,6 @@ export function formatDecimal(value: number, maximumFractionDigits = 2): string 
   return new Intl.NumberFormat(APP_LOCALE, { maximumFractionDigits }).format(value);
 }
 
-/** English "1 set" / "3 sets" (regular plurals only). Spanish copy uses `tn` from `@/lib/texts`; this stays for areas not translated yet. */
-export function pluralize(count: number, singular: string): string {
-  return `${count} ${count === 1 ? singular : `${singular}s`}`;
-}
-
 /** First visible character of a name, uppercased (code-point safe); "?" when empty. */
 export function getInitial(name: string): string {
   const [first] = [...name.trim()];

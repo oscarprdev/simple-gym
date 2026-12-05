@@ -1,3 +1,4 @@
+import { t } from "@/lib/texts";
 import type { LoggedSet } from "../_types";
 import { formatSet } from "../_utils";
 import { DeleteSetButton } from "./delete-set-button";
@@ -13,12 +14,12 @@ export function LoggedSets({
   exerciseName: string;
 }) {
   if (sets.length === 0) {
-    return <p className={`${EMPTY_LINE_TEXT} text-muted-foreground`}>No sets logged yet</p>;
+    return <p className={`${EMPTY_LINE_TEXT} text-muted-foreground`}>{t("workout.logged.empty")}</p>;
   }
 
   return (
-    <section aria-label="Today" className="flex flex-col gap-1">
-      <h3 className="text-sm font-medium text-muted-foreground">Today</h3>
+    <section aria-label={t("workout.logged.label")} className="flex flex-col gap-1">
+      <h3 className="text-sm font-medium text-muted-foreground">{t("workout.logged.label")}</h3>
       <ol className="flex flex-col">
         {sets.map((set, index) => (
           <li
@@ -34,7 +35,10 @@ export function LoggedSets({
             <DeleteSetButton
               workoutId={workoutId}
               setId={set.id}
-              label={`Delete set ${index + 1} of ${exerciseName}`}
+              label={t("workout.editSet.delete", {
+                position: index + 1,
+                exercise: exerciseName,
+              })}
             />
           </li>
         ))}

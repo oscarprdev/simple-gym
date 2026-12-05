@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { useActionForm } from "@/hooks/use-action-form";
+import { t } from "@/lib/texts";
 import { deleteDay } from "../actions";
 import { FormError } from "@/components/ui/form-error";
 
@@ -25,10 +26,10 @@ function DeleteDayForm({ dayId, onDone }: { dayId: string; onDone: () => void })
       <div className="flex flex-col gap-3">
         <Button type="submit" variant="destructive" disabled={pending}>
           <Trash2 aria-hidden />
-          Delete day
+          {t("routine.deleteDay.confirm")}
         </Button>
         <AlertDialogClose render={<Button variant="secondary" />}>
-          Cancel
+          {t("common.cancel")}
         </AlertDialogClose>
       </div>
     </form>
@@ -49,15 +50,15 @@ export function DeleteDayDialog({
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger
         render={<Button variant="ghost" size="icon" />}
-        aria-label={`Delete ${name}`}
+        aria-label={t("routine.deleteDay.trigger", { name })}
       >
         <Trash2 aria-hidden />
       </AlertDialogTrigger>
       <AlertDialogContent>
         <div className="flex flex-col gap-2">
-          <AlertDialogTitle>Delete {name}?</AlertDialogTitle>
+          <AlertDialogTitle>{t("routine.deleteDay.title", { name })}</AlertDialogTitle>
           <AlertDialogDescription>
-            The day and its exercises will be removed. This cannot be undone.
+            {t("routine.deleteDay.description")}
           </AlertDialogDescription>
         </div>
         <DeleteDayForm dayId={dayId} onDone={() => setOpen(false)} />

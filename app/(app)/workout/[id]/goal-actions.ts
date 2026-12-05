@@ -12,6 +12,7 @@ import {
   type ActionState,
 } from "@/lib/actions";
 import { requireSession } from "@/lib/session";
+import { t } from "@/lib/texts";
 import { REPS_MAX, WEIGHT_MAX, parseReps, parseWeight } from "./_validation";
 
 function refresh(workoutId: string) {
@@ -32,12 +33,10 @@ export async function setGoal(
   const weight = parseWeight(formData.get("weight"));
   const reps = parseReps(formData.get("reps"));
   if (weight === null || weight <= 0) {
-    return {
-      error: `Weight must be above 0 and up to ${WEIGHT_MAX} kg, up to 2 decimals.`,
-    };
+    return { error: t("errors.invalidGoalWeight", { max: WEIGHT_MAX }) };
   }
   if (reps === null) {
-    return { error: `Reps must be a whole number from 1 to ${REPS_MAX}.` };
+    return { error: t("errors.invalidReps", { max: REPS_MAX }) };
   }
 
   const result = await run(async () => {

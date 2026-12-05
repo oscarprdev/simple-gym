@@ -6,6 +6,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { t } from "@/lib/texts";
 import type { WorkoutExercise } from "../_types";
 import { getSuggestion } from "../_utils";
 import { AddSetForm } from "./add-set-form";
@@ -28,19 +29,19 @@ export function ExerciseSheet({
       <div className="flex items-start justify-between gap-3">
         <DialogTitle className="text-pretty">{exercise.name}</DialogTitle>
         <DialogClose
-          render={<Button variant="ghost" size="icon" aria-label="Close" />}
+          render={<Button variant="ghost" size="icon" aria-label={t("common.close")} />}
         >
           <X aria-hidden />
         </DialogClose>
       </div>
       <DialogDescription className="sr-only">
-        Edit, add or delete the sets logged for this exercise, or reopen it.
+        {t("workout.sheet.description")}
       </DialogDescription>
       <div className="flex min-h-0 flex-col gap-5 overflow-y-auto">
-        <section aria-label="Sets" className="flex flex-col gap-1">
-          <h3 className="text-sm font-medium text-muted-foreground">Sets</h3>
+        <section aria-label={t("workout.sheet.sets")} className="flex flex-col gap-1">
+          <h3 className="text-sm font-medium text-muted-foreground">{t("workout.sheet.sets")}</h3>
           {exercise.sets.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No sets logged.</p>
+            <p className="text-sm text-muted-foreground">{t("workout.sheet.empty")}</p>
           ) : (
             <ol className="flex flex-col gap-1">
               {exercise.sets.map((set, index) => (

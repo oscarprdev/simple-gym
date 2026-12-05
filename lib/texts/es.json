@@ -6,6 +6,7 @@
   "common": {
     "loading": "Cargando",
     "cancel": "Cancelar",
+    "close": "Cerrar",
     "setsAndExercises": "{sets} · {exercises}"
   },
   "units": {
@@ -39,7 +40,18 @@
     "generic": "Algo ha salido mal. Inténtalo de nuevo.",
     "dayNotFound": "Este día ya no existe.",
     "workoutAlreadyCompleted": "El entrenamiento de hoy ya está completo. Empieza uno nuevo.",
-    "sameDay": "Ya estás entrenando este día."
+    "sameDay": "Ya estás entrenando este día.",
+    "invalidName": "Introduce un nombre de hasta {max} caracteres.",
+    "selectExercise": "Selecciona al menos un ejercicio.",
+    "exerciseNotFound": "Este ejercicio ya no existe.",
+    "dayChanged": "Este día ha cambiado. Se ha actualizado la lista, inténtalo de nuevo.",
+    "invalidReps": "Las reps deben ser un número entero de 1 a {max}.",
+    "invalidWeight": "El peso debe estar entre 0 y {max} kg, con hasta 2 decimales.",
+    "invalidGoalWeight": "El peso debe ser mayor que 0 y de hasta {max} kg, con hasta 2 decimales.",
+    "setNotFound": "Esta serie ya no existe.",
+    "logSetFirst": "Registra al menos una serie antes de completar este ejercicio.",
+    "exerciseNotCompleted": "Este ejercicio no está completado.",
+    "workoutNotFound": "Este entrenamiento ya no existe."
   },
   "a11y": {
     "signOut": "Cerrar sesión",
@@ -150,6 +162,131 @@
       "notStarted": "sin empezar",
       "best": "mejor marca {weight} kg",
       "bestUnderReps": "mejor marca {weight} kg (menos de {reps} reps)"
+    }
+  },
+  "routine": {
+    "title": "Rutina",
+    "description": {
+      "empty": "Empieza poniendo nombre a tu primer día de entrenamiento.",
+      "filled": "Tus días de entrenamiento y sus ejercicios."
+    },
+    "dayName": "Nombre del día",
+    "noExercises": "Aún no hay ejercicios.",
+    "addDay": {
+      "placeholder": "Nuevo día, p. ej. Empuje",
+      "submit": "Añadir día"
+    },
+    "renameDay": {
+      "title": "Renombrar día",
+      "trigger": "Renombrar {name}",
+      "save": "Guardar"
+    },
+    "deleteDay": {
+      "title": "¿Borrar {name}?",
+      "trigger": "Borrar {name}",
+      "description": "Se borrarán el día y sus ejercicios. Esta acción no se puede deshacer.",
+      "confirm": "Borrar día"
+    },
+    "exercise": {
+      "remove": "Quitar {name}",
+      "reorder": "Reordenar {name}",
+      "fallbackName": "ejercicio"
+    },
+    "picker": {
+      "add": "Añadir ejercicios",
+      "addCount": {
+        "one": "Añadir {count} ejercicio",
+        "other": "Añadir {count} ejercicios"
+      },
+      "title": "Añadir a {day}",
+      "searchPlaceholder": "Busca ejercicios o músculos",
+      "searchLabel": "Buscar ejercicios",
+      "filterLabel": "Filtrar por grupo muscular",
+      "all": "Todos",
+      "noMatches": "Ningún ejercicio coincide",
+      "allAdded": "Todos los ejercicios ya están en este día.",
+      "clearFilters": "Borrar filtros"
+    },
+    "reorder": {
+      "instructions": "Para coger un ejercicio, pulsa espacio o intro. Usa las flechas arriba y abajo para moverlo y pulsa espacio o intro para soltarlo. Pulsa escape para cancelar.",
+      "pickedUp": "Has cogido {name}. Posición {position} de {total}.",
+      "movedTo": "{name} movido a la posición {position} de {total}.",
+      "droppedAt": "Has soltado {name} en la posición {position} de {total}.",
+      "dropped": "Has soltado {name}.",
+      "cancelled": "Reordenación cancelada. {name} vuelve a la posición {position}."
+    }
+  },
+  "workout": {
+    "header": {
+      "completed": "Completados {done}/{total}"
+    },
+    "emptyDay": "Este día no tiene ejercicios. Añádelos en tu rutina.",
+    "completedLabel": "Completados",
+    "completedChip": "{name}, completado. Abrir detalles",
+    "set": {
+      "bodyweight": "{reps} reps",
+      "weighted": "{reps} × {weight} kg"
+    },
+    "history": {
+      "label": "Últimas sesiones",
+      "firstTime": "Primera vez, sin historial todavía"
+    },
+    "logged": {
+      "label": "Hoy",
+      "empty": "Aún no hay series"
+    },
+    "addSet": {
+      "reps": "Reps",
+      "weight": "Peso (kg)",
+      "submit": "Añadir serie"
+    },
+    "completeExercise": "Completar ejercicio",
+    "reopenExercise": "Reabrir ejercicio",
+    "newRecord": "Nuevo récord",
+    "sheet": {
+      "description": "Edita, añade o borra las series registradas de este ejercicio, o reábrelo.",
+      "sets": "Series",
+      "empty": "No hay series registradas."
+    },
+    "editSet": {
+      "reps": "Reps de la serie {position} de {exercise}",
+      "weight": "Peso en kg de la serie {position} de {exercise}",
+      "save": "Guardar serie {position} de {exercise}",
+      "delete": "Borrar serie {position} de {exercise}"
+    },
+    "goal": {
+      "set": "Fijar un objetivo",
+      "edit": "Editar objetivo",
+      "description": "Peso y repeticiones objetivo para {exercise}.",
+      "weight": "Peso (kg)",
+      "reps": "Reps",
+      "save": "Guardar objetivo",
+      "remove": "Quitar objetivo",
+      "target": "{weight} kg × {reps}",
+      "reached": "Objetivo conseguido",
+      "reachedDetail": "{target} hecho. Toca para fijar un nuevo objetivo.",
+      "noBest": "Sin marca todavía",
+      "noBestDetail": "Registra una serie para empezar",
+      "bestWithReps": "Mejor: {weight} kg × {reps}",
+      "best": "Mejor: {weight} kg",
+      "remaining": "faltan {weight} kg",
+      "repsNotReached": "{reps} reps aún sin alcanzar",
+      "remainingAndReps": "{remaining} · {reps}",
+      "statusDetail": "{status} · {detail}",
+      "ariaReached": "Objetivo {target}. {status}. Editar objetivo",
+      "aria": "Objetivo {target}. {status}, {detail}. Editar objetivo"
+    },
+    "closing": {
+      "label": "Resumen del entrenamiento",
+      "title": "Entrenamiento completado",
+      "exercises": "Ejercicios",
+      "sets": "Series"
+    },
+    "deleteWorkout": {
+      "title": "¿Borrar este entrenamiento?",
+      "description": "Se borrarán todas las series registradas en él. Esta acción no se puede deshacer.",
+      "confirm": "Borrar entrenamiento",
+      "menuLabel": "Opciones del entrenamiento"
     }
   }
 }

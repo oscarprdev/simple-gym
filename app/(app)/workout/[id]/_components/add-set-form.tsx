@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FormError } from "@/components/ui/form-error";
+import { t } from "@/lib/texts";
 import { useAddSetForm } from "../_hooks/use-add-set-form";
 import {
   ACTION_BUTTON_HEIGHT,
@@ -33,7 +34,7 @@ export function AddSetForm({
       <input type="hidden" name="exerciseId" value={exerciseId} />
       <div className={SET_FIELDS_ROW}>
         <label className={SET_FIELD}>
-          <span className={`${SET_FIELD_LABEL_TEXT} text-muted-foreground`}>Reps</span>
+          <span className={`${SET_FIELD_LABEL_TEXT} text-muted-foreground`}>{t("workout.addSet.reps")}</span>
           <Input
             name="reps"
             inputMode="numeric"
@@ -44,7 +45,7 @@ export function AddSetForm({
           />
         </label>
         <label className={SET_FIELD}>
-          <span className={`${SET_FIELD_LABEL_TEXT} text-muted-foreground`}>Weight (kg)</span>
+          <span className={`${SET_FIELD_LABEL_TEXT} text-muted-foreground`}>{t("workout.addSet.weight")}</span>
           <Input
             name="weight"
             inputMode="decimal"
@@ -57,7 +58,7 @@ export function AddSetForm({
       </div>
       <Button type="submit" disabled={pending} variant="secondary" className={ACTION_BUTTON_HEIGHT}>
         <Plus aria-hidden />
-        Add set
+        {t("workout.addSet.submit")}
       </Button>
       <FormError message={error} />
     </form>

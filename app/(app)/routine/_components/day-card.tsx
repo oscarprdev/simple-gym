@@ -1,5 +1,6 @@
 import { ChevronDown, Dumbbell } from "lucide-react";
 import { BentoCard } from "@/components/ui/bento";
+import { t, tn } from "@/lib/texts";
 import type { CatalogGroup, RoutineDay } from "../_types";
 import { DeleteDayDialog } from "./delete-day-dialog";
 import { ExercisePickerDialog } from "./exercise-picker-dialog";
@@ -35,7 +36,7 @@ export function DayCard({
           <span className={DAY_SUMMARY_TEXT}>
             <h2 className={`truncate ${DAY_NAME_TEXT}`}>{day.name}</h2>
             <span className={`${DAY_COUNT_TEXT} text-muted-foreground tabular-nums`}>
-              {count === 1 ? "1 exercise" : `${count} exercises`}
+              {tn("units.exercise", count)}
             </span>
           </span>
           <ChevronDown
@@ -47,7 +48,7 @@ export function DayCard({
           {count === 0 ? (
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <Dumbbell className="size-5" aria-hidden />
-              No exercises yet.
+              {t("routine.noExercises")}
             </p>
           ) : (
             <SortableExerciseList dayId={day.id} exercises={day.exercises} />

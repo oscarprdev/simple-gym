@@ -150,6 +150,7 @@ describe("formatSet / getSuggestion", () => {
   it("formats weighted and bodyweight sets", () => {
     expect(formatSet({ reps: 8, weight: 40 })).toBe("8 × 40 kg");
     expect(formatSet({ reps: 8, weight: 0 })).toBe("8 reps");
+    expect(formatSet({ reps: 8, weight: 72.5 })).toBe("8 × 72,5 kg");
   });
 
   it("suggests the previous session's set at the same position", () => {

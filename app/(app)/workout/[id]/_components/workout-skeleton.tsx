@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/control-sizes";
 import { Page } from "@/components/ui/page";
 import { Skeleton } from "@/components/ui/skeleton";
+import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 import {
   ACTION_BUTTON_HEIGHT,
@@ -53,7 +54,7 @@ const SESSIONS = [0, 1, 2];
 export function WorkoutSkeleton() {
   return (
     <Page role="status" aria-busy="true">
-      <span className="sr-only">Loading</span>
+      <span className="sr-only">{t("common.loading")}</span>
       <div className={WORKOUT_HEADER_LAYOUT}>
         <div className={HEADER_ROW}>
           <div className={HEADER_TEXT}>

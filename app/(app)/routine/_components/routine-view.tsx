@@ -1,5 +1,6 @@
 import { Bento, BentoCard } from "@/components/ui/bento";
 import { Page, PageHeader } from "@/components/ui/page";
+import { t } from "@/lib/texts";
 import type { CatalogGroup, RoutineDay } from "../_types";
 import { AddDayForm } from "./add-day-form";
 import { DayCard } from "./day-card";
@@ -14,11 +15,11 @@ export function RoutineView({
   return (
     <Page>
       <PageHeader
-        title="Routine"
+        title={t("routine.title")}
         description={
           days.length === 0
-            ? "Start by naming your first training day."
-            : "Your training days and their exercises."
+            ? t("routine.description.empty")
+            : t("routine.description.filled")
         }
       />
       <Bento as="ul">

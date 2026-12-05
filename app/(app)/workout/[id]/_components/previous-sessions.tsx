@@ -1,4 +1,5 @@
 import { formatDateLabel } from "@/lib/date";
+import { t } from "@/lib/texts";
 import type { PastSession } from "../_types";
 import { formatSet } from "../_utils";
 import {
@@ -14,15 +15,15 @@ export function PreviousSessions({ sessions }: { sessions: PastSession[] }) {
   if (sessions.length === 0) {
     return (
       <p className={`${EMPTY_LINE_TEXT} text-muted-foreground`}>
-        First time — no history yet
+        {t("workout.history.firstTime")}
       </p>
     );
   }
 
   return (
-    <section aria-label="Last sessions" className={HISTORY_SECTION}>
+    <section aria-label={t("workout.history.label")} className={HISTORY_SECTION}>
       <h3 className={`${HISTORY_LABEL_TEXT} text-muted-foreground`}>
-        Last sessions
+        {t("workout.history.label")}
       </h3>
       <ul className={HISTORY_SECTION}>
         {sessions.map((session) => (

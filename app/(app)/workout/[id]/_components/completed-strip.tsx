@@ -1,4 +1,5 @@
 import { ViewTransition } from "react";
+import { t } from "@/lib/texts";
 import type { WorkoutExercise } from "../_types";
 import { CompletedChip } from "./completed-chip";
 
@@ -12,7 +13,7 @@ export function CompletedStrip({
   if (exercises.length === 0) return null;
 
   return (
-    <section aria-label="Completed">
+    <section aria-label={t("workout.completedLabel")}>
       <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 md:-mx-6 md:px-6">
         {exercises.map((exercise) => (
           <ViewTransition

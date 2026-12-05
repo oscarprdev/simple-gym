@@ -12,6 +12,7 @@ import {
   type ActionState,
 } from "@/lib/actions";
 import { requireSession } from "@/lib/session";
+import { t } from "@/lib/texts";
 
 const NAME_MAX_LENGTH = 40;
 
@@ -22,9 +23,9 @@ function parseName(value: FormDataEntryValue | null): string | null {
 }
 
 const invalidName = {
-  error: `Enter a name up to ${NAME_MAX_LENGTH} characters.`,
+  error: t("errors.invalidName", { max: NAME_MAX_LENGTH }),
 };
-const dayMissing = { error: "This day no longer exists." };
+const dayMissing = { error: t("errors.dayNotFound") };
 
 /** Runs DB work, then refreshes the routine page unless it reported an error. */
 async function mutateRoutine(
@@ -100,7 +101,7 @@ export async function addExercises(
   ].filter((id): id is string => id !== null);
   if (!dayId) return invalidRequest;
   if (exerciseIds.length === 0) {
-    return { error: "Select at least one exercise." };
+    return { error: t("errors.selectExercise") };
   }
 
   const [{ last }] = await db
@@ -142,7 +143,7 @@ export async function removeExercise(
       .delete(routineDayExercises)
       .where(eq(routineDayExercises.id, entryId))
       .returning({ id: routineDayExercises.id });
-    if (rows.length === 0) return { error: "This exercise no longer exists." };
+    if (rows.length === 0) return { error: t("errors.exerciseNotFound") };
   });
 }
 
@@ -188,7 +189,7 @@ export async function reorderExercises(
       entryIds.some((id) => !currentIds.has(id))
     ) {
       revalidatePath("/routine");
-      return { error: "This day changed. The list was refreshed, try again." };
+      return { error: t("errors.dayChanged") };
     }
 
     // One statement because neon-http has no transactions.

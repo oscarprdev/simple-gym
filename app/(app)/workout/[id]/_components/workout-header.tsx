@@ -1,5 +1,6 @@
 import { CalendarDays } from "lucide-react";
 import { formatDateLabel } from "@/lib/date";
+import { t } from "@/lib/texts";
 import { WorkoutMenu } from "./workout-menu";
 import {
   HEADER_DATE_TEXT,
@@ -35,7 +36,7 @@ export function WorkoutHeader({
       </div>
       {total > 0 ? (
         <p className={`${HEADER_STATUS_TEXT} text-muted-foreground tabular-nums`}>
-          Completed {done}/{total}
+          {t("workout.header.completed", { done, total })}
         </p>
       ) : null}
     </header>

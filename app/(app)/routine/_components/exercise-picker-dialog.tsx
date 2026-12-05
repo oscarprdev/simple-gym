@@ -21,6 +21,7 @@ import { FormError } from "@/components/ui/form-error";
 import { Input } from "@/components/ui/input";
 import { ToggleChip } from "@/components/ui/toggle-chip";
 import { useActionForm } from "@/hooks/use-action-form";
+import { t, tn } from "@/lib/texts";
 import { useExercisePicker } from "../_hooks/use-exercise-picker";
 import type { CatalogGroup } from "../_types";
 import { addExercises } from "../actions";
@@ -58,22 +59,22 @@ function ExercisePickerForm({
           type="search"
           value={picker.query}
           onChange={(event) => picker.setQuery(event.target.value)}
-          placeholder="Search exercises or muscles"
-          aria-label="Search exercises"
+          placeholder={t("routine.picker.searchPlaceholder")}
+          aria-label={t("routine.picker.searchLabel")}
           autoComplete="off"
           className="pl-12"
         />
       </div>
       <div
         role="group"
-        aria-label="Filter by muscle group"
+        aria-label={t("routine.picker.filterLabel")}
         className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <ToggleChip
           pressed={picker.filters.length === 0}
           onPressedChange={() => picker.clearFilters()}
         >
-          All
+          {t("routine.picker.all")}
         </ToggleChip>
         {groups.map((group) => (
           <ToggleChip
@@ -90,13 +91,13 @@ function ExercisePickerForm({
           <div className="flex flex-col items-start gap-3 py-2">
             <p className="text-base text-muted-foreground">
               {picker.isFiltering
-                ? "No exercises match"
-                : "Every exercise is already in this day."}
+                ? t("routine.picker.noMatches")
+                : t("routine.picker.allAdded")}
             </p>
             {picker.isFiltering ? (
               <Button type="button" variant="secondary" onClick={picker.reset}>
                 <X aria-hidden />
-                Clear filters
+                {t("routine.picker.clearFilters")}
               </Button>
             ) : null}
           </div>
@@ -158,8 +159,8 @@ function ExercisePickerForm({
       <Button type="submit" disabled={pending}>
         <Plus aria-hidden />
         {selectedCount === 0
-          ? "Add exercises"
-          : `Add ${selectedCount} ${selectedCount === 1 ? "exercise" : "exercises"}`}
+          ? t("routine.picker.add")
+          : tn("routine.picker.addCount", selectedCount)}
       </Button>
     </form>
   );
@@ -178,13 +179,13 @@ export function ExercisePickerDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button variant="secondary" />}>
         <Plus aria-hidden />
-        Add exercises
+        {t("routine.picker.add")}
       </DialogTrigger>
       <DialogContent className="h-[85dvh]">
         <div className="flex items-center justify-between gap-2">
-          <DialogTitle className="min-w-0 truncate">Add to {dayName}</DialogTitle>
+          <DialogTitle className="min-w-0 truncate">{t("routine.picker.title", { day: dayName })}</DialogTitle>
           <DialogClose
-            render={<Button variant="ghost" size="icon" aria-label="Close" />}
+            render={<Button variant="ghost" size="icon" aria-label={t("common.close")} />}
           >
             <X aria-hidden />
           </DialogClose>

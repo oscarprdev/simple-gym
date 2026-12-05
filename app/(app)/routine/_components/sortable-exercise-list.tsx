@@ -19,14 +19,14 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { GripVertical } from "lucide-react";
 import { FormError } from "@/components/ui/form-error";
+import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 import { useReorderExercises } from "../_hooks/use-reorder-exercises";
 import type { RoutineExercise } from "../_types";
 import { RemoveExerciseButton } from "./remove-exercise-button";
 
 const screenReaderInstructions = {
-  draggable:
-    "To pick up an exercise, press space or enter. Use the up and down arrow keys to move it, then press space or enter to drop it. Press escape to cancel.",
+  draggable: t("routine.reorder.instructions"),
 };
 
 export function SortableExerciseList({
@@ -49,22 +49,37 @@ export function SortableExerciseList({
   );
 
   const nameOf = (id: string | number) =>
-    ordered.find((item) => item.entryId === id)?.name ?? "exercise";
+    ordered.find((item) => item.entryId === id)?.name ?? t("routine.exercise.fallbackName");
   const positionOf = (id: string | number) =>
     ordered.findIndex((item) => item.entryId === id) + 1;
   const announcements: Announcements = {
     onDragStart: ({ active }) =>
-      `Picked up ${nameOf(active.id)}. Position ${positionOf(active.id)} of ${ordered.length}.`,
+      t("routine.reorder.pickedUp", {
+        name: nameOf(active.id),
+        position: positionOf(active.id),
+        total: ordered.length,
+      }),
     onDragOver: ({ active, over }) =>
       over
-        ? `${nameOf(active.id)} moved to position ${positionOf(over.id)} of ${ordered.length}.`
+        ? t("routine.reorder.movedTo", {
+            name: nameOf(active.id),
+            position: positionOf(over.id),
+            total: ordered.length,
+          })
         : undefined,
     onDragEnd: ({ active, over }) =>
       over
-        ? `Dropped ${nameOf(active.id)} at position ${positionOf(over.id)} of ${ordered.length}.`
-        : `Dropped ${nameOf(active.id)}.`,
+        ? t("routine.reorder.droppedAt", {
+            name: nameOf(active.id),
+            position: positionOf(over.id),
+            total: ordered.length,
+          })
+        : t("routine.reorder.dropped", { name: nameOf(active.id) }),
     onDragCancel: ({ active }) =>
-      `Reordering cancelled. ${nameOf(active.id)} returned to position ${positionOf(active.id)}.`,
+      t("routine.reorder.cancelled", {
+        name: nameOf(active.id),
+        position: positionOf(active.id),
+      }),
   };
 
   function handleDragEnd({ active, over }: DragEndEvent) {
@@ -134,7 +149,7 @@ function SortableRow({ exercise }: { exercise: RoutineExercise }) {
         ref={setActivatorNodeRef}
         {...attributes}
         {...listeners}
-        aria-label={`Reorder ${exercise.name}`}
+        aria-label={t("routine.exercise.reorder", { name: exercise.name })}
         className="-ml-2 flex size-11 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-muted-foreground/50 outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
       >
         <GripVertical className="size-5" aria-hidden />

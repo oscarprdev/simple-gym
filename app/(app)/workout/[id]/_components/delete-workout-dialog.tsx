@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { FormError } from "@/components/ui/form-error";
 import { useActionForm } from "@/hooks/use-action-form";
+import { t } from "@/lib/texts";
 import { deleteWorkout } from "../actions";
 
 /**
@@ -30,10 +31,10 @@ function DeleteWorkoutForm({ workoutId }: { workoutId: string }) {
       <div className="flex flex-col gap-3">
         <Button type="submit" variant="destructive" disabled={pending}>
           <Trash2 aria-hidden />
-          Delete workout
+          {t("workout.deleteWorkout.confirm")}
         </Button>
         <AlertDialogClose render={<Button variant="secondary" />}>
-          Cancel
+          {t("common.cancel")}
         </AlertDialogClose>
       </div>
     </form>
@@ -45,9 +46,9 @@ export function DeleteWorkoutDialog({ workoutId }: { workoutId: string }) {
     <AlertDialog handle={deleteWorkoutDialog}>
       <AlertDialogContent>
         <div className="flex flex-col gap-2">
-          <AlertDialogTitle>Delete this workout?</AlertDialogTitle>
+          <AlertDialogTitle>{t("workout.deleteWorkout.title")}</AlertDialogTitle>
           <AlertDialogDescription>
-            All sets logged in it will be removed. This cannot be undone.
+            {t("workout.deleteWorkout.description")}
           </AlertDialogDescription>
         </div>
         <DeleteWorkoutForm workoutId={workoutId} />

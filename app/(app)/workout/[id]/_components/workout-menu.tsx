@@ -3,6 +3,7 @@
 import { EllipsisVertical, Trash2 } from "lucide-react";
 import { Menu } from "@base-ui/react/menu";
 import { Button } from "@/components/ui/button";
+import { t } from "@/lib/texts";
 import { deleteWorkoutDialog } from "./delete-workout-dialog";
 
 export function WorkoutMenu() {
@@ -10,7 +11,7 @@ export function WorkoutMenu() {
     <Menu.Root>
       <Menu.Trigger
         render={
-          <Button variant="ghost" size="icon" aria-label="Workout options" />
+          <Button variant="ghost" size="icon" aria-label={t("workout.deleteWorkout.menuLabel")} />
         }
       >
         <EllipsisVertical aria-hidden />
@@ -23,7 +24,7 @@ export function WorkoutMenu() {
               className="flex min-h-11 cursor-default items-center gap-2 rounded-lg px-3 text-sm font-medium text-destructive outline-none select-none transition-colors data-highlighted:bg-field"
             >
               <Trash2 className="size-5" aria-hidden />
-              Delete workout
+              {t("workout.deleteWorkout.confirm")}
             </Menu.Item>
           </Menu.Popup>
         </Menu.Positioner>

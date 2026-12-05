@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FormError } from "@/components/ui/form-error";
 import { useActionForm } from "@/hooks/use-action-form";
+import { t } from "@/lib/texts";
 import { completeExercise } from "../actions";
 import { ACTION_BUTTON_HEIGHT } from "./workout-layout";
 
@@ -25,7 +26,7 @@ export function CompleteExerciseButton({
       <input type="hidden" name="exerciseId" value={exerciseId} />
       <Button type="submit" disabled={disabled || pending} className={ACTION_BUTTON_HEIGHT}>
         <Check aria-hidden />
-        Complete exercise
+        {t("workout.completeExercise")}
       </Button>
       {error && <FormError message={error} />}
     </form>

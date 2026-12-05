@@ -1,6 +1,7 @@
 import { ViewTransition } from "react";
 import { Bento, BentoCard } from "@/components/ui/bento";
 import { Page } from "@/components/ui/page";
+import { t } from "@/lib/texts";
 import type { WorkoutDetail } from "../_types";
 import { getTotals, splitExercises } from "../_utils";
 import { ClosingTile } from "./closing-tile";
@@ -26,7 +27,7 @@ export function WorkoutView({ workout }: { workout: WorkoutDetail }) {
         <Bento>
           <BentoCard as="section" size="compact">
             <p className="text-sm text-pretty text-muted-foreground">
-              This day has no exercises. Add some in your routine.
+              {t("workout.emptyDay")}
             </p>
           </BentoCard>
         </Bento>

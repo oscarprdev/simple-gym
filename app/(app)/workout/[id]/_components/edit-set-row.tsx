@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { FormError } from "@/components/ui/form-error";
 import { Input } from "@/components/ui/input";
 import { useActionForm } from "@/hooks/use-action-form";
+import { t } from "@/lib/texts";
 import { updateSet } from "../actions";
 import type { LoggedSet } from "../_types";
 import { DeleteSetButton } from "./delete-set-button";
@@ -39,7 +40,7 @@ export function EditSetRow({
             name="reps"
             inputMode="numeric"
             autoComplete="off"
-            aria-label={`Reps for set ${position} of ${exerciseName}`}
+            aria-label={t("workout.editSet.reps", { position, exercise: exerciseName })}
             defaultValue={values?.reps ?? set.reps}
             className="h-11 flex-1 px-3 text-center font-semibold tabular-nums"
             required
@@ -51,7 +52,7 @@ export function EditSetRow({
             name="weight"
             inputMode="decimal"
             autoComplete="off"
-            aria-label={`Weight in kg for set ${position} of ${exerciseName}`}
+            aria-label={t("workout.editSet.weight", { position, exercise: exerciseName })}
             defaultValue={values?.weight ?? set.weight}
             className="h-11 flex-1 px-3 text-center font-semibold tabular-nums"
             required
@@ -64,7 +65,7 @@ export function EditSetRow({
             variant="secondary"
             size="icon"
             disabled={pending}
-            aria-label={`Save set ${position} of ${exerciseName}`}
+            aria-label={t("workout.editSet.save", { position, exercise: exerciseName })}
           >
             <Check aria-hidden />
           </Button>
@@ -72,7 +73,7 @@ export function EditSetRow({
         <DeleteSetButton
           workoutId={workoutId}
           setId={set.id}
-          label={`Delete set ${position} of ${exerciseName}`}
+          label={t("workout.editSet.delete", { position, exercise: exerciseName })}
         />
       </div>
       {error && <FormError message={error} />}

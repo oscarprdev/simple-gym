@@ -13,6 +13,7 @@ import {
   type ActionState,
 } from "@/lib/actions";
 import { requireSession } from "@/lib/session";
+import { t } from "@/lib/texts";
 import { REPS_MAX, WEIGHT_MAX, parseReps, parseWeight } from "./_validation";
 
 export async function addSet(
@@ -27,12 +28,10 @@ export async function addSet(
   const reps = parseReps(formData.get("reps"));
   const weight = parseWeight(formData.get("weight"));
   if (reps === null) {
-    return { error: `Reps must be a whole number from 1 to ${REPS_MAX}.` };
+    return { error: t("errors.invalidReps", { max: REPS_MAX }) };
   }
   if (weight === null) {
-    return {
-      error: `Weight must be from 0 to ${WEIGHT_MAX} kg, up to 2 decimals.`,
-    };
+    return { error: t("errors.invalidWeight", { max: WEIGHT_MAX }) };
   }
 
   const result = await run(async () => {
@@ -72,12 +71,10 @@ export async function updateSet(
   const reps = parseReps(formData.get("reps"));
   const weight = parseWeight(formData.get("weight"));
   if (reps === null) {
-    return { error: `Reps must be a whole number from 1 to ${REPS_MAX}.` };
+    return { error: t("errors.invalidReps", { max: REPS_MAX }) };
   }
   if (weight === null) {
-    return {
-      error: `Weight must be from 0 to ${WEIGHT_MAX} kg, up to 2 decimals.`,
-    };
+    return { error: t("errors.invalidWeight", { max: WEIGHT_MAX }) };
   }
 
   const result = await run(async () => {
@@ -88,7 +85,7 @@ export async function updateSet(
         and(eq(workoutSets.id, setId), eq(workoutSets.workoutId, workoutId)),
       )
       .returning({ id: workoutSets.id });
-    if (rows.length === 0) return { error: "This set no longer exists." };
+    if (rows.length === 0) return { error: t("errors.setNotFound") };
   });
   if (result.error) return result;
 
@@ -116,7 +113,7 @@ export async function completeExercise(
         ),
       );
     if (total === 0) {
-      return { error: "Log at least one set before completing this exercise." };
+      return { error: t("errors.logSetFirst") };
     }
     // Idempotent: completing twice keeps the original completion time.
     await db
@@ -151,7 +148,7 @@ export async function reopenExercise(
         ),
       )
       .returning({ id: workoutExercises.id });
-    if (rows.length === 0) return { error: "This exercise is not completed." };
+    if (rows.length === 0) return { error: t("errors.exerciseNotCompleted") };
   });
   if (result.error) return result;
 
@@ -175,7 +172,7 @@ export async function deleteSet(
         and(eq(workoutSets.id, setId), eq(workoutSets.workoutId, workoutId)),
       )
       .returning({ exerciseId: workoutSets.exerciseId });
-    if (rows.length === 0) return { error: "This set no longer exists." };
+    if (rows.length === 0) return { error: t("errors.setNotFound") };
 
     // Auto-reopen: a completed exercise must keep at least one set, so drop
     // its completion row in a single statement when no sets remain.
@@ -217,7 +214,7 @@ export async function deleteWorkout(
       .delete(workouts)
       .where(eq(workouts.id, workoutId))
       .returning({ id: workouts.id });
-    if (rows.length === 0) return { error: "This workout no longer exists." };
+    if (rows.length === 0) return { error: t("errors.workoutNotFound") };
   });
   if (result.error) return result;
 

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useActionForm } from "@/hooks/use-action-form";
+import { t } from "@/lib/texts";
 import { renameDay } from "../actions";
 import { FormError } from "@/components/ui/form-error";
 
@@ -31,7 +32,7 @@ function RenameDayForm({
       <Input
         name="name"
         defaultValue={values?.name ?? name}
-        aria-label="Day name"
+        aria-label={t("routine.dayName")}
         autoComplete="off"
         maxLength={40}
         required
@@ -39,7 +40,7 @@ function RenameDayForm({
       <FormError message={error} />
       <Button type="submit" disabled={pending}>
         <Check aria-hidden />
-        Save
+        {t("routine.renameDay.save")}
       </Button>
     </form>
   );
@@ -59,12 +60,12 @@ export function RenameDayDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={<Button variant="ghost" size="icon" />}
-        aria-label={`Rename ${name}`}
+        aria-label={t("routine.renameDay.trigger", { name })}
       >
         <Pencil aria-hidden />
       </DialogTrigger>
       <DialogContent>
-        <DialogTitle>Rename day</DialogTitle>
+        <DialogTitle>{t("routine.renameDay.title")}</DialogTitle>
         <RenameDayForm
           dayId={dayId}
           name={name}

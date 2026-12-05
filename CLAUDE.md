@@ -30,7 +30,7 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - Code, comments and commits in English. ALL user-visible copy is Spanish (castellano, tuteo) and lives in `lib/texts/es.json` (nested by area, English camelCase keys), read through `t(key, vars?)` / `tn(baseKey, count, vars?)` from `@/lib/texts` (typed keys: a wrong key fails `tsc`; works in server, client and `"use server"` files). Never hard-code JSX text, `aria-label`, `placeholder`, `title`, sr-only text, action error messages or metadata. Exercise names and muscle labels stay Spanish data in `db/exercises.ts` (not in the JSON).
 - Adding a string: (1) add the leaf to the right area in `es.json`; plurals are sibling `one`/`other` keys with `{count}` (1 = one, 0 and the rest = other; both must use the same placeholders); (2) use `t`/`tn`; (3) `lib/texts/index.test.ts` rejects empty strings and mismatched plural placeholders.
 - Numbers and dates use `es-ES` (`APP_LOCALE` in `lib/format.ts`): decimal comma via `formatDecimal` (`52,5 kg`), dates via `lib/date.ts` (`vie 4 dic`). No i18n library, no locale switching.
-- i18n status: translated = app shell, auth, Home (Today card, dashboard) and `components/ui`. Pending (still English): `routine/`, `workout/`, `calendar/`, `progress/`, `lib/calendar.ts`, `lib/progress.ts`, `lib/exercise-search.ts`; the English `pluralize` helper stays until they move to `tn`.
+- i18n status: translated = app shell, auth, Home (Today card, dashboard), `components/ui`, `routine/` and `workout/` (batch 2 done; the English `pluralize` helper is removed). Pending (still English): `calendar/`, `progress/`, `lib/calendar.ts`, `lib/progress.ts` (batch 3).
 - Conventional commits, no AI attribution.
 
 ## Environment variables

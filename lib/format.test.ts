@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDecimal, formatNumber, getInitial, pluralize } from "./format";
+import { formatDecimal, formatNumber, getInitial } from "./format";
 
 describe("formatNumber", () => {
   it("rounds and groups thousands", () => {
@@ -18,14 +18,6 @@ describe("formatDecimal", () => {
 
   it("honours a custom number of fraction digits", () => {
     expect(formatDecimal(12.45, 1)).toBe("12,5");
-  });
-});
-
-describe("pluralize", () => {
-  it("uses the singular only for exactly one", () => {
-    expect(pluralize(1, "set")).toBe("1 set");
-    expect(pluralize(0, "set")).toBe("0 sets");
-    expect(pluralize(12, "week")).toBe("12 weeks");
   });
 });
 

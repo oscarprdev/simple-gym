@@ -1,5 +1,7 @@
 import { Target, Trophy } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { formatDecimal } from "@/lib/format";
+import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 import type { Goal, LiftStats } from "../_types";
 import { getGoalProgress } from "../_utils";
@@ -36,31 +38,44 @@ export function GoalRow({
         )}
       >
         <Target aria-hidden />
-        Set a goal
+        {t("workout.goal.set")}
       </GoalDialog>
     );
   }
 
   const progress = getGoalProgress(goal, stats);
-  const target = `${goal.weight} kg × ${goal.reps}`;
+  const target = t("workout.goal.target", {
+    weight: formatDecimal(goal.weight),
+    reps: goal.reps,
+  });
+  const remaining = t("workout.goal.remaining", {
+    weight: formatDecimal(progress.remaining),
+  });
 
   let status: string;
   let detail: string;
   if (progress.reached) {
-    status = "Goal reached";
-    detail = `${target} done. Tap to set a new goal.`;
+    status = t("workout.goal.reached");
+    detail = t("workout.goal.reachedDetail", { target });
   } else if (progress.best === null) {
-    status = "No best yet";
-    detail = "Log a set to start";
+    status = t("workout.goal.noBest");
+    detail = t("workout.goal.noBestDetail");
   } else if (progress.repsReached) {
-    status = `Best: ${progress.best} kg × ${goal.reps}`;
-    detail = `${progress.remaining} kg to go`;
+    status = t("workout.goal.bestWithReps", {
+      weight: formatDecimal(progress.best),
+      reps: goal.reps,
+    });
+    detail = remaining;
   } else {
-    status = `Best: ${progress.best} kg`;
+    status = t("workout.goal.best", { weight: formatDecimal(progress.best) });
+    const repsNotReached = t("workout.goal.repsNotReached", { reps: goal.reps });
     detail =
       progress.remaining > 0
-        ? `${progress.remaining} kg to go · ${goal.reps} reps not reached yet`
-        : `${goal.reps} reps not reached yet`;
+        ? t("workout.goal.remainingAndReps", {
+            remaining,
+            reps: repsNotReached,
+          })
+        : repsNotReached;
   }
 
   const Icon = progress.reached ? Trophy : Target;
@@ -72,12 +87,16 @@ export function GoalRow({
         triggerClass,
         GOAL_ROW_LAYOUT,
       )}
-      triggerLabel={`Goal ${target}. ${progress.reached ? status : `${status}, ${detail}`}. Edit goal`}
+      triggerLabel={
+        progress.reached
+          ? t("workout.goal.ariaReached", { target, status })
+          : t("workout.goal.aria", { target, status, detail })
+      }
     >
       <span className="flex items-center gap-2">
         <Icon className="size-5 shrink-0" aria-hidden />
         <span className="font-semibold tabular-nums">
-          {progress.reached ? "Goal reached" : target}
+          {progress.reached ? status : target}
         </span>
         {progress.reached ? null : (
           <span className="ml-auto text-sm text-muted-foreground tabular-nums">
@@ -87,7 +106,7 @@ export function GoalRow({
       </span>
       <ProgressBar percent={progress.percent} />
       <span className="text-sm text-pretty text-muted-foreground">
-        {progress.reached ? detail : `${status} · ${detail}`}
+        {progress.reached ? detail : t("workout.goal.statusDetail", { status, detail })}
       </span>
     </GoalDialog>
   );

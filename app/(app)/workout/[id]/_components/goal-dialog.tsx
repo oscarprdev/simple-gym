@@ -14,6 +14,7 @@ import {
 import { FormError } from "@/components/ui/form-error";
 import { Input } from "@/components/ui/input";
 import { useActionForm } from "@/hooks/use-action-form";
+import { t } from "@/lib/texts";
 import { clearGoal, setGoal } from "../goal-actions";
 import type { Goal } from "../_types";
 
@@ -37,7 +38,7 @@ function GoalForm({
       <input type="hidden" name="exerciseId" value={exerciseId} />
       <div className="flex gap-3">
         <label className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Weight (kg)</span>
+          <span className="text-xs text-muted-foreground">{t("workout.goal.weight")}</span>
           <Input
             name="weight"
             inputMode="decimal"
@@ -48,7 +49,7 @@ function GoalForm({
           />
         </label>
         <label className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Reps</span>
+          <span className="text-xs text-muted-foreground">{t("workout.goal.reps")}</span>
           <Input
             name="reps"
             inputMode="numeric"
@@ -62,7 +63,7 @@ function GoalForm({
       <FormError message={error} />
       <Button type="submit" disabled={pending} className="h-12">
         <Check aria-hidden />
-        Save goal
+        {t("workout.goal.save")}
       </Button>
     </form>
   );
@@ -77,7 +78,7 @@ function RemoveGoalForm({ workoutId, exerciseId, onDone }: FormProps) {
       <input type="hidden" name="exerciseId" value={exerciseId} />
       <Button type="submit" variant="ghost" disabled={pending} className="h-12">
         <Trash2 aria-hidden />
-        Remove goal
+        {t("workout.goal.remove")}
       </Button>
       {error && <FormError message={error} />}
     </form>
@@ -118,16 +119,16 @@ export function GoalDialog({
       <DialogContent>
         <div className="flex items-start justify-between gap-3">
           <DialogTitle className="text-pretty">
-            {goal ? "Edit goal" : "Set a goal"}
+            {goal ? t("workout.goal.edit") : t("workout.goal.set")}
           </DialogTitle>
           <DialogClose
-            render={<Button variant="ghost" size="icon" aria-label="Close" />}
+            render={<Button variant="ghost" size="icon" aria-label={t("common.close")} />}
           >
             <X aria-hidden />
           </DialogClose>
         </div>
         <DialogDescription>
-          Target weight and reps for {exerciseName}.
+          {t("workout.goal.description", { exercise: exerciseName })}
         </DialogDescription>
         <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
           <GoalForm
