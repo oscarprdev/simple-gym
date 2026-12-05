@@ -6,6 +6,9 @@ export type ActionState = {
   values?: Record<string, string>;
 };
 
+/** A server action used as a form action (works with `useActionState`). */
+export type FormAction = (prev: ActionState, formData: FormData) => Promise<ActionState>;
+
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

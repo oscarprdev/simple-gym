@@ -4,15 +4,17 @@ import {
   exerciseGoals,
   exercises,
   routineDayExercises,
+  workoutAddedExercises,
   workoutExercises,
   workoutSets,
   workouts,
 } from "@/db/schema";
 import type { Goal, LiftStats, PastSession, WorkoutDetail } from "./_types";
+import { mergeWorkoutExercises } from "./_utils";
 
 const HISTORY_SESSIONS = 3;
 
-/** Exercises of the day template plus anything already logged in this workout. */
+/** Exercises of the day template plus anything added to or already logged in this workout. */
 function relevantExercises(
   column: AnyColumn,
   workoutId: string,
@@ -34,6 +36,13 @@ function relevantExercises(
         .select({ id: workoutSets.exerciseId })
         .from(workoutSets)
         .where(eq(workoutSets.workoutId, workoutId)),
+    ),
+    inArray(
+      column,
+      db
+        .select({ id: workoutAddedExercises.exerciseId })
+        .from(workoutAddedExercises)
+        .where(eq(workoutAddedExercises.workoutId, workoutId)),
     ),
   );
 }
@@ -156,7 +165,7 @@ export async function getWorkoutDetail(
   const [workout] = await db.select().from(workouts).where(eq(workouts.id, id));
   if (!workout) return null;
 
-  const [template, sets, completions, history, goalsAndStats] = await Promise.all([
+  const [template, added, sets, completions, history, goalsAndStats] = await Promise.all([
     workout.dayId
       ? db
           .select({
@@ -170,6 +179,16 @@ export async function getWorkoutDetail(
           .where(eq(routineDayExercises.dayId, workout.dayId))
           .orderBy(asc(routineDayExercises.position))
       : Promise.resolve([]),
+    db
+      .select({
+        exerciseId: exercises.id,
+        name: exercises.name,
+        muscleGroup: exercises.muscleGroup,
+      })
+      .from(workoutAddedExercises)
+      .innerJoin(exercises, eq(exercises.id, workoutAddedExercises.exerciseId))
+      .where(eq(workoutAddedExercises.workoutId, id))
+      .orderBy(asc(workoutAddedExercises.position), asc(workoutAddedExercises.createdAt)),
     db
       .select({
         id: workoutSets.id,
@@ -197,25 +216,13 @@ export async function getWorkoutDetail(
     getGoalsAndStats(id, workout.dayId),
   ]);
 
-  // Template exercises first; logged exercises no longer in the template
-  // (e.g. the day was deleted) are appended so logged data never disappears.
-  const base = template.map(({ exerciseId, name, muscleGroup }) => ({ exerciseId, name, muscleGroup }));
-  for (const set of sets) {
-    if (!base.some((exercise) => exercise.exerciseId === set.exerciseId)) {
-      base.push({ exerciseId: set.exerciseId, name: set.name, muscleGroup: set.muscleGroup });
-    }
-  }
-
-  // Completed exercises always show, even if no longer in template or sets.
-  for (const completion of completions) {
-    if (!base.some((exercise) => exercise.exerciseId === completion.exerciseId)) {
-      base.push({
-        exerciseId: completion.exerciseId,
-        name: completion.name,
-        muscleGroup: completion.muscleGroup,
-      });
-    }
-  }
+  // Template first, then added exercises; logged or completed leftovers (e.g.
+  // the day was deleted) come last so logged data never disappears.
+  const base = mergeWorkoutExercises({
+    template,
+    added,
+    extra: [...sets, ...completions],
+  });
   const plannedSets = new Map(
     template.map((entry) => [entry.exerciseId, entry.plannedSets]),
   );
@@ -227,10 +234,12 @@ export async function getWorkoutDetail(
     id: workout.id,
     dayName: workout.dayName,
     date: workout.date,
-    exercises: base.map(({ exerciseId, name, muscleGroup }) => ({
+    presentExerciseIds: base.map((exercise) => exercise.exerciseId),
+    exercises: base.map(({ exerciseId, name, muscleGroup, added }) => ({
       exerciseId,
       name,
       muscleGroup,
+      added,
       sets: sets
         .filter((set) => set.exerciseId === exerciseId)
         .map(({ id, reps, weight }) => ({ id, reps, weight })),

@@ -27,6 +27,8 @@ export type WorkoutExercise = {
   exerciseId: string;
   name: string;
   muscleGroup: MuscleGroup;
+  /** Added to this workout on the fly (not in the day template). */
+  added: boolean;
   sets: LoggedSet[];
   /** Up to 3 previous sessions of this exercise, most recent first. */
   history: PastSession[];
@@ -43,4 +45,6 @@ export type WorkoutDetail = {
   dayName: string;
   date: string;
   exercises: WorkoutExercise[];
+  /** Every exercise already in this workout (template, added, logged): the picker offers none of them. */
+  presentExerciseIds: string[];
 };

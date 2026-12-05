@@ -3,6 +3,7 @@ import { BentoCard } from "@/components/ui/bento";
 import { t, tn } from "@/lib/texts";
 import type { CatalogGroup, RoutineDay } from "../_types";
 import { otherDayNames, totalPlannedSets, type ExercisePlacement } from "../_utils";
+import { addExercises } from "../actions";
 import { DeleteDayDialog } from "./delete-day-dialog";
 import { PlannedPointsBreakdown, plannedPointsLine } from "./planned-points";
 import { ExercisePickerDialog } from "./exercise-picker-dialog";
@@ -92,8 +93,10 @@ export function DayCard({
           <div className="flex flex-wrap items-center gap-2">
             <div className="min-w-50 flex-1 [&>button]:w-full">
               <ExercisePickerDialog
-                dayId={day.id}
-                dayName={day.name}
+                title={t("routine.picker.title", { day: day.name })}
+                action={addExercises}
+                fields={{ dayId: day.id }}
+                allAddedText={t("routine.picker.allAdded")}
                 groups={groups}
                 addedIds={addedIds}
                 otherDays={otherDays}

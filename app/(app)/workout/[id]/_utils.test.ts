@@ -7,6 +7,7 @@ import {
   suggestSet,
   getTotals,
   getLoggedMuscleSets,
+  mergeWorkoutExercises,
   isNewPr,
   splitExercises,
 } from "./_utils";
@@ -33,6 +34,7 @@ const exercise = (
   exerciseId: name,
   name,
   muscleGroup,
+  added: false,
   sets,
   history: [],
   completedAt,
@@ -233,5 +235,52 @@ describe("getLoggedMuscleSets", () => {
       exercise("Martillo", null, [set(10, 12, "b"), set(10, 12, "c")], "biceps"),
     ]);
     expect(result).toEqual([{ group: "biceps", points: 3 }]);
+  });
+});
+
+describe("mergeWorkoutExercises", () => {
+  const entry = (name: string) => ({ exerciseId: name, name, muscleGroup: "chest" as const });
+
+  it("lists template first, then added in the given order, flagged", () => {
+    const merged = mergeWorkoutExercises({
+      template: [entry("A"), entry("B")],
+      added: [entry("D"), entry("C")],
+      extra: [],
+    });
+    expect(merged.map((e) => [e.exerciseId, e.added])).toEqual([
+      ["A", false],
+      ["B", false],
+      ["D", true],
+      ["C", true],
+    ]);
+  });
+
+  it("never duplicates: an added exercise that is also in the template stays a template one", () => {
+    const merged = mergeWorkoutExercises({
+      template: [entry("A")],
+      added: [entry("A"), entry("B"), entry("B")],
+      extra: [],
+    });
+    expect(merged.map((e) => [e.exerciseId, e.added])).toEqual([
+      ["A", false],
+      ["B", true],
+    ]);
+  });
+
+  it("appends logged or completed leftovers (deleted day) after, unflagged and deduped", () => {
+    const merged = mergeWorkoutExercises({
+      template: [entry("A")],
+      added: [entry("B")],
+      extra: [entry("C"), entry("A"), entry("B"), entry("C")],
+    });
+    expect(merged.map((e) => [e.exerciseId, e.added])).toEqual([
+      ["A", false],
+      ["B", true],
+      ["C", false],
+    ]);
+  });
+
+  it("works with no template (the day was deleted)", () => {
+    expect(mergeWorkoutExercises({ template: [], added: [entry("B")], extra: [] })).toHaveLength(1);
   });
 });

@@ -1,5 +1,5 @@
 import { formatDecimal } from "@/lib/format";
-import { computePlannedPoints, type PlannedPoint } from "@/lib/muscle-load";
+import { computePlannedPoints, type MuscleGroup, type PlannedPoint } from "@/lib/muscle-load";
 import { t } from "@/lib/texts";
 import type {
   Goal,
@@ -26,6 +26,39 @@ export const DEFAULT_SET: PastSet = { reps: 10, weight: 20 };
 export function suggestSet(sets: LoggedSet[], history: PastSession[]): PastSet {
   const last = sets.at(-1) ?? history.find((session) => session.sets.length > 0)?.sets.at(-1);
   return last ? { reps: last.reps, weight: last.weight } : DEFAULT_SET;
+}
+
+type BaseExercise = { exerciseId: string; name: string; muscleGroup: MuscleGroup };
+
+/**
+ * The exercises of a workout: template first (routine order), then the ones
+ * added on the fly (creation order, flagged `added`), then leftovers that have
+ * sets or a completion but are in neither list (e.g. the day was deleted), so
+ * logged data never disappears. Each exercise appears once; an exercise that is
+ * both in the template and in the added list counts as a template one.
+ */
+export function mergeWorkoutExercises({
+  template,
+  added,
+  extra,
+}: {
+  template: BaseExercise[];
+  added: BaseExercise[];
+  extra: BaseExercise[];
+}): (BaseExercise & { added: boolean })[] {
+  const seen = new Set<string>();
+  const merged: (BaseExercise & { added: boolean })[] = [];
+  const push = (list: BaseExercise[], isAdded: boolean) => {
+    for (const { exerciseId, name, muscleGroup } of list) {
+      if (seen.has(exerciseId)) continue;
+      seen.add(exerciseId);
+      merged.push({ exerciseId, name, muscleGroup, added: isAdded });
+    }
+  };
+  push(template, false);
+  push(added, true);
+  push(extra, false);
+  return merged;
 }
 
 /** Pending exercises keep template order; completed ones follow completion order. */

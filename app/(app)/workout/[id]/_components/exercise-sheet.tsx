@@ -12,7 +12,9 @@ import { suggestSet } from "../_utils";
 import { AddSetForm } from "./add-set-form";
 import { GoalRow } from "./goal-row";
 import { EditSetRow } from "./edit-set-row";
+import { AddedBadge } from "./added-badge";
 import { PlanLine } from "./plan-line";
+import { RemoveAddedExerciseDialog } from "./remove-added-exercise-dialog";
 import { ReopenExerciseButton } from "./reopen-exercise-button";
 import { SetsCounter } from "./sets-counter";
 
@@ -37,6 +39,11 @@ export function ExerciseSheet({
           <X aria-hidden />
         </DialogClose>
       </div>
+      {exercise.added ? (
+        <div>
+          <AddedBadge />
+        </div>
+      ) : null}
       <PlanLine plannedSets={exercise.plannedSets} loggedSets={exercise.sets.length} />
       <DialogDescription className="sr-only">
         {t("workout.sheet.description")}
@@ -80,6 +87,14 @@ export function ExerciseSheet({
         workoutId={workoutId}
         exerciseId={exercise.exerciseId}
       />
+      {exercise.added ? (
+        <RemoveAddedExerciseDialog
+          workoutId={workoutId}
+          exerciseId={exercise.exerciseId}
+          name={exercise.name}
+          sets={exercise.sets.length}
+        />
+      ) : null}
     </DialogContent>
   );
 }

@@ -52,6 +52,9 @@
     "logSetFirst": "Registra al menos una serie antes de completar este ejercicio.",
     "exerciseNotCompleted": "Este ejercicio no está completado.",
     "workoutNotFound": "Este entrenamiento ya no existe.",
+    "exerciseAlreadyInWorkout": "Alguno de esos ejercicios ya está en este entrenamiento.",
+    "exerciseNotAdded": "Este ejercicio no se añadió durante el entrenamiento.",
+    "exerciseInRoutine": "Este ejercicio es de tu rutina. Quítalo desde la rutina.",
     "invalidPlannedSets": "Las series deben ser un número entero de 1 a 20."
   },
   "a11y": {
@@ -237,6 +240,22 @@
     },
     "emptyDay": "Este día no tiene ejercicios. Añádelos en tu rutina.",
     "completedLabel": "Completados",
+    "added": { "badge": "Añadido" },
+    "addExercise": {
+      "trigger": "Añadir ejercicio",
+      "title": "Añadir al entrenamiento",
+      "allAdded": "Todos los ejercicios ya están en este entrenamiento."
+    },
+    "removeAdded": {
+      "trigger": "Quitar ejercicio",
+      "title": "¿Quitar {name}?",
+      "description": "Quitarás {name} de este entrenamiento. Tu rutina no cambia.",
+      "descriptionSets": {
+        "one": "Quitarás {name} de este entrenamiento y se borrará {count} serie registrada. Tu rutina no cambia.",
+        "other": "Quitarás {name} de este entrenamiento y se borrarán {count} series registradas. Tu rutina no cambia."
+      },
+      "confirm": "Quitar ejercicio"
+    },
     "muscles": {
       "label": "Series por grupo",
       "item": "{group} {points}",

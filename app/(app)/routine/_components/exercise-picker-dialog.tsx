@@ -21,16 +21,21 @@ import { FormError } from "@/components/ui/form-error";
 import { Input } from "@/components/ui/input";
 import { ToggleChip } from "@/components/ui/toggle-chip";
 import { useActionForm } from "@/hooks/use-action-form";
+import type { FormAction } from "@/lib/actions";
 import { ROW_HOVER } from "@/components/ui/row-hover";
 import { staggerStyle } from "@/lib/stagger";
 import { t, tn } from "@/lib/texts";
 import { useExercisePicker } from "../_hooks/use-exercise-picker";
 import type { CatalogGroup } from "../_types";
 import { sortStarredFirst } from "../_utils";
-import { addExercises } from "../actions";
 
+/** Server action the picker submits (`FormAction`); it receives the hidden `fields` plus one `exerciseId` per ticked row. */
 type PickerFormProps = {
-  dayId: string;
+  action: FormAction;
+  /** Hidden inputs identifying the target (e.g. `{ dayId }` or `{ workoutId }`). */
+  fields: Record<string, string>;
+  /** Shown when every exercise is already in the target. */
+  allAddedText: string;
   groups: CatalogGroup[];
   addedIds: string[];
   /** exerciseId -> names of the OTHER days that already contain it. */
@@ -39,13 +44,15 @@ type PickerFormProps = {
 };
 
 function ExercisePickerForm({
-  dayId,
+  action,
+  fields,
+  allAddedText,
   groups,
   addedIds,
   otherDays,
   onDone,
 }: PickerFormProps) {
-  const { error, formAction, pending } = useActionForm(addExercises, onDone);
+  const { error, formAction, pending } = useActionForm(action, onDone);
   const picker = useExercisePicker(groups, addedIds);
   // Ticked ids drive the submit label; rows are hidden, never unmounted, so they survive filtering.
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -55,7 +62,9 @@ function ExercisePickerForm({
 
   return (
     <form action={formAction} className="flex min-h-0 flex-1 flex-col gap-4">
-      <input type="hidden" name="dayId" value={dayId} />
+      {Object.entries(fields).map(([name, value]) => (
+        <input key={name} type="hidden" name={name} value={value} />
+      ))}
       <div className="relative">
         <Search
           className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground"
@@ -106,7 +115,7 @@ function ExercisePickerForm({
             <p className="text-base text-muted-foreground">
               {picker.isFiltering
                 ? t("routine.picker.noMatches")
-                : t("routine.picker.allAdded")}
+                : allAddedText}
             </p>
             {picker.isFiltering ? (
               <Button type="button" variant="secondary" onClick={picker.reset}>
@@ -204,38 +213,39 @@ function ExercisePickerForm({
   );
 }
 
+/**
+ * Exercise picker sheet shared by the routine (adds to a day) and the workout
+ * (adds to one session): the caller picks the action, target fields and copy.
+ */
 export function ExercisePickerDialog({
-  dayId,
-  dayName,
-  groups,
-  addedIds,
-  otherDays,
-}: Omit<PickerFormProps, "onDone"> & { dayName: string }) {
+  title,
+  triggerLabel = t("routine.picker.add"),
+  triggerVariant = "secondary",
+  ...form
+}: Omit<PickerFormProps, "onDone"> & {
+  title: string;
+  triggerLabel?: string;
+  triggerVariant?: "default" | "secondary" | "ghost";
+}) {
   // Open state must be controlled so the dialog can close after adding.
   const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="secondary" />}>
+      <DialogTrigger render={<Button variant={triggerVariant} />}>
         <Plus aria-hidden />
-        {t("routine.picker.add")}
+        {triggerLabel}
       </DialogTrigger>
       <DialogContent className="h-[85dvh]">
         <div className="flex items-center justify-between gap-2">
-          <DialogTitle className="min-w-0 truncate">{t("routine.picker.title", { day: dayName })}</DialogTitle>
+          <DialogTitle className="min-w-0 truncate">{title}</DialogTitle>
           <DialogClose
             render={<Button variant="ghost" size="icon" aria-label={t("common.close")} />}
           >
             <X aria-hidden />
           </DialogClose>
         </div>
-        <ExercisePickerForm
-          dayId={dayId}
-          groups={groups}
-          addedIds={addedIds}
-          otherDays={otherDays}
-          onDone={() => setOpen(false)}
-        />
+        <ExercisePickerForm {...form} onDone={() => setOpen(false)} />
       </DialogContent>
     </Dialog>
   );

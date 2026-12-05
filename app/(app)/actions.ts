@@ -6,7 +6,6 @@ import { redirect } from "next/navigation";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
-  routineDayExercises,
   routineDays,
   workoutExercises,
   workouts,
@@ -21,6 +20,7 @@ import { auth } from "@/lib/auth";
 import { todayInAppTimezone } from "@/lib/date";
 import { requireSession } from "@/lib/session";
 import { t } from "@/lib/texts";
+import { workoutExerciseTotal } from "./_sql";
 import { getTodayWorkouts } from "./_queries";
 import { getTodayCardState } from "./_utils";
 
@@ -128,9 +128,7 @@ export async function switchWorkout(
         eq(workouts.id, active.id),
         sql`(
           select count(*) from ${workoutExercises} where ${workoutExercises.workoutId} = ${workouts.id}
-        ) < greatest(1, (
-          select count(*) from ${routineDayExercises} where ${routineDayExercises.dayId} = ${workouts.dayId}
-        ))`,
+        ) < greatest(1, ${workoutExerciseTotal})`,
       ),
     );
   });

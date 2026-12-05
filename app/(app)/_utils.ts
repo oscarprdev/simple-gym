@@ -6,7 +6,7 @@ export type TodayWorkout = {
   dayName: string;
   /** Epoch ms of creation; orders several workouts on the same date. */
   createdAt: number;
-  /** Exercises in the day's template (0 when the day was deleted). */
+  /** Exercises to complete: day template (0 when the day was deleted) plus the ones added to this workout. */
   templateCount: number;
   /** Exercises marked completed in this workout. */
   completedCount: number;
@@ -18,7 +18,7 @@ export type TodayCardState =
   | { kind: "in-progress"; workout: TodayWorkout }
   | { kind: "completed"; workout: TodayWorkout };
 
-/** Completed = every template exercise is done (and at least one is). */
+/** Completed = every template and added exercise is done (and at least one is). */
 export function isWorkoutCompleted(workout: TodayWorkout): boolean {
   return (
     workout.completedCount > 0 &&

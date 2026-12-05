@@ -2,9 +2,15 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { and, count, eq, max, notExists, sql } from "drizzle-orm";
+import { and, count, eq, inArray, max, notExists, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { workoutExercises, workoutSets, workouts } from "@/db/schema";
+import {
+  routineDayExercises,
+  workoutAddedExercises,
+  workoutExercises,
+  workoutSets,
+  workouts,
+} from "@/db/schema";
 import {
   done,
   invalidRequest,
@@ -220,4 +226,136 @@ export async function deleteWorkout(
 
   revalidatePath("/");
   redirect("/");
+}
+
+/** Home counts exercises (template + added), the routine shows its own list. */
+function revalidateWorkoutViews() {
+  revalidatePath("/workout/[id]", "page");
+  revalidatePath("/");
+  revalidatePath("/routine");
+}
+
+const MAX_ADDED_PER_REQUEST = 50;
+
+/**
+ * Adds exercises to THIS workout only (never the routine template). Rejects the
+ * whole request when any exercise is already in the workout (template or added)
+ * so a stale picker cannot create duplicates.
+ */
+export async function addWorkoutExercises(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requireSession();
+  const workoutId = parseId(formData.get("workoutId"));
+  const exerciseIds = [
+    ...new Set(formData.getAll("exerciseId").map(parseId)),
+  ].filter((id): id is string => id !== null);
+  if (!workoutId) return invalidRequest;
+  if (exerciseIds.length === 0) return { error: t("errors.selectExercise") };
+  if (exerciseIds.length > MAX_ADDED_PER_REQUEST) return invalidRequest;
+
+  const result = await run(async () => {
+    const [workout] = await db
+      .select({ dayId: workouts.dayId })
+      .from(workouts)
+      .where(eq(workouts.id, workoutId));
+    if (!workout) return { error: t("errors.workoutNotFound") };
+
+    const [inTemplate, alreadyAdded, [{ last }]] = await Promise.all([
+      workout.dayId
+        ? db
+            .select({ id: routineDayExercises.exerciseId })
+            .from(routineDayExercises)
+            .where(
+              and(
+                eq(routineDayExercises.dayId, workout.dayId),
+                inArray(routineDayExercises.exerciseId, exerciseIds),
+              ),
+            )
+        : Promise.resolve([]),
+      db
+        .select({ id: workoutAddedExercises.exerciseId })
+        .from(workoutAddedExercises)
+        .where(
+          and(
+            eq(workoutAddedExercises.workoutId, workoutId),
+            inArray(workoutAddedExercises.exerciseId, exerciseIds),
+          ),
+        ),
+      db
+        .select({ last: max(workoutAddedExercises.position) })
+        .from(workoutAddedExercises)
+        .where(eq(workoutAddedExercises.workoutId, workoutId)),
+    ]);
+    if (inTemplate.length > 0 || alreadyAdded.length > 0) {
+      return { error: t("errors.exerciseAlreadyInWorkout") };
+    }
+
+    const start = (last ?? -1) + 1;
+    await db.insert(workoutAddedExercises).values(
+      exerciseIds.map((exerciseId, index) => ({
+        workoutId,
+        exerciseId,
+        position: start + index,
+      })),
+    );
+  });
+  // Unknown workout or exercise ids violate a foreign key (reported as generic).
+  if (result.error) return result;
+
+  revalidateWorkoutViews();
+  return done;
+}
+
+/**
+ * Removes an ADDED exercise from this workout with everything logged for it
+ * here. Routine (template) exercises are refused: they are removed in /routine.
+ * neon-http has no transactions, so the added row goes last: a failure midway
+ * leaves a retryable, still-visible exercise instead of orphaned sets.
+ */
+export async function removeAddedExercise(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requireSession();
+  const workoutId = parseId(formData.get("workoutId"));
+  const exerciseId = parseId(formData.get("exerciseId"));
+  if (!workoutId || !exerciseId) return invalidRequest;
+
+  const result = await run(async () => {
+    const [added] = await db
+      .select({ id: workoutAddedExercises.id })
+      .from(workoutAddedExercises)
+      .where(
+        and(
+          eq(workoutAddedExercises.workoutId, workoutId),
+          eq(workoutAddedExercises.exerciseId, exerciseId),
+        ),
+      );
+    if (!added) return { error: t("errors.exerciseNotAdded") };
+
+    const [template] = await db
+      .select({ id: routineDayExercises.id })
+      .from(routineDayExercises)
+      .innerJoin(workouts, eq(workouts.dayId, routineDayExercises.dayId))
+      .where(
+        and(eq(workouts.id, workoutId), eq(routineDayExercises.exerciseId, exerciseId)),
+      );
+    if (template) return { error: t("errors.exerciseInRoutine") };
+
+    await db
+      .delete(workoutSets)
+      .where(and(eq(workoutSets.workoutId, workoutId), eq(workoutSets.exerciseId, exerciseId)));
+    await db
+      .delete(workoutExercises)
+      .where(
+        and(eq(workoutExercises.workoutId, workoutId), eq(workoutExercises.exerciseId, exerciseId)),
+      );
+    await db.delete(workoutAddedExercises).where(eq(workoutAddedExercises.id, added.id));
+  });
+  if (result.error) return result;
+
+  revalidateWorkoutViews();
+  return done;
 }
