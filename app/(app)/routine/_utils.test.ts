@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { RoutineDay } from "./_types";
-import { exercisePlacements, otherDayNames, parsePlannedSets, totalPlannedSets } from "./_utils";
+import {
+  exercisePlacements,
+  otherDayNames,
+  parsePlannedSets,
+  sortStarredFirst,
+  totalPlannedSets,
+} from "./_utils";
 
 function day(id: string, name: string, exerciseIds: string[]): RoutineDay {
   return {
@@ -68,5 +74,21 @@ describe("parsePlannedSets", () => {
       expect(parsePlannedSets(bad)).toBeNull();
     }
     expect(parsePlannedSets(null)).toBeNull();
+  });
+});
+
+describe("sortStarredFirst", () => {
+  const list = ["a", "b", "c", "d"].map((id) => ({ id }));
+
+  it("puts starred exercises first, keeping catalog order in both blocks", () => {
+    const sorted = sortStarredFirst(list, { d: ["Push"], b: ["Pull"] });
+    expect(sorted.map((e) => e.id)).toEqual(["b", "d", "a", "c"]);
+  });
+  it("keeps the order when nothing is starred", () => {
+    expect(sortStarredFirst(list, {})).toEqual(list);
+  });
+  it("does not mutate the input", () => {
+    sortStarredFirst(list, { c: ["x"] });
+    expect(list.map((e) => e.id)).toEqual(["a", "b", "c", "d"]);
   });
 });

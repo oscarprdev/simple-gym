@@ -24,6 +24,7 @@ import { useActionForm } from "@/hooks/use-action-form";
 import { t, tn } from "@/lib/texts";
 import { useExercisePicker } from "../_hooks/use-exercise-picker";
 import type { CatalogGroup } from "../_types";
+import { sortStarredFirst } from "../_utils";
 import { addExercises } from "../actions";
 
 type PickerFormProps = {
@@ -116,7 +117,11 @@ function ExercisePickerForm({
           className="flex flex-col gap-1"
         >
           {groups.map((group) => {
-            const items = group.exercises.filter((exercise) => !added.has(exercise.id));
+            // Starred (in other days) first; keys are exercise ids so React reorders instead of remounting.
+            const items = sortStarredFirst(
+              group.exercises.filter((exercise) => !added.has(exercise.id)),
+              otherDays,
+            );
             const count = picker.counts.get(group.muscleGroup) ?? 0;
             if (items.length === 0) return null;
 

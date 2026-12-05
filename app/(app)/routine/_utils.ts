@@ -37,3 +37,16 @@ export function parsePlannedSets(value: FormDataEntryValue | null): number | nul
   const sets = Number(value);
   return sets >= MIN_PLANNED_SETS && sets <= MAX_PLANNED_SETS ? sets : null;
 }
+
+/**
+ * Picker order: exercises that already live in OTHER days (`otherDays` keys)
+ * first, then the rest. Stable, so each block keeps catalog order.
+ */
+export function sortStarredFirst<T extends { id: string }>(
+  exercises: readonly T[],
+  otherDays: Record<string, readonly string[]>,
+): T[] {
+  const starred = exercises.filter((exercise) => exercise.id in otherDays);
+  const rest = exercises.filter((exercise) => !(exercise.id in otherDays));
+  return [...starred, ...rest];
+}
