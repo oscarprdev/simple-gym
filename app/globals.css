@@ -235,6 +235,21 @@
 }
 
 /*
+ * Day tile swap: the summary points line fades out while its tile opens (the
+ * graph in the body enters via `group-open:animate-enter`). `display` is discrete
+ * so it leaves the flow after the fade; without support it just hides.
+ */
+.ui-swap-out {
+  transition:
+    opacity var(--motion-fast) var(--ease-out),
+    display var(--motion-fast) allow-discrete;
+}
+details[open] .ui-swap-out {
+  opacity: 0;
+  display: none;
+}
+
+/*
  * Accordion panel (components/ui/accordion.tsx): base-ui measures the open height
  * into --accordion-panel-height and keeps the panel mounted while it transitions
  * (data-starting-style / data-ending-style). Height is the one layout property we
