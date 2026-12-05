@@ -121,7 +121,8 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 - Targets >= 44px (`Button`, `LinkChip`, nav, handle, stepper, summary rows) with >= 8px between sibling controls. Only exceptions: contiguous list rows and the calendar grid (44px cells, 4px gaps; the card uses `px-2` so 7 columns fit 44px at 360).
 - Inputs: text >= 16px (`Input`, `SelectTrigger` use `text-base`), set `inputMode`, `enterKeyHint`, `autoComplete`; text-like fields add `autoCapitalize="none" autoCorrect="off"`. `Input` has `scroll-mt-40` so a focused field clears the sticky header.
 - Sheets (`Dialog`/`AlertDialog`): `max-h-[85dvh]`, own `overflow-y-auto overscroll-contain`, bottom inset padding; popups (`Select`, `Menu`) use `collisionPadding={8}`. z-order: header 20 < nav 30 < backdrop 40 < sheet/popover 50 (later portal wins).
-- No horizontal page scroll: chip rows are the only `overflow-x-auto`, bleed with the tile's own padding (`-mx-4 px-4` in p-4 tiles, `-mx-5 px-5` in sheets), hide the scrollbar and keep `-my-1 py-1` so focus rings are not clipped. Long names use `min-w-0` + `truncate`, `line-clamp` or `wrap-break-word`.
+- Scrollbars are hidden globally (base layer in `globals.css`, scrolling still works); never rely on a scrollbar gutter.
+- No horizontal page scroll: chip rows are the only `overflow-x-auto`, bleed with the tile's own padding (`-mx-4 px-4` in p-4 tiles, `-mx-5 px-5` in sheets), keep `-my-1 py-1` so focus rings are not clipped. Long names use `min-w-0` + `truncate`, `line-clamp` or `wrap-break-word`.
 - `globals.css` base sets `touch-action: manipulation`, transparent tap highlight and `text-size-adjust`. Tailwind v4 `hover:` is already `@media (hover: hover)`; never write bare `:hover` CSS.
 - Contrast: `--muted-foreground` #71726F is 3.90:1 on bg, 3.59:1 on card, 3.21:1 on field (below 4.5:1 for small text). Do not dim it further (no `/50`), and keep icon-only controls at full muted.
 

@@ -95,6 +95,16 @@
   svg.lucide {
     stroke-width: 1.75;
   }
+  /* Scrollbars are hidden everywhere; scrolling (wheel, touch, keyboard) is unaffected. */
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+  html {
+    -ms-overflow-style: none;
+  }
   /* Painted on html too, so rubber-band overscroll never flashes the UA white. */
   html {
     background-color: var(--background);
