@@ -85,7 +85,6 @@ export function useDragNumber({ value, min, max, step = 1, pxPerStep = WHEEL_STE
       stopTimers();
       if (pending.current !== null) commit(pending.current);
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only refs and stable helpers are read
     [],
   );
 
