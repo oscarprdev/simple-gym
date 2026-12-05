@@ -221,6 +221,16 @@
   }
   details[open]::details-content {
     block-size: auto;
+    /* Unclip once the open transition ends so popovers (planned sets wheel) can overflow. */
+    animation: details-unclip 0s var(--motion-enter) both;
+  }
+  @keyframes details-unclip {
+    from {
+      overflow: clip;
+    }
+    to {
+      overflow: visible;
+    }
   }
 }
 

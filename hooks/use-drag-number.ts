@@ -2,9 +2,10 @@
 
 import { useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
-import { dragStepValue } from "@/lib/drag-step";
+import { dragPosition } from "@/lib/drag-step";
 
-const STEP_PX = 24;
+/** Pixels of finger travel per number; also the wheel's row height. */
+export const WHEEL_STEP_PX = 28;
 
 type Options = {
   value: number;
@@ -14,32 +15,32 @@ type Options = {
   onCommit: (value: number) => void;
 };
 
-/** Pointer + keyboard handling for a vertical drag number control. */
+/** Pointer + keyboard handling for a vertical wheel-style drag number control. */
 export function useDragNumber({ value, min, max, onCommit }: Options) {
-  // Live value while the finger is down; null when idle (then `value` is shown).
-  const [live, setLive] = useState<number | null>(null);
+  // Live fractional wheel position while the finger is down; null when idle.
+  const [live, setLive] = useState<{ position: number; value: number; moving: boolean } | null>(null);
   const gesture = useRef<{ startY: number; startValue: number; last: number } | null>(null);
 
   function onPointerDown(event: PointerEvent<HTMLElement>) {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     gesture.current = { startY: event.clientY, startValue: value, last: value };
-    setLive(value);
+    setLive({ position: value, value, moving: false });
   }
 
   function onPointerMove(event: PointerEvent<HTMLElement>) {
     const g = gesture.current;
     if (!g) return;
-    const next = dragStepValue({
+    const next = dragPosition({
       startValue: g.startValue,
       deltaY: event.clientY - g.startY,
-      stepPx: STEP_PX,
+      stepPx: WHEEL_STEP_PX,
       min,
       max,
     });
-    if (next === g.last) return;
-    g.last = next;
-    setLive(next);
+    setLive({ position: next.position, value: next.value, moving: true });
+    if (next.value === g.last) return;
+    g.last = next.value;
     try {
       navigator.vibrate?.(8);
     } catch {
@@ -69,8 +70,12 @@ export function useDragNumber({ value, min, max, onCommit }: Options) {
   }
 
   return {
-    display: live ?? value,
-    dragging: live !== null,
+    /** Selected number (nearest to the centre while dragging). */
+    display: live?.value ?? value,
+    /** Wheel centre: fractional while dragging, the committed value otherwise. */
+    position: live?.position ?? value,
+    pressed: live !== null,
+    moving: live?.moving ?? false,
     handlers: {
       onPointerDown,
       onPointerMove,
