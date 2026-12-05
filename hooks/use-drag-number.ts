@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import {
   cleanNumber,
+  clampedSteps,
   dragPosition,
   easeOutCubic,
   momentumDuration,
@@ -49,6 +50,13 @@ export function useDragNumber({ value, min, max, step = 1, pxPerStep = WHEEL_STE
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Last value handed to `onCommit` (or the resting value): keeps it to ONE commit per gesture.
   const base = useRef(value);
+  // Target of a coast in flight (null otherwise): committed on unmount so a fling is never dropped.
+  const pending = useRef<number | null>(null);
+  // Latest `onCommit`, so timers and rAF callbacks never call a stale closure.
+  const onCommitRef = useRef(onCommit);
+  useEffect(() => {
+    onCommitRef.current = onCommit;
+  });
   // Viewport centre of the pill at the last press: anchors the portalled wheel (kept while it fades out).
   const [anchor, setAnchor] = useState<{ x: number; y: number } | null>(null);
 
@@ -64,13 +72,22 @@ export function useDragNumber({ value, min, max, step = 1, pxPerStep = WHEEL_STE
     holdTimer.current = null;
   }
 
-  useEffect(() => stopTimers, []);
-
   function commit(next: number) {
+    pending.current = null;
     if (next === base.current) return;
     base.current = next;
-    onCommit(next);
+    onCommitRef.current(next);
   }
+
+  // Unmounting mid-coast (revalidation moved the tile, navigation): stop the loop but commit the flung value once.
+  useEffect(
+    () => () => {
+      stopTimers();
+      if (pending.current !== null) commit(pending.current);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only refs and stable helpers are read
+    [],
+  );
 
   function startHold() {
     holdTimer.current = setTimeout(() => {
@@ -118,8 +135,9 @@ export function useDragNumber({ value, min, max, step = 1, pxPerStep = WHEEL_STE
   }
 
   /** Keeps the wheel turning from `from` to the grid value `target`, then commits it once. */
-  function coast(g: { startValue: number }, from: number, target: number, steps: number) {
-    const duration = momentumDuration(steps);
+  function coast(g: { startValue: number }, from: number, target: number) {
+    const duration = momentumDuration(clampedSteps(from, target, step));
+    pending.current = target;
     const startedAt = performance.now();
     const tick = (now: number) => {
       const progress = Math.min(1, (now - startedAt) / duration);
@@ -155,7 +173,7 @@ export function useDragNumber({ value, min, max, step = 1, pxPerStep = WHEEL_STE
     const extra = prefersReducedMotion() ? 0 : momentumSteps(pointerVelocity(samples.current, releasedAt), pxPerStep);
     const target = Math.min(max, Math.max(min, cleanNumber(g.last + extra * step)));
     if (current && target !== g.last) {
-      coast(g, current.position, target, extra);
+      coast(g, current.position, target);
       return;
     }
     if (current) show({ ...current, position: g.last, value: g.last, moving: false });
@@ -174,8 +192,15 @@ export function useDragNumber({ value, min, max, step = 1, pxPerStep = WHEEL_STE
     if (!delta) return;
     event.preventDefault();
     if (event.repeat) return;
-    const next = Math.min(max, Math.max(min, cleanNumber(value + delta)));
-    if (next !== value) onCommit(next);
+    // A press during a coast or hold takes over from the value the wheel shows.
+    const wasOpen = liveRef.current !== null;
+    const from = liveRef.current?.value ?? value;
+    stopTimers();
+    pending.current = null;
+    if (!wasOpen) base.current = value;
+    const next = Math.min(max, Math.max(min, cleanNumber(from + delta)));
+    show(null);
+    commit(next);
   }
 
   return {

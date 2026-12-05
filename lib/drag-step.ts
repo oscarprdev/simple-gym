@@ -111,6 +111,11 @@ export function momentumSteps(velocityPxPerMs: number, stepPx: number, maxSteps 
   return velocityPxPerMs < 0 ? steps : steps === 0 ? 0 : -steps;
 }
 
+/** Grid steps between two values (after clamping): what a coast really travels, not the raw fling estimate. */
+export function clampedSteps(from: number, target: number, step: number): number {
+  return step > 0 ? Math.round(Math.abs(target - from) / step) : 0;
+}
+
 /** Coasting animation length (ms) for a number of extra steps. */
 export function momentumDuration(steps: number): number {
   const n = Math.abs(steps);

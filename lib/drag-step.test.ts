@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   MAX_MOMENTUM_STEPS,
+  clampedSteps,
   easeOutCubic,
   momentumDuration,
   momentumSteps,
@@ -209,5 +210,20 @@ describe("snapToGrid", () => {
   it("clamps to the range", () => {
     expect(snapToGrid({ position: 25, origin: 5, step: 1, min: 1, max: 20 })).toBe(20);
     expect(snapToGrid({ position: -3, origin: 5, step: 1, min: 1, max: 20 })).toBe(1);
+  });
+});
+
+describe("clampedSteps", () => {
+  it("counts the grid steps actually travelled", () => {
+    expect(clampedSteps(5, 8, 1)).toBe(3);
+    expect(clampedSteps(8, 5, 1)).toBe(3);
+    expect(clampedSteps(10, 12.5, 0.5)).toBe(5);
+  });
+  it("is 0 when the target equals the start (clamped at a bound)", () => {
+    expect(clampedSteps(20, 20, 1)).toBe(0);
+    expect(momentumDuration(clampedSteps(20, 20, 1))).toBe(0);
+  });
+  it("a fling clamped near the bound lasts less than the raw step count", () => {
+    expect(momentumDuration(clampedSteps(19, 20, 1))).toBeLessThan(momentumDuration(8));
   });
 });
