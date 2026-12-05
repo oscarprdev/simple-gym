@@ -41,7 +41,7 @@ export function EditSetRow({
             initial={set.reps}
             label={t("workout.editSet.reps", { position, exercise: exerciseName })}
             disabled={pending}
-            className="flex-1"
+            className="min-w-0 flex-1"
           />
           <span aria-hidden className="text-muted-foreground">
             ×
@@ -51,7 +51,7 @@ export function EditSetRow({
             initial={set.weight}
             label={t("workout.editSet.weight", { position, exercise: exerciseName })}
             disabled={pending}
-            className="flex-1"
+            className="min-w-0 flex-1"
           />
           <span aria-hidden className="text-sm text-muted-foreground">
             {t("common.kg")}

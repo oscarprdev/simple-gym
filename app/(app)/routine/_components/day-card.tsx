@@ -88,8 +88,9 @@ export function DayCard({
               <SortableExerciseList dayId={day.id} exercises={day.exercises} />
             </>
           )}
-          <div className="flex items-center gap-2">
-            <div className="flex-1 [&>button]:w-full">
+          {/* Wraps below ~304px: the 200px add button plus two 44px icons does not fit a 360px tile. */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="min-w-50 flex-1 [&>button]:w-full">
               <ExercisePickerDialog
                 dayId={day.id}
                 dayName={day.name}

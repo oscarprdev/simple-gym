@@ -124,6 +124,19 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+    /*
+     * Safety net only: the real overflow causes are fixed at the source (see
+     * CLAUDE.md Mobile rules). `clip` (not `hidden`) keeps sticky headers working.
+     */
+    overflow-x: clip;
+  }
+  /*
+   * A table ignores `width: 1px` and `overflow: hidden` (it keeps its content
+   * width and `clip` only hides painting), so an sr-only table still widened the
+   * page. As a block it is a real 1px box that clips its rows.
+   */
+  table.sr-only {
+    display: block;
   }
   /* No double-tap-to-zoom delay on controls; pinch zoom still works. */
   a,
