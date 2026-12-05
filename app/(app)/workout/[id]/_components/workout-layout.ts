@@ -20,8 +20,12 @@ export const HEADER_STATUS_TEXT = "text-sm font-medium";
 
 /** Exercise tile pieces, top to bottom. */
 export const TILE_TITLE_TEXT = "text-xl font-semibold";
-/** Title block: title, optional PR badge and plan line. */
-export const TILE_HEADER = "flex flex-col items-start gap-2";
+/** Title row: header block on the left, sets counter pinned top right. */
+export const TILE_TITLE_ROW = "flex items-start justify-between gap-3";
+/** Title block: title, optional PR badge and plan line (min-w-0 so a long title wraps instead of pushing the counter). */
+export const TILE_HEADER = "flex min-w-0 flex-col items-start gap-2";
+/** Sets counter pill ("3" or "3/5"): 28px, as tall as the title line. */
+export const SETS_COUNTER = "flex h-7 min-w-7 shrink-0 items-center justify-center gap-1 rounded-full bg-field px-2.5 text-sm font-medium tabular-nums";
 /** Plan line (one 20px line): "Plan: 3 series · 2 de 3". */
 export const PLAN_LINE = "flex items-center gap-2 text-sm text-muted-foreground tabular-nums";
 /** Goal row with a goal: 70px (one-line detail) to 90px (two lines). */

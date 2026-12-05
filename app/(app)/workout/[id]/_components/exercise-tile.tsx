@@ -7,7 +7,8 @@ import { GoalRow } from "./goal-row";
 import { LoggedSets } from "./logged-sets";
 import { PlanLine } from "./plan-line";
 import { PrBadge } from "./pr-badge";
-import { ACTIONS_STACK, TILE_HEADER, TILE_TITLE_TEXT } from "./workout-layout";
+import { SetsCounter } from "./sets-counter";
+import { ACTIONS_STACK, TILE_HEADER, TILE_TITLE_ROW, TILE_TITLE_TEXT } from "./workout-layout";
 import { PreviousSessions } from "./previous-sessions";
 
 export function ExerciseTile({
@@ -21,10 +22,13 @@ export function ExerciseTile({
 
   return (
     <BentoCard as="li" span="stack">
-      <div className={TILE_HEADER}>
-        <h2 className={`${TILE_TITLE_TEXT} text-pretty wrap-break-word`}>{exercise.name}</h2>
-        {isNewPr(exercise.sets, exercise.stats.previousHeaviest) ? <PrBadge /> : null}
-        <PlanLine plannedSets={exercise.plannedSets} loggedSets={exercise.sets.length} />
+      <div className={TILE_TITLE_ROW}>
+        <div className={TILE_HEADER}>
+          <h2 className={`${TILE_TITLE_TEXT} text-pretty wrap-break-word`}>{exercise.name}</h2>
+          {isNewPr(exercise.sets, exercise.stats.previousHeaviest) ? <PrBadge /> : null}
+          <PlanLine plannedSets={exercise.plannedSets} loggedSets={exercise.sets.length} />
+        </div>
+        <SetsCounter plannedSets={exercise.plannedSets} loggedSets={exercise.sets.length} />
       </div>
       <GoalRow
         workoutId={workoutId}

@@ -100,6 +100,7 @@ const SETS = [
       `${app}/workout/[id]/_components/workout-view.tsx`,
       `${app}/workout/[id]/_components/exercise-tile.tsx`,
       `${app}/workout/[id]/_components/plan-line.tsx`,
+      `${app}/workout/[id]/_components/sets-counter.tsx`,
       `${app}/workout/[id]/_components/goal-row.tsx`,
       `${app}/workout/[id]/_components/previous-sessions.tsx`,
       `${app}/workout/[id]/_components/logged-sets.tsx`,

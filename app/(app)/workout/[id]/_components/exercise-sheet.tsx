@@ -14,6 +14,7 @@ import { GoalRow } from "./goal-row";
 import { EditSetRow } from "./edit-set-row";
 import { PlanLine } from "./plan-line";
 import { ReopenExerciseButton } from "./reopen-exercise-button";
+import { SetsCounter } from "./sets-counter";
 
 /** Bottom sheet for a completed exercise; props come from server data, so it stays in sync after each action. */
 export function ExerciseSheet({
@@ -28,7 +29,8 @@ export function ExerciseSheet({
   return (
     <DialogContent>
       <div className="flex items-start justify-between gap-3">
-        <DialogTitle className="text-pretty">{exercise.name}</DialogTitle>
+        <DialogTitle className="min-w-0 flex-1 text-pretty">{exercise.name}</DialogTitle>
+        <SetsCounter plannedSets={exercise.plannedSets} loggedSets={exercise.sets.length} />
         <DialogClose
           render={<Button variant="ghost" size="icon" aria-label={t("common.close")} />}
         >

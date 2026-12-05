@@ -27,9 +27,11 @@ import {
   SET_FIELD_LABEL_TEXT,
   SET_FIELDS_ROW,
   PLAN_LINE,
+  SETS_COUNTER,
   SET_FORM,
   SET_PICKER_PILL,
   TILE_HEADER,
+  TILE_TITLE_ROW,
   TILE_TITLE_TEXT,
   WORKOUT_HEADER_LAYOUT,
   WORKOUT_PAGE_PADDING,
@@ -74,9 +76,12 @@ export function WorkoutSkeleton() {
       <Bento as="ul">
         {TILES.map((key) => (
           <BentoCard as="li" key={key} span="stack">
-            <div className={TILE_HEADER}>
-              <Skeleton className={cn("h-lh w-1/2", TILE_TITLE_TEXT)} />
-              <Skeleton className={cn("h-lh w-36", PLAN_LINE)} />
+            <div className={TILE_TITLE_ROW}>
+              <div className={cn(TILE_HEADER, "flex-1")}>
+                <Skeleton className={cn("h-lh w-40 max-w-full", TILE_TITLE_TEXT)} />
+                <Skeleton className={cn("h-lh w-36", PLAN_LINE)} />
+              </div>
+              <Skeleton className={cn(SETS_COUNTER, "w-10")} />
             </div>
 
             <div className={GOAL_ROW_LAYOUT}>

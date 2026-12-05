@@ -262,6 +262,13 @@
       "weightAria": "Peso en kg",
       "submit": "Añadir serie"
     },
+    "counter": {
+      "aria": { "one": "{count} serie registrada", "other": "{count} series registradas" },
+      "ariaPlan": {
+        "one": "{count} serie registrada de {planned} planificadas",
+        "other": "{count} series registradas de {planned} planificadas"
+      }
+    },
     "plan": {
       "label": { "one": "Plan: {count} serie", "other": "Plan: {count} series" },
       "progress": "{logged} de {planned}",
