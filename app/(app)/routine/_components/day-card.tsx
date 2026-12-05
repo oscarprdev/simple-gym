@@ -60,8 +60,10 @@ export function DayCard({
                     sets: tn("units.set", totalPlannedSets(day.exercises)),
                   })}
                 </span>
-                <span className={`${DAY_POINTS_TEXT} ui-swap-out text-muted-foreground tabular-nums`}>
-                  {plannedPointsLine(day.exercises)}
+                <span className="ui-swap-out">
+                  <span className={`${DAY_POINTS_TEXT} text-muted-foreground tabular-nums`}>
+                    {plannedPointsLine(day.exercises)}
+                  </span>
                 </span>
               </>
             )}

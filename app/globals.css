@@ -235,18 +235,29 @@
 }
 
 /*
- * Day tile swap: the summary points line fades out while its tile opens (the
- * graph in the body enters via `group-open:animate-enter`). `display` is discrete
- * so it leaves the flow after the fade; without support it just hides.
+ * Day tile swap: the summary points line collapses its own height and fades while
+ * its tile opens, with the same duration/easing as the details-content height, so
+ * summary shrink and body growth move in lockstep (no jump). Closing reverses it.
+ * Documented layout exception (grid rows + margin), like <details> and the accordion
+ * panel; the -4px margin cancels the summary text column's gap-1 when collapsed.
+ * The graph in the body enters via `group-open:animate-enter`.
  */
 .ui-swap-out {
+  display: grid;
+  grid-template-rows: 1fr;
   transition:
-    opacity var(--motion-fast) var(--ease-out),
-    display var(--motion-fast) allow-discrete;
+    grid-template-rows var(--motion-enter) var(--ease-out),
+    margin-top var(--motion-enter) var(--ease-out),
+    opacity var(--motion-enter) var(--ease-out);
+}
+.ui-swap-out > * {
+  min-height: 0;
+  overflow: hidden;
 }
 details[open] .ui-swap-out {
+  grid-template-rows: 0fr;
+  margin-top: -0.25rem;
   opacity: 0;
-  display: none;
 }
 
 /*
