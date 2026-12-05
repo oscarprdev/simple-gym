@@ -77,3 +77,36 @@ describe("wheelItems", () => {
     expect(six.opacity).toBeGreaterThan(items.find((i) => i.value === 5)!.opacity - 1);
   });
 });
+
+describe("fractional steps", () => {
+  const kg = { stepPx: 20, min: 0, max: 500, step: 0.5 };
+
+  it("moves by the step per stepPx without float drift", () => {
+    expect(dragStepValue({ ...kg, startValue: 52, deltaY: -20 })).toBe(52.5);
+    expect(dragStepValue({ ...kg, startValue: 52, deltaY: -60 })).toBe(53.5);
+    expect(dragStepValue({ ...kg, startValue: 0.1, deltaY: -60, step: 0.1 })).toBe(0.4);
+    expect(dragStepValue({ ...kg, startValue: 102.5, deltaY: 20 })).toBe(102);
+  });
+  it("clamps to the range", () => {
+    expect(dragStepValue({ ...kg, startValue: 1, deltaY: 500 })).toBe(0);
+    expect(dragStepValue({ ...kg, startValue: 499.5, deltaY: -500 })).toBe(500);
+  });
+  it("keeps an off-grid start when there is no movement", () => {
+    expect(dragStepValue({ ...kg, startValue: 52.25, deltaY: 0 })).toBe(52.25);
+  });
+  it("position is continuous in value units", () => {
+    expect(dragPosition({ ...kg, startValue: 52, deltaY: -10 }).position).toBeCloseTo(52.25);
+    expect(dragPosition({ ...kg, startValue: 52, deltaY: -10 }).value).toBe(52.5);
+  });
+  it("wheel neighbours are value +-1 and +-2 steps", () => {
+    const items = wheelItems({ position: 52, min: 0, max: 500, stepPx: 20, step: 0.5, origin: 52 });
+    expect(items.map((i) => i.value)).toEqual([51, 51.5, 52, 52.5, 53]);
+    expect(items.map((i) => i.offsetY)).toEqual([-40, -20, 0, 20, 40]);
+  });
+  it("wheel follows an off-grid origin and skips out-of-range values", () => {
+    const items = wheelItems({ position: 0, min: 0, max: 500, stepPx: 20, step: 0.5, origin: 0 });
+    expect(items.map((i) => i.value)).toEqual([0, 0.5, 1]);
+    const off = wheelItems({ position: 52.25, min: 0, max: 500, stepPx: 20, step: 0.5, origin: 52.25 });
+    expect(off.map((i) => i.value)).toEqual([51.25, 51.75, 52.25, 52.75, 53.25]);
+  });
+});

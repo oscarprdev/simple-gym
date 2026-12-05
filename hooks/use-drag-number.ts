@@ -2,30 +2,38 @@
 
 import { useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
-import { dragPosition } from "@/lib/drag-step";
+import { cleanNumber, dragPosition } from "@/lib/drag-step";
 
-/** Pixels of finger travel per number; also the wheel's row height. */
+/** Default pixels of finger travel per step; also the wheel's row height. */
 export const WHEEL_STEP_PX = 28;
 
 type Options = {
   value: number;
   min: number;
   max: number;
+  /** Value increment per step (may be fractional). Default 1. */
+  step?: number;
+  /** Pixels of finger travel per step. Default `WHEEL_STEP_PX`. */
+  pxPerStep?: number;
   /** Called once per gesture (or key press) with the new value, only when it changed. */
   onCommit: (value: number) => void;
 };
 
 /** Pointer + keyboard handling for a vertical wheel-style drag number control. */
-export function useDragNumber({ value, min, max, onCommit }: Options) {
+export function useDragNumber({ value, min, max, step = 1, pxPerStep = WHEEL_STEP_PX, onCommit }: Options) {
   // Live fractional wheel position while the finger is down; null when idle.
-  const [live, setLive] = useState<{ position: number; value: number; moving: boolean } | null>(null);
+  const [live, setLive] = useState<{ origin: number; position: number; value: number; moving: boolean } | null>(null);
   const gesture = useRef<{ startY: number; startValue: number; last: number } | null>(null);
+  // Viewport centre of the pill at the last press: anchors the portalled wheel (kept after release so it can fade out).
+  const [anchor, setAnchor] = useState<{ x: number; y: number } | null>(null);
 
   function onPointerDown(event: PointerEvent<HTMLElement>) {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     event.currentTarget.setPointerCapture(event.pointerId);
+    const rect = event.currentTarget.getBoundingClientRect();
+    setAnchor({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
     gesture.current = { startY: event.clientY, startValue: value, last: value };
-    setLive({ position: value, value, moving: false });
+    setLive({ origin: value, position: value, value, moving: false });
   }
 
   function onPointerMove(event: PointerEvent<HTMLElement>) {
@@ -34,11 +42,12 @@ export function useDragNumber({ value, min, max, onCommit }: Options) {
     const next = dragPosition({
       startValue: g.startValue,
       deltaY: event.clientY - g.startY,
-      stepPx: WHEEL_STEP_PX,
+      stepPx: pxPerStep,
+      step,
       min,
       max,
     });
-    setLive({ position: next.position, value: next.value, moving: true });
+    setLive({ origin: g.startValue, position: next.position, value: next.value, moving: true });
     if (next.value === g.last) return;
     g.last = next.value;
     try {
@@ -56,20 +65,24 @@ export function useDragNumber({ value, min, max, onCommit }: Options) {
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
-    const delta =
+    const steps =
       event.key === "ArrowUp" || event.key === "ArrowRight" ? 1
       : event.key === "ArrowDown" || event.key === "ArrowLeft" ? -1
       : event.key === "PageUp" ? 5
       : event.key === "PageDown" ? -5
       : 0;
+    const delta = steps * step;
     if (!delta) return;
     event.preventDefault();
     if (event.repeat) return;
-    const next = Math.min(max, Math.max(min, value + delta));
+    const next = Math.min(max, Math.max(min, cleanNumber(value + delta)));
     if (next !== value) onCommit(next);
   }
 
   return {
+    /** Wheel origin: the value the current gesture started from (grid anchor). */
+    origin: live?.origin ?? value,
+    anchor,
     /** Selected number (nearest to the centre while dragging). */
     display: live?.value ?? value,
     /** Wheel centre: fractional while dragging, the committed value otherwise. */
