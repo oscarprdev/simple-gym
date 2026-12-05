@@ -1,0 +1,2 @@
+ALTER TABLE "routine_day_exercises" ADD COLUMN "sets" integer DEFAULT 3 NOT NULL;--> statement-breakpoint
+ALTER TABLE "routine_day_exercises" ADD CONSTRAINT "routine_day_exercises_sets_range" CHECK ("routine_day_exercises"."sets" between 1 and 20);

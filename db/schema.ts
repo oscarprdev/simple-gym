@@ -1,5 +1,6 @@
 import {
   boolean,
+  check,
   date,
   index,
   integer,
@@ -9,6 +10,7 @@ import {
   timestamp,
   unique,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import type { MuscleGroup } from "./exercises";
 
 export const user = pgTable("user", {
@@ -104,8 +106,13 @@ export const routineDayExercises = pgTable(
       .notNull()
       .references(() => exercises.id),
     position: integer("position").notNull(),
+    // Planned sets for this exercise in the day (1-20, default 3).
+    sets: integer("sets").notNull().default(3),
   },
-  (table) => [unique().on(table.dayId, table.exerciseId)],
+  (table) => [
+    unique().on(table.dayId, table.exerciseId),
+    check("routine_day_exercises_sets_range", sql`${table.sets} between 1 and 20`),
+  ],
 );
 
 export const workouts = pgTable(

@@ -57,6 +57,13 @@
       "when": 1796415451385,
       "tag": "0007_fantastic_masque",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796466839936,
+      "tag": "0008_equal_kingpin",
+      "breakpoints": true
     }
   ]
 }
