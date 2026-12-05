@@ -7,7 +7,15 @@ import { ROW_HOVER } from "@/components/ui/row-hover";
 import { staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import { TileLabel } from "./tile-label";
-import { RECORD_LIST, ROW_PRIMARY_TEXT, ROW_SECONDARY_TEXT, TILE_HEADER } from "./tile-layout";
+import {
+  RECORD_LIST,
+  RECORD_TEXT_STACK,
+  RECORD_VALUE_TEXT,
+  ROW_PRIMARY_TEXT,
+  ROW_SECONDARY_TEXT,
+  SPLIT_ROW,
+  TILE_HEADER,
+} from "./tile-layout";
 
 export function RecordsTile({ records }: { records: PersonalRecord[] }) {
   return (
@@ -26,15 +34,15 @@ export function RecordsTile({ records }: { records: PersonalRecord[] }) {
             <li
               key={`${record.exerciseId}-${record.date}`}
               style={staggerStyle(index)}
-              className={`animate-list-item flex items-baseline justify-between gap-3 ${ROW_HOVER}`}
+              className={`animate-list-item ${SPLIT_ROW} ${ROW_HOVER}`}
             >
-              <div className="flex min-w-0 flex-col">
+              <div className={RECORD_TEXT_STACK}>
                 <span className={`truncate ${ROW_PRIMARY_TEXT}`}>{record.name}</span>
                 <span className={`${ROW_SECONDARY_TEXT} text-muted-foreground`}>
                   {formatDayMonth(record.date)}
                 </span>
               </div>
-              <span className="shrink-0 text-base font-semibold tabular-nums">
+              <span className={`${RECORD_VALUE_TEXT} tabular-nums`}>
                 {t("dashboard.records.weight", { weight: formatDecimal(record.weight) })}
               </span>
             </li>

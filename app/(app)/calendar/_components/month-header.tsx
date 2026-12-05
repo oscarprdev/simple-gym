@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatMonthLabel } from "@/lib/calendar";
 import { cn } from "@/lib/utils";
-import { MONTH_NAV_SIZE, MONTH_TITLE_TEXT } from "./calendar-layout";
+import { MONTH_HEADER_ROW, MONTH_NAV_SIZE, MONTH_TITLE_TEXT } from "./calendar-layout";
 
 const NAV_CLASS =
   `flex ${MONTH_NAV_SIZE} items-center justify-center rounded-full text-foreground outline-none transition-[background-color,scale] duration-(--motion-press) hover:bg-field active:scale-95 focus-visible:ring-2 focus-visible:ring-ring`;
@@ -31,7 +31,7 @@ function MonthLink({
 
 export function MonthHeader({ month, prev, next }: Props) {
   return (
-    <div className="flex items-center justify-between">
+    <div className={MONTH_HEADER_ROW}>
       <MonthLink month={prev} label={t("calendar.prevMonth")}>
         <ChevronLeft aria-hidden="true" className="size-5" />
       </MonthLink>

@@ -9,12 +9,16 @@ import {
   GRID_LAYOUT,
   GRID_ROW,
   MONTH_CARD_GAP,
+  MONTH_HEADER_ROW,
   MONTH_NAV_SIZE,
   MONTH_TITLE_TEXT,
   WORKOUT_LABEL_PADDING,
+  WORKOUT_LIST,
   WORKOUT_META_TEXT,
   WORKOUT_NAME_TEXT,
   WORKOUT_ROW_LAYOUT,
+  WORKOUT_TEXT_STACK,
+  WORKOUT_TRAILING,
 } from "./calendar-layout";
 import { MonthLegend, WeekdayRow } from "./month-grid";
 
@@ -36,7 +40,7 @@ export function CalendarSkeleton() {
       <PageHeader title={t("calendar.title")} />
       <Bento>
         <BentoCard as="div" span="stack" size="compact" className={MONTH_CARD_GAP}>
-          <div className="flex items-center justify-between">
+          <div className={MONTH_HEADER_ROW}>
             <Skeleton className={cn(MONTH_NAV_SIZE, "rounded-full")} />
             <Skeleton className={cn("h-lh w-32", MONTH_TITLE_TEXT)} />
             <Skeleton className={cn(MONTH_NAV_SIZE, "rounded-full")} />
@@ -55,14 +59,14 @@ export function CalendarSkeleton() {
         </BentoCard>
         <BentoCard as="div" span="stack" size="compact">
           <BentoLabel className={WORKOUT_LABEL_PADDING}>{t("calendar.workouts")}</BentoLabel>
-          <div className="flex flex-col">
+          <div className={WORKOUT_LIST}>
             {ROWS.map((key) => (
               <div key={key} className={WORKOUT_ROW_LAYOUT}>
-                <div className="flex min-w-0 flex-col">
+                <div className={WORKOUT_TEXT_STACK}>
                   <Skeleton className={cn("h-lh w-32", WORKOUT_NAME_TEXT)} />
                   <Skeleton className={cn("h-lh w-24", WORKOUT_META_TEXT)} />
                 </div>
-                <span className="flex shrink-0 items-center gap-1">
+                <span className={WORKOUT_TRAILING}>
                   <Skeleton className={cn("h-lh w-12", WORKOUT_META_TEXT)} />
                   <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
                 </span>

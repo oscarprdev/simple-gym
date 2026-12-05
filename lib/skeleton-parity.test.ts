@@ -37,6 +37,12 @@ const SETS = [
     skeletons: [`${app}/_components/home-skeleton.tsx`],
   },
   {
+    name: "home header",
+    layout: `${app}/_components/home-header-layout.ts`,
+    real: [`${app}/_components/home-header.tsx`],
+    skeletons: [`${app}/_components/home-skeleton.tsx`],
+  },
+  {
     name: "dashboard tiles",
     layout: `${app}/_dashboard/_components/tile-layout.ts`,
     real: [

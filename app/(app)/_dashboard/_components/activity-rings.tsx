@@ -9,6 +9,7 @@ import {
   LEGEND_ROW,
   LEGEND_VALUE_TEXT,
   RING_BOX,
+  RING_ROW,
 } from "./tile-layout";
 
 type Rings = DashboardData["rings"];
@@ -50,7 +51,7 @@ export function ActivityRings({ rings }: { rings: Rings }) {
   return (
     <BentoCard as="section" aria-labelledby="rings-label">
       <TileLabel id="rings-label">{t("dashboard.rings.label")}</TileLabel>
-      <div className="flex items-center gap-5">
+      <div className={RING_ROW}>
         <svg
           role="img"
           aria-label={describeRings(rings)}

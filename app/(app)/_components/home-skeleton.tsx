@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { t } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 import { DashboardTilesSkeleton } from "../_dashboard/_components/dashboard-skeleton";
-import { USER_BUBBLE } from "./home-header-layout";
+import { HOME_HEADER, USER_BUBBLE } from "./home-header-layout";
 import { SignOutButton } from "./sign-out-button";
 import { START_FORM_LAYOUT } from "./today-card-layout";
 
@@ -33,7 +33,7 @@ export function HomeSkeleton() {
   return (
     <Page role="status" aria-busy="true">
       <span className="sr-only">{t("common.loading")}</span>
-      <header className="flex items-center justify-between gap-4">
+      <header className={HOME_HEADER}>
         <Skeleton className={USER_BUBBLE} />
         <SignOutButton />
       </header>

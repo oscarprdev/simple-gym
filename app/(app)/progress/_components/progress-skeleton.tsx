@@ -6,8 +6,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import {
   CHART_ASPECT,
+  CHART_HEADING_STACK,
   CHART_TITLE_TEXT,
   CHIP_SCROLL_ROW,
+  FILTER_CARD_GAP,
   FILTER_GROUP,
   RANGE_CHIP,
   RANGE_ROW,
@@ -45,7 +47,7 @@ export function ProgressSkeleton() {
       <span className="sr-only">{t("common.loading")}</span>
       <PageHeader title={t("progress.title")} />
       <Bento>
-        <BentoCard as="div" size="compact" className="gap-4">
+        <BentoCard as="div" size="compact" className={FILTER_CARD_GAP}>
           {(["muscleGroup", "exercise"] as const).map((key) => (
             <div key={key} className={FILTER_GROUP}>
               <BentoLabel>{t(`progress.filters.${key}`)}</BentoLabel>
@@ -69,7 +71,7 @@ export function ProgressSkeleton() {
         <StatSkeleton label={t("progress.stats.latest")} span="half" />
         <StatSkeleton label={t("progress.stats.change")} />
         <BentoCard as="div" size="compact">
-          <div className="flex flex-col gap-1">
+          <div className={CHART_HEADING_STACK}>
             <Skeleton className={cn("h-lh w-2/3", CHART_TITLE_TEXT)} />
             <Skeleton className={cn("h-lh w-1/2", STAT_CAPTION_TEXT)} />
           </div>

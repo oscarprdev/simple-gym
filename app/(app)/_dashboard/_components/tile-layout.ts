@@ -42,3 +42,15 @@ export const GOAL_LIST = "flex flex-col gap-4";
 export const GOAL_ITEM = "flex flex-col gap-2";
 export const ROW_PRIMARY_TEXT = "text-base font-medium";
 export const ROW_SECONDARY_TEXT = "text-sm";
+
+/** Row with a tile title on the left and a note on the right (weekly sets, muscles, record and goal rows). */
+export const SPLIT_ROW = "flex items-baseline justify-between gap-3";
+/** Small note next to a tile title ("this week"). */
+export const HEADER_NOTE_TEXT = "text-sm";
+/** Activity rings tile: ring on the left, legend on the right. */
+export const RING_ROW = "flex items-center gap-5";
+/** Record row: name over date on the left, weight on the right. */
+export const RECORD_TEXT_STACK = "flex min-w-0 flex-col";
+export const RECORD_VALUE_TEXT = "shrink-0 text-base font-semibold";
+/** Goal row target ("3 x 80 kg") next to the exercise name. */
+export const GOAL_TARGET_TEXT = "shrink-0 text-sm";

@@ -10,6 +10,7 @@ import { t } from "@/lib/texts";
 import type { DashboardData } from "../_queries";
 import { TileLabel } from "./tile-label";
 import {
+  HEADER_NOTE_TEXT,
   MUSCLE_BAR_TRACK,
   MUSCLE_DELTA_TEXT,
   MUSCLE_HINT_TEXT,
@@ -17,6 +18,7 @@ import {
   MUSCLE_LIST,
   MUSCLE_ROW,
   MUSCLE_VALUE_TEXT,
+  SPLIT_ROW,
 } from "./tile-layout";
 
 const MIN_BAR_FRACTION = 0.04;
@@ -31,9 +33,9 @@ export function MuscleSetsTile({ muscles }: { muscles: DashboardData["muscles"] 
 
   return (
     <BentoCard as="section" aria-labelledby="muscles-label" size="compact">
-      <div className="flex items-baseline justify-between gap-3">
+      <div className={SPLIT_ROW}>
         <TileLabel id="muscles-label">{t("dashboard.muscles.label")}</TileLabel>
-        <p className="text-sm text-muted-foreground">{t("dashboard.muscles.thisWeek")}</p>
+        <p className={`${HEADER_NOTE_TEXT} text-muted-foreground`}>{t("dashboard.muscles.thisWeek")}</p>
       </div>
 
       {max === 0 ? (

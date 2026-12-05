@@ -24,3 +24,11 @@ export const WORKOUT_LABEL_PADDING = "px-2 pt-2";
 export const WORKOUT_ROW_LAYOUT = "flex min-h-14 items-center justify-between gap-3 px-2 py-2";
 export const WORKOUT_NAME_TEXT = "text-base font-semibold";
 export const WORKOUT_META_TEXT = "text-sm";
+
+/** Month header row: prev, title, next. */
+export const MONTH_HEADER_ROW = "flex items-center justify-between";
+/** Workout row: name over date on the left, trailing set count and chevron on the right. */
+export const WORKOUT_TEXT_STACK = "flex min-w-0 flex-col";
+export const WORKOUT_TRAILING = "flex shrink-0 items-center gap-1";
+/** Stack of workout rows. */
+export const WORKOUT_LIST = "flex flex-col";

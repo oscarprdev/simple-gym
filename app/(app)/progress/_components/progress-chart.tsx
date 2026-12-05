@@ -9,7 +9,7 @@ import {
   type ProgressRange,
   type SeriesPoint,
 } from "@/lib/progress";
-import { CHART_ASPECT, CHART_TITLE_TEXT, STAT_CAPTION_TEXT } from "./progress-layout";
+import { CHART_ASPECT, CHART_HEADING_STACK, CHART_TITLE_TEXT, STAT_CAPTION_TEXT } from "./progress-layout";
 
 // The 320-wide viewBox renders at ~296px on a 360px phone (x0.93), so 12 units ~ 11px: never smaller.
 const BOX = { width: 320, height: 200, padding: { top: 28, right: 12, bottom: 24, left: 40 } };
@@ -44,7 +44,7 @@ export function ProgressChart({
 
   return (
     <BentoCard as="section" aria-labelledby="chart-title" size="compact">
-      <div className="flex flex-col gap-1">
+      <div className={CHART_HEADING_STACK}>
         <h2 id="chart-title" className={CHART_TITLE_TEXT}>
           {exerciseName}
         </h2>

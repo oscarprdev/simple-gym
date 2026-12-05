@@ -12,6 +12,8 @@ import {
   CHART_GRID,
   GOAL_ITEM,
   GOAL_LIST,
+  GOAL_TARGET_TEXT,
+  HEADER_NOTE_TEXT,
   LEGEND_CAPTION,
   LEGEND_LIST,
   LEGEND_ROW,
@@ -24,9 +26,13 @@ import {
   MUSCLE_ROW,
   MUSCLE_VALUE_TEXT,
   RECORD_LIST,
+  RECORD_TEXT_STACK,
+  RECORD_VALUE_TEXT,
   RING_BOX,
+  RING_ROW,
   ROW_PRIMARY_TEXT,
   ROW_SECONDARY_TEXT,
+  SPLIT_ROW,
   STAT_VALUE_TEXT,
   TILE_BODY,
   TILE_DETAIL_TEXT,
@@ -59,7 +65,7 @@ export function DashboardTilesSkeleton() {
       <Bento>
         <BentoCard as="div">
           <TileLabel>{t("dashboard.rings.label")}</TileLabel>
-          <div className="flex items-center gap-5">
+          <div className={RING_ROW}>
             <Skeleton className={cn(RING_BOX, "rounded-full")} />
             <div className={LEGEND_LIST}>
               {[0, 1, 2].map((key) => (
@@ -96,9 +102,9 @@ export function DashboardTilesSkeleton() {
         </BentoCard>
 
         <BentoCard as="div" size="compact">
-          <div className="flex items-baseline justify-between gap-3">
+          <div className={SPLIT_ROW}>
             <TileLabel>{t("dashboard.weeklySets.label")}</TileLabel>
-            <Skeleton className="h-lh w-24 text-sm" />
+            <Skeleton className={cn("h-lh w-24", HEADER_NOTE_TEXT)} />
           </div>
           <div aria-hidden className={CHART_GRID}>
             {CHART_BAR_HEIGHTS.map((height, index) => (
@@ -113,9 +119,11 @@ export function DashboardTilesSkeleton() {
         </BentoCard>
 
         <BentoCard as="div" size="compact">
-          <div className="flex items-baseline justify-between gap-3">
+          <div className={SPLIT_ROW}>
             <TileLabel>{t("dashboard.muscles.label")}</TileLabel>
-            <Skeleton className="h-lh w-16 text-sm" />
+            <p className={cn(HEADER_NOTE_TEXT, "text-muted-foreground")}>
+              {t("dashboard.muscles.thisWeek")}
+            </p>
           </div>
           <div aria-hidden className={MUSCLE_LIST}>
             {MUSCLE_ROWS.map((key) => (
@@ -127,7 +135,10 @@ export function DashboardTilesSkeleton() {
               </div>
             ))}
           </div>
-          <Skeleton className={cn("h-lh w-3/4", MUSCLE_HINT_TEXT)} />
+          {/* Static text, real copy: it wraps to several lines, so a one-line block would be too short. */}
+          <p className={cn(MUSCLE_HINT_TEXT, "text-pretty text-muted-foreground")}>
+            {t("dashboard.muscles.hint")}
+          </p>
         </BentoCard>
 
         <BentoCard as="div" span="stack" size="compact">
@@ -137,12 +148,12 @@ export function DashboardTilesSkeleton() {
           </div>
           <div className={RECORD_LIST}>
             {RECORD_ROWS.map((key) => (
-              <div key={key} className="flex items-baseline justify-between gap-3">
-                <div className="flex min-w-0 flex-col">
+              <div key={key} className={SPLIT_ROW}>
+                <div className={RECORD_TEXT_STACK}>
                   <Skeleton className={cn("h-lh w-32", ROW_PRIMARY_TEXT)} />
                   <Skeleton className={cn("h-lh w-16", ROW_SECONDARY_TEXT)} />
                 </div>
-                <Skeleton className="h-lh w-14 shrink-0 text-base" />
+                <Skeleton className={cn("h-lh w-14", RECORD_VALUE_TEXT)} />
               </div>
             ))}
           </div>
@@ -156,9 +167,9 @@ export function DashboardTilesSkeleton() {
           <div className={GOAL_LIST}>
             {GOAL_ROWS.map((key) => (
               <div key={key} className={GOAL_ITEM}>
-                <div className="flex items-baseline justify-between gap-3">
+                <div className={SPLIT_ROW}>
                   <Skeleton className={cn("h-lh w-32", ROW_PRIMARY_TEXT)} />
-                  <Skeleton className={cn("h-lh w-20 shrink-0", ROW_SECONDARY_TEXT)} />
+                  <Skeleton className={cn("h-lh w-20", GOAL_TARGET_TEXT)} />
                 </div>
                 <Skeleton className={PROGRESS_TRACK} />
                 <Skeleton className={cn("h-lh w-40", ROW_SECONDARY_TEXT)} />

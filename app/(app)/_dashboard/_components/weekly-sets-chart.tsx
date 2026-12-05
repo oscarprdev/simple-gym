@@ -3,7 +3,14 @@ import { formatDayMonth } from "@/lib/date";
 import type { WeekBucket } from "@/lib/stats";
 import { t, tn } from "@/lib/texts";
 import { TileLabel } from "./tile-label";
-import { CHART_AXIS_TEXT, CHART_BAR_AREA, CHART_COLUMN, CHART_GRID } from "./tile-layout";
+import {
+  CHART_AXIS_TEXT,
+  CHART_BAR_AREA,
+  CHART_COLUMN,
+  CHART_GRID,
+  HEADER_NOTE_TEXT,
+  SPLIT_ROW,
+} from "./tile-layout";
 
 const MIN_BAR_PERCENT = 3;
 
@@ -13,9 +20,9 @@ export function WeeklySetsChart({ weeks }: { weeks: WeekBucket[] }) {
 
   return (
     <BentoCard as="section" aria-labelledby="chart-label" size="compact">
-      <div className="flex items-baseline justify-between gap-3">
+      <div className={SPLIT_ROW}>
         <TileLabel id="chart-label">{t("dashboard.weeklySets.label")}</TileLabel>
-        <p className="text-sm text-muted-foreground tabular-nums">
+        <p className={`${HEADER_NOTE_TEXT} text-muted-foreground tabular-nums`}>
           {tn("dashboard.weeklySets.thisWeek", current?.sets ?? 0)}
         </p>
       </div>

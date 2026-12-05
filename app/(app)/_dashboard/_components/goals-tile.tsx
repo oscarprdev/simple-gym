@@ -7,7 +7,15 @@ import { staggerStyle } from "@/lib/stagger";
 import { t } from "@/lib/texts";
 import type { DashboardGoal } from "../_queries";
 import { TileLabel } from "./tile-label";
-import { GOAL_ITEM, GOAL_LIST, ROW_PRIMARY_TEXT, ROW_SECONDARY_TEXT, TILE_HEADER } from "./tile-layout";
+import {
+  GOAL_ITEM,
+  GOAL_LIST,
+  GOAL_TARGET_TEXT,
+  ROW_PRIMARY_TEXT,
+  ROW_SECONDARY_TEXT,
+  SPLIT_ROW,
+  TILE_HEADER,
+} from "./tile-layout";
 
 export function GoalsTile({
   goals,
@@ -35,9 +43,9 @@ export function GoalsTile({
               style={staggerStyle(index)}
               className={`animate-list-item ${GOAL_ITEM} ${ROW_HOVER}`}
             >
-              <div className="flex items-baseline justify-between gap-3">
+              <div className={SPLIT_ROW}>
                 <span className={`truncate ${ROW_PRIMARY_TEXT}`}>{goal.name}</span>
-                <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
+                <span className={`${GOAL_TARGET_TEXT} text-muted-foreground tabular-nums`}>
                   {t("dashboard.goals.target", { reps: goal.reps, weight: formatDecimal(goal.weight) })}
                 </span>
               </div>

@@ -12,7 +12,7 @@ import {
 } from "@/lib/progress";
 import { staggerStyle } from "@/lib/stagger";
 import { cn } from "@/lib/utils";
-import { CHIP_SCROLL_ROW, FILTER_GROUP, RANGE_CHIP, RANGE_ROW } from "./progress-layout";
+import { CHIP_SCROLL_ROW, FILTER_CARD_GAP, FILTER_GROUP, RANGE_CHIP, RANGE_ROW } from "./progress-layout";
 
 /** Spanish muscle group labels (data). */
 const GROUP_LABELS = Object.fromEntries(
@@ -34,7 +34,7 @@ export function ProgressFilters({
   const exercises = group ? exercisesOfGroup(options, group) : [];
 
   return (
-    <BentoCard as="section" aria-label={t("progress.filters.label")} size="compact" className="gap-4">
+    <BentoCard as="section" aria-label={t("progress.filters.label")} size="compact" className={FILTER_CARD_GAP}>
       <div className={FILTER_GROUP}>
         <BentoLabel id="group-label">{t("progress.filters.muscleGroup")}</BentoLabel>
         <div role="group" aria-labelledby="group-label" className={CHIP_SCROLL_ROW}>

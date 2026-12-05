@@ -21,3 +21,7 @@ export const STAT_CAPTION_TEXT = "text-sm text-muted-foreground";
 /** Chart tile heading and the chart box (viewBox 320x200 = 8:5). */
 export const CHART_TITLE_TEXT = "text-xl font-semibold text-balance";
 export const CHART_ASPECT = "aspect-[8/5] w-full";
+
+/** Filters tile and chart tile inner gaps. */
+export const FILTER_CARD_GAP = "gap-4";
+export const CHART_HEADING_STACK = "flex flex-col gap-1";
