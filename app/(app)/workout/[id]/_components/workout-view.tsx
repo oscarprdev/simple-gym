@@ -31,6 +31,7 @@ export function WorkoutView({
         date={workout.date}
         done={completed.length}
         total={total}
+        allDone={total > 0 && pending.length === 0}
       />
       <CompletedStrip workoutId={workout.id} exercises={completed} />
       <MuscleSetsSummary exercises={workout.exercises} />

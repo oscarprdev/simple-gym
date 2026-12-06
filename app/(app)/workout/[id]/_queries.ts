@@ -10,7 +10,7 @@ import {
   workouts,
 } from "@/db/schema";
 import type { Goal, LiftStats, PastSession, WorkoutDetail } from "./_types";
-import { getLastSetAt, mergeWorkoutExercises } from "./_utils";
+import { mergeWorkoutExercises } from "./_utils";
 
 const HISTORY_SESSIONS = 3;
 
@@ -197,7 +197,6 @@ export async function getWorkoutDetail(
         muscleGroup: exercises.muscleGroup,
         reps: workoutSets.reps,
         weight: workoutSets.weight,
-        createdAt: workoutSets.createdAt,
       })
       .from(workoutSets)
       .innerJoin(exercises, eq(exercises.id, workoutSets.exerciseId))
@@ -235,7 +234,6 @@ export async function getWorkoutDetail(
     id: workout.id,
     dayName: workout.dayName,
     date: workout.date,
-    lastSetAt: getLastSetAt(sets.map((set) => set.createdAt.getTime())),
     presentExerciseIds: base.map((exercise) => exercise.exerciseId),
     exercises: base.map(({ exerciseId, name, muscleGroup, added }) => ({
       exerciseId,

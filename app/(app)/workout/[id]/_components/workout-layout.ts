@@ -10,10 +10,14 @@
  */
 export const WORKOUT_PAGE_PADDING = "pt-8 md:pt-12";
 
-/** Sticky header: safe-area top, bleeds to the page edges, 126px + inset. */
+/** Sticky header: safe-area top, bleeds to the page edges, 126px + inset (the stopwatch slot is always reserved). */
 export const WORKOUT_HEADER_LAYOUT =
   "sticky top-0 z-20 -mx-4 -mt-2 flex flex-col gap-3 bg-background px-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-3 md:-mx-6 md:px-6";
 export const HEADER_ROW = "flex items-start justify-between gap-3";
+/** Top right: stopwatch slot (fixed width, never reflows the title) next to the menu. */
+export const HEADER_ACTIONS = "flex shrink-0 items-center gap-2";
+export const STOPWATCH_SLOT =
+  "min-w-[5ch] text-right text-xl font-semibold whitespace-nowrap tabular-nums";
 export const HEADER_TEXT = "flex min-w-0 flex-col gap-1";
 export const HEADER_DATE_TEXT = "flex items-center gap-2 text-sm";
 export const HEADER_STATUS_TEXT = "text-sm font-medium";

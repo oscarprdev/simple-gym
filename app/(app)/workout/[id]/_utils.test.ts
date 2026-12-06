@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import type { LiftStats, LoggedSet, WorkoutExercise } from "./_types";
 import {
   formatSet,
-  getLastSetAt,
   getGoalProgress,
   getPlanProgress,
   suggestSet,
@@ -283,14 +282,5 @@ describe("mergeWorkoutExercises", () => {
 
   it("works with no template (the day was deleted)", () => {
     expect(mergeWorkoutExercises({ template: [], added: [entry("B")], extra: [] })).toHaveLength(1);
-  });
-});
-
-describe("getLastSetAt", () => {
-  it("returns null without sets", () => {
-    expect(getLastSetAt([])).toBeNull();
-  });
-  it("returns the most recent timestamp whatever the order", () => {
-    expect(getLastSetAt([1000, 5000, 3000])).toBe(5000);
   });
 });

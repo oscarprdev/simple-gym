@@ -143,8 +143,3 @@ export function getPlanProgress(
     logged: loggedSets,
   };
 }
-
-/** Most recent logged-set timestamp (epoch ms); null when there are no sets. */
-export function getLastSetAt(timestamps: number[]): number | null {
-  return timestamps.length > 0 ? Math.max(...timestamps) : null;
-}

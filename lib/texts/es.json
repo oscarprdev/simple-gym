@@ -242,8 +242,7 @@
   "workout": {
     "header": {
       "completed": "Completados {done}/{total}",
-      "rest": "Descanso {time}",
-      "restPlaceholder": "--:--"
+      "stopwatch": "Tiempo desde la última serie"
     },
     "emptyDay": "Este día no tiene ejercicios. Añádelos en tu rutina.",
     "completedLabel": "Completados",

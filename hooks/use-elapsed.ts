@@ -36,6 +36,14 @@ function onVisibility() {
   }
 }
 
+/** Re-aligns the tick with "now" so a stopwatch started between ticks counts whole seconds from its start. */
+export function syncElapsedClock() {
+  if (listeners.size === 0) return;
+  stop();
+  emit();
+  start();
+}
+
 function subscribe(listener: () => void) {
   if (listeners.size === 0) {
     document.addEventListener("visibilitychange", onVisibility);

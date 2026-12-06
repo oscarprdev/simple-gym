@@ -13,6 +13,7 @@ import {
   ACTIONS_STACK,
   EMPTY_LINE_TEXT,
   GOAL_ROW_LAYOUT,
+  HEADER_ACTIONS,
   HEADER_DATE_TEXT,
   HEADER_ROW,
   HEADER_STATUS_TEXT,
@@ -23,6 +24,7 @@ import {
   HISTORY_SESSION,
   HISTORY_SETS_TEXT,
   SET_ADD_BUTTON,
+  STOPWATCH_SLOT,
   SET_FIELD,
   SET_FIELD_LABEL_TEXT,
   SET_FIELDS_ROW,
@@ -69,7 +71,10 @@ export function WorkoutSkeleton() {
             </div>
             <Skeleton className="h-lh w-48 text-3xl" />
           </div>
-          <Skeleton className={cn(BUTTON_ICON_SIZE, "rounded-full")} />
+          <div className={HEADER_ACTIONS}>
+            <span className={STOPWATCH_SLOT} aria-hidden />
+            <Skeleton className={cn(BUTTON_ICON_SIZE, "rounded-full")} />
+          </div>
         </div>
         <Skeleton className={cn("h-lh w-28", HEADER_STATUS_TEXT)} />
       </div>

@@ -3,9 +3,8 @@
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FormError } from "@/components/ui/form-error";
-import { useActionForm } from "@/hooks/use-action-form";
 import { t } from "@/lib/texts";
-import { completeExercise } from "../actions";
+import { useCompleteExerciseForm } from "../_hooks/use-complete-exercise-form";
 import { ACTION_BUTTON_HEIGHT } from "./workout-layout";
 
 export function CompleteExerciseButton({
@@ -18,7 +17,7 @@ export function CompleteExerciseButton({
   /** True while the exercise has no logged sets. */
   disabled: boolean;
 }) {
-  const { error, formAction, pending } = useActionForm(completeExercise);
+  const { error, formAction, pending } = useCompleteExerciseForm();
 
   return (
     <form action={formAction} className="flex flex-col gap-2">

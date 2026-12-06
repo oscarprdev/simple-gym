@@ -47,6 +47,4 @@ export type WorkoutDetail = {
   exercises: WorkoutExercise[];
   /** Every exercise already in this workout (template, added, logged): the picker offers none of them. */
   presentExerciseIds: string[];
-  /** Time (epoch ms) of the most recent set in this workout; null when none. Drives the rest timer. */
-  lastSetAt: number | null;
 };
