@@ -158,7 +158,7 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 Update this list when a slice ships.
 
 - [x] Auth (username + password from env)
-- [x] Exercise catalog (120 ES exercises)
+- [x] Exercise catalog (210 ES exercises)
 - [x] Routine builder (days, exercises per day, drag-and-drop exercise order)
 - [x] Workout logging with previous sessions per exercise
 - [x] Calendar of trained days (`/calendar?month=YYYY-MM`)
