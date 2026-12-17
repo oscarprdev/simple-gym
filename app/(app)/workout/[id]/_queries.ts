@@ -233,6 +233,7 @@ export async function getWorkoutDetail(
   return {
     id: workout.id,
     dayName: workout.dayName,
+    fromRoutine: workout.dayId !== null,
     date: workout.date,
     presentExerciseIds: base.map((exercise) => exercise.exerciseId),
     exercises: base.map(({ exerciseId, name, muscleGroup, added }) => ({

@@ -7,7 +7,9 @@ import { t, tn } from "@/lib/texts";
 import type { HomeCardData } from "../_queries";
 import { getDefaultDayId, getTodayCardState } from "../_utils";
 import { ChangeWorkout } from "./change-workout";
+import { FreeWorkoutForm } from "./free-workout-form";
 import { StartDayForm } from "./start-day-form";
+import { START_FORM_LAYOUT } from "./today-card-layout";
 
 /** The single "today" session card: start, continue or review, depending on today's workouts. */
 export function TodayCard({ data }: { data: HomeCardData }) {
@@ -24,9 +26,12 @@ export function TodayCard({ data }: { data: HomeCardData }) {
             {t("home.noDays")}
           </p>
         </div>
-        <Link href="/routine" className={buttonVariants()}>
-          {t("home.planRoutine")}
-        </Link>
+        <div className={START_FORM_LAYOUT}>
+          <Link href="/routine" className={buttonVariants()}>
+            {t("home.planRoutine")}
+          </Link>
+          <FreeWorkoutForm />
+        </div>
       </BentoCard>
     );
   }
@@ -40,7 +45,10 @@ export function TodayCard({ data }: { data: HomeCardData }) {
     return (
       <BentoCard as="section" aria-labelledby="today-heading">
         <BentoLabel id="today-heading">{t("home.today")}</BentoLabel>
-        <StartDayForm days={days} defaultDayId={defaultDayId} />
+        <div className={START_FORM_LAYOUT}>
+          <StartDayForm days={days} defaultDayId={defaultDayId} />
+          <FreeWorkoutForm />
+        </div>
       </BentoCard>
     );
   }
@@ -113,18 +121,19 @@ export function TodayCard({ data }: { data: HomeCardData }) {
         {t("home.viewWorkout")}
         <ArrowRight aria-hidden />
       </Link>
-      {defaultDayId ? (
-        <div className="flex flex-col gap-3">
-          <p className="text-sm font-medium text-muted-foreground">
-            {t("home.trainAnotherDay")}
-          </p>
+      <div className="flex flex-col gap-3">
+        <p className="text-sm font-medium text-muted-foreground">
+          {t("home.trainAgain")}
+        </p>
+        {defaultDayId ? (
           <StartDayForm
             days={options}
             defaultDayId={defaultDayId}
             variant="secondary"
           />
-        </div>
-      ) : null}
+        ) : null}
+        <FreeWorkoutForm />
+      </div>
     </BentoCard>
   );
 }

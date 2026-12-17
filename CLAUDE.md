@@ -106,6 +106,7 @@ Next.js 16 (App Router, `cacheComponents` on), React 19, Better Auth (username +
 
 - `getHomeCard` (`_queries.ts`) = routine days + template counts + `getTodayWorkouts` (ONE query, correlated counts: template exercises, completed exercises, sets) + last workout's day. State is decided by pure `getTodayCardState` in `app/(app)/_utils.ts` (tested): active = latest of today not completed, else the latest one. Completed = completed exercises >= template exercises and > 0 (a deleted day has 0 template exercises, so completions > 0 counts and it cannot be switched).
 - States: none (day select + Start workout; default = day after the most recent workout in routine order, wrapping; first day without history; no days = link to /routine), in progress (`n/total exercises done`, Continue workout, `Change workout` select), completed (sets and exercises done, View workout, select to train another day with no warning).
+- Free workout: `FreeWorkoutForm` (secondary "Crear entrenamiento libre" button) sits in the none, no-days and completed states (not in progress, which already has Continue/Change). `startFreeWorkout` (`actions.ts`) inserts a workout with `dayId` null and `dayName` = `home.freeWorkout.name` (the `(day_id, date)` unique does not apply to nulls), then the user adds exercises with the existing picker; while today has an unfinished workout it redirects there instead, so double submits never duplicate. `WorkoutDetail.fromRoutine` picks the empty text (`workout.emptyDay` vs `workout.emptyFree`).
 - Switch rule: `switchWorkout` discards the active workout ONLY while it is not fully completed (the dialog states the sets that will be lost). Order matters (no transactions): create or reuse the new day's workout first, then delete the old one; refuses same day or an already completed workout.
 - `components/ui/select.tsx` wraps base-ui Select (field surface, `.ui-popover`, hidden input via `name`). `StartDayForm` stays uncontrolled; `ChangeWorkout` holds one justified `useState` to hand the picked day to the dialog.
 
@@ -168,6 +169,7 @@ Update this list when a slice ships.
 - [x] Home: single today card with day selector and guarded switch; header shows only the user initial in a bubble
 - [x] Routine picker: group filter chips, accordions per muscle group, search by name or group (`lib/exercise-search.ts`)
 - [x] Progress chart (`/progress`: max weight per day for one exercise)
+- [x] Free workout from Home (blank workout with no routine day, exercises added with the picker)
 
 ## Progress
 

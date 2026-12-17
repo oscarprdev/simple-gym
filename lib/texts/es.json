@@ -70,7 +70,11 @@
     "continueWorkout": "Continuar entrenamiento",
     "viewWorkout": "Ver entrenamiento",
     "changeWorkout": "Cambiar entrenamiento",
-    "trainAnotherDay": "Entrenar otro día",
+    "trainAgain": "Entrenar otra vez",
+    "freeWorkout": {
+      "name": "Entrenamiento libre",
+      "start": "Crear entrenamiento libre"
+    },
     "completed": "Completado",
     "exercisesDone": {
       "one": "{completed}/{count} ejercicio hecho",
@@ -245,6 +249,7 @@
       "stopwatch": "Tiempo desde la última serie"
     },
     "emptyDay": "Este día no tiene ejercicios. Añádelos en tu rutina.",
+    "emptyFree": "Aún no hay ejercicios. Añade los que vayas a hacer.",
     "completedLabel": "Completados",
     "added": { "badge": "Añadido" },
     "addExercise": {

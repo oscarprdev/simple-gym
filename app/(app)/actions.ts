@@ -72,6 +72,36 @@ export async function startWorkout(
 }
 
 /**
+ * Creates a blank workout with no routine day (exercises are added on the page
+ * with the picker) and redirects to it. While today already has an unfinished
+ * workout it redirects there instead, so a double submit never creates two.
+ * Only returns when something went wrong.
+ */
+export async function startFreeWorkout(): Promise<ActionState> {
+  await requireSession();
+
+  const today = todayInAppTimezone();
+  let workoutId = "";
+  const result = await run(async () => {
+    const state = getTodayCardState(await getTodayWorkouts(today));
+    if (state.kind === "in-progress") {
+      workoutId = state.workout.id;
+      return;
+    }
+    // dayId null: the (day_id, date) unique constraint does not apply.
+    const [inserted] = await db
+      .insert(workouts)
+      .values({ dayId: null, dayName: t("home.freeWorkout.name"), date: today })
+      .returning({ id: workouts.id });
+    workoutId = inserted.id;
+  });
+  if (result.error) return result;
+
+  revalidatePath("/");
+  redirect(`/workout/${workoutId}`);
+}
+
+/**
  * Switches today's session to another day. neon-http has no transactions, so
  * order matters: first create (or reuse) the new workout, and only then delete
  * the abandoned incomplete one; a failure in between leaves two workouts,

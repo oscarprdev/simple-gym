@@ -39,7 +39,7 @@ export function WorkoutView({
         <Bento>
           <BentoCard as="section" size="compact">
             <p className="text-sm text-pretty text-muted-foreground">
-              {t("workout.emptyDay")}
+              {workout.fromRoutine ? t("workout.emptyDay") : t("workout.emptyFree")}
             </p>
           </BentoCard>
         </Bento>
