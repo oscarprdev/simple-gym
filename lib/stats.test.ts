@@ -1,12 +1,17 @@
 import { describe, expect, it } from "vitest";
 import {
   addDays,
+  averageWeeklySets,
   bucketWeeks,
-  compareTotals,
+  buildWeekDays,
+  compareWeekPace,
+  countRecordExercises,
+  monthTotals,
   pickRecentRecords,
   rankGoals,
   ratio,
   trainingStreaks,
+  toStrengthTrend,
   weekStart,
   weekStarts,
 } from "./stats";
@@ -188,40 +193,6 @@ describe("ratio", () => {
   });
 });
 
-describe("compareTotals", () => {
-  it("compares against last week", () => {
-    expect(compareTotals(750, 1000)).toEqual({
-      fraction: 0.75,
-      percent: 75,
-      deltaPercent: -25,
-    });
-  });
-
-  it("caps the fill at 100% but keeps real percentages", () => {
-    expect(compareTotals(1500, 1000)).toEqual({
-      fraction: 1,
-      percent: 150,
-      deltaPercent: 50,
-    });
-  });
-
-  it("has no baseline when last week was empty", () => {
-    expect(compareTotals(500, 0)).toEqual({
-      fraction: 1,
-      percent: null,
-      deltaPercent: null,
-    });
-  });
-
-  it("is empty when both weeks are empty", () => {
-    expect(compareTotals(0, 0)).toEqual({ fraction: 0, percent: null, deltaPercent: null });
-  });
-
-  it("is 0% when no sets were logged yet this week", () => {
-    expect(compareTotals(0, 1000)).toEqual({ fraction: 0, percent: 0, deltaPercent: -100 });
-  });
-});
-
 describe("rankGoals", () => {
   const goal = (name: string, fraction: number, reached = false) => ({
     name,
@@ -249,23 +220,24 @@ describe("rankGoals", () => {
 });
 
 describe("pickRecentRecords", () => {
-  const record = (exerciseId: string, date: string, weight: number) => ({
+  const record = (exerciseId: string, date: string, weight: number, previous = 50) => ({
     exerciseId,
     name: exerciseId.toUpperCase(),
     date,
     weight,
+    previous,
   });
 
-  it("keeps the best weight per exercise and date", () => {
+  it("keeps the best weight per exercise and date, with the gain over the day's start", () => {
     const picked = pickRecentRecords(
       [
-        record("a", "2026-12-01", 60),
-        record("a", "2026-12-01", 65),
-        record("a", "2026-12-01", 62.5),
+        record("a", "2026-12-01", 60, 55),
+        record("a", "2026-12-01", 65, 62.5),
+        record("a", "2026-12-01", 62.5, 60),
       ],
       5,
     );
-    expect(picked).toEqual([record("a", "2026-12-01", 65)]);
+    expect(picked).toEqual([record("a", "2026-12-01", 65, 55)]);
   });
 
   it("keeps separate days of the same exercise", () => {
@@ -291,5 +263,132 @@ describe("pickRecentRecords", () => {
 
   it("returns an empty list for no records", () => {
     expect(pickRecentRecords([], 5)).toEqual([]);
+  });
+
+  it("does not mutate the input", () => {
+    const input = [record("a", "2026-12-01", 60, 55), record("a", "2026-12-01", 65, 60)];
+    pickRecentRecords(input, 5);
+    expect(input[0]).toEqual(record("a", "2026-12-01", 60, 55));
+  });
+});
+
+describe("countRecordExercises", () => {
+  const record = (exerciseId: string, date: string) => ({
+    exerciseId,
+    name: exerciseId,
+    date,
+    weight: 60,
+    previous: 50,
+  });
+
+  it("counts distinct exercises since a date", () => {
+    expect(
+      countRecordExercises(
+        [
+          record("a", "2026-12-14"),
+          record("a", "2026-12-16"),
+          record("b", "2026-12-15"),
+          record("c", "2026-12-13"),
+        ],
+        "2026-12-14",
+      ),
+    ).toBe(2);
+  });
+});
+
+describe("buildWeekDays", () => {
+  it("returns Monday to Sunday with trained, today and future flags", () => {
+    const days = buildWeekDays("2026-12-17", ["2026-12-14", "2026-12-17", "2026-12-10"]);
+    expect(days.map((d) => d.date)).toEqual([
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+    ]);
+    expect(days.filter((d) => d.trained).map((d) => d.date)).toEqual(["2026-12-14", "2026-12-17"]);
+    expect(days.find((d) => d.isToday)?.date).toBe("2026-12-17");
+    expect(days.filter((d) => d.isFuture).length).toBe(3);
+  });
+
+  it("puts a Sunday at the end of its own week", () => {
+    const days = buildWeekDays("2026-12-20", []);
+    expect(days[0].date).toBe("2026-12-14");
+    expect(days[6]).toMatchObject({ date: "2026-12-20", isToday: true, isFuture: false });
+  });
+});
+
+describe("compareWeekPace", () => {
+  const w = (date: string, sets: number) => ({ date, sets });
+
+  it("compares Monday-to-today with the same span last week", () => {
+    // Thursday 17 Dec: this week Mon 14 .. Thu 17; last week Mon 7 .. Thu 10.
+    const pace = compareWeekPace(
+      [w("2026-12-14", 10), w("2026-12-16", 8), w("2026-12-08", 12), w("2026-12-12", 20)],
+      "2026-12-17",
+    );
+    expect(pace).toEqual({ current: 18, previous: 12, delta: 6 });
+  });
+
+  it("ignores future-dated sets and older weeks", () => {
+    const pace = compareWeekPace([w("2026-12-18", 5), w("2026-12-01", 9)], "2026-12-17");
+    expect(pace).toEqual({ current: 0, previous: 0, delta: 0 });
+  });
+
+  it("on Monday compares only Mondays", () => {
+    const pace = compareWeekPace([w("2026-12-07", 4), w("2026-12-08", 9)], "2026-12-14");
+    expect(pace).toEqual({ current: 0, previous: 4, delta: -4 });
+  });
+});
+
+describe("monthTotals", () => {
+  it("sums sessions and sets from the 1st to today", () => {
+    expect(
+      monthTotals(
+        [
+          { date: "2026-11-30", sets: 10 },
+          { date: "2026-12-01", sets: 12 },
+          { date: "2026-12-05", sets: 8 },
+          { date: "2026-12-20", sets: 4 },
+        ],
+        "2026-12-19",
+      ),
+    ).toEqual({ sessions: 2, sets: 20 });
+  });
+});
+
+describe("averageWeeklySets", () => {
+  const week = (sets: number) => ({ weekStart: "x", sets, sessions: sets > 0 ? 1 : 0 });
+
+  it("averages complete weeks from the first week with sets", () => {
+    // Two empty weeks before starting are skipped; the current week (last) is excluded.
+    expect(averageWeeklySets([week(0), week(0), week(30), week(0), week(45), week(99)])).toBe(25);
+  });
+
+  it("is null without a complete week of data", () => {
+    expect(averageWeeklySets([week(0), week(0), week(40)])).toBeNull();
+    expect(averageWeeklySets([])).toBeNull();
+  });
+});
+
+describe("toStrengthTrend", () => {
+  const row = {
+    exerciseId: "a",
+    name: "A",
+    sessions: 3,
+    firstDate: "2026-11-01",
+    first: 60,
+    latest: 62.5,
+  };
+
+  it("is the latest session's best minus the first one's", () => {
+    expect(toStrengthTrend(row).change).toBe(2.5);
+    expect(toStrengthTrend({ ...row, latest: 57.5 }).change).toBe(-2.5);
+  });
+
+  it("has no change with a single session", () => {
+    expect(toStrengthTrend({ ...row, sessions: 1 }).change).toBeNull();
   });
 });

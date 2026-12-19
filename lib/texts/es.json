@@ -12,11 +12,7 @@
   },
   "units": {
     "set": { "one": "{count} serie", "other": "{count} series" },
-    "exercise": { "one": "{count} ejercicio", "other": "{count} ejercicios" },
-    "exerciseDone": {
-      "one": "{count} ejercicio hecho",
-      "other": "{count} ejercicios hechos"
-    }
+    "exercise": { "one": "{count} ejercicio", "other": "{count} ejercicios" }
   },
   "nav": {
     "label": "Principal",
@@ -92,48 +88,82 @@
     "summary": "Resumen",
     "loadingSummary": "Cargando resumen",
     "unavailable": "Tu resumen no está disponible ahora mismo. Inténtalo de nuevo en un momento.",
-    "rings": {
+    "week": {
       "label": "Esta semana",
+      "range": "{from} – {to}",
+      "daysLabel": "Días de esta semana",
+      "dayTrained": "{date}: entrenado",
+      "dayMissed": "{date}: sin entrenar",
+      "dayUpcoming": "{date}: por llegar",
       "sessions": "Sesiones",
-      "setsThisWeek": "Series esta semana",
-      "setsVsLastWeek": "Series, {delta} vs. semana pasada",
-      "goalsReached": "Objetivos logrados",
-      "setGoals": "Fija objetivos en un entrenamiento",
-      "describe": "Anillos de actividad: {parts}.",
-      "sessionsOfTotal": {
-        "one": "{done} de {count} sesión esta semana",
-        "other": "{done} de {count} sesiones esta semana"
+      "sets": "Series",
+      "records": "Récords",
+      "paceAhead": {
+        "one": "Llevas {count} serie más que a estas alturas de la semana pasada.",
+        "other": "Llevas {count} series más que a estas alturas de la semana pasada."
       },
-      "sessionsOnly": {
-        "one": "{count} sesión esta semana",
-        "other": "{count} sesiones esta semana"
+      "paceBehind": {
+        "one": "Llevas {count} serie menos que a estas alturas de la semana pasada.",
+        "other": "Llevas {count} series menos que a estas alturas de la semana pasada."
       },
-      "setsNoBaseline": {
-        "one": "{count} serie esta semana, sin series la semana pasada para comparar",
-        "other": "{count} series esta semana, sin series la semana pasada para comparar"
-      },
-      "setsPercent": "series al {percent}% de la semana pasada",
-      "goalsOfTotal": {
-        "one": "{reached} de {count} objetivo logrado",
-        "other": "{reached} de {count} objetivos logrados"
-      },
-      "noGoals": "sin objetivos fijados"
+      "paceEqual": "Llevas las mismas series que a estas alturas de la semana pasada.",
+      "paceNoBaseline": "La semana pasada a estas alturas aún no habías registrado series.",
+      "paceEmpty": "Aún no hay series esta semana."
     },
     "streak": {
-      "label": "Racha",
-      "unit": { "one": "semana", "other": "semanas" },
+      "label": "Racha semanal",
+      "unit": {
+        "one": "semana",
+        "other": "semanas"
+      },
       "start": "Entrena para empezar una",
       "best": {
         "one": "Mejor: {count} semana",
         "other": "Mejor: {count} semanas"
       }
     },
-    "lastWorkout": {
-      "label": "Último entrenamiento",
-      "empty": "Aún no hay nada registrado. Empieza una sesión arriba."
+    "month": {
+      "label": "Este mes",
+      "unit": {
+        "one": "sesión",
+        "other": "sesiones"
+      }
+    },
+    "muscles": {
+      "label": "Series por músculo",
+      "thisWeek": "Esta semana",
+      "vsPlan": "Hecho / plan",
+      "empty": "Aún no hay series esta semana. Registra una en el entrenamiento de hoy.",
+      "caption": "Series por grupo muscular esta semana",
+      "captionPlan": "Series por grupo muscular esta semana frente al plan semanal de tu rutina",
+      "muscle": "Músculo",
+      "sets": "Series",
+      "plan": "Plan semanal",
+      "noPlan": "Sin plan",
+      "hint": "El pecho también suma ½ al tríceps y la espalda ½ al bíceps.",
+      "planHint": "El plan suma las series de todos los días de tu rutina. El pecho también suma ½ al tríceps y la espalda ½ al bíceps."
+    },
+    "strength": {
+      "label": "Evolución de fuerza",
+      "window": {
+        "one": "Última semana",
+        "other": "Últimas {count} semanas"
+      },
+      "empty": "Registra series para ver cómo evolucionan tus ejercicios.",
+      "weight": "{weight} kg",
+      "change": "{change} kg",
+      "noChange": "Sin cambios",
+      "firstSession": "Primera sesión",
+      "bodyweight": "Peso corporal",
+      "meta": {
+        "one": "{count} sesión · desde {date}",
+        "other": "{count} sesiones · desde {date}"
+      },
+      "hint": "Peso máximo de tu última sesión frente a la primera del periodo. Toca un ejercicio para ver su gráfica."
     },
     "weeklySets": {
-      "label": "Series semanales",
+      "label": "Series por semana",
+      "average": "Media: {count}",
       "thisWeek": {
         "one": "{count} serie esta semana",
         "other": "{count} series esta semana"
@@ -143,22 +173,11 @@
       "sets": "Series",
       "sessions": "Sesiones"
     },
-    "muscles": {
-      "label": "Series por músculo",
-      "thisWeek": "Esta semana",
-      "empty": "Aún no hay series esta semana. Registra una en el entrenamiento de hoy.",
-      "caption": "Series por grupo muscular esta semana, comparadas con la semana pasada",
-      "muscle": "Músculo",
-      "sets": "Series",
-      "lastWeek": "Semana pasada",
-      "change": "Cambio",
-      "noChange": "Sin cambios",
-      "hint": "El pecho también suma ½ al tríceps y la espalda ½ al bíceps."
-    },
     "records": {
-      "label": "Últimos récords",
-      "empty": "Sin récords nuevos en los últimos 30 días.",
-      "weight": "{weight} kg"
+      "label": "Récords recientes",
+      "empty": "Sin récords en los últimos 30 días.",
+      "weight": "{weight} kg",
+      "gain": "+{weight} kg"
     },
     "goals": {
       "label": "Próximos objetivos",

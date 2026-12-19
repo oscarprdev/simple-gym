@@ -50,9 +50,10 @@ const SETS = [
     name: "dashboard tiles",
     layout: `${app}/_dashboard/_components/tile-layout.ts`,
     real: [
-      `${app}/_dashboard/_components/activity-rings.tsx`,
+      `${app}/_dashboard/_components/week-tile.tsx`,
       `${app}/_dashboard/_components/streak-tile.tsx`,
-      `${app}/_dashboard/_components/last-workout-tile.tsx`,
+      `${app}/_dashboard/_components/month-tile.tsx`,
+      `${app}/_dashboard/_components/strength-tile.tsx`,
       `${app}/_dashboard/_components/weekly-sets-chart.tsx`,
       `${app}/_dashboard/_components/muscle-sets-tile.tsx`,
       `${app}/_dashboard/_components/records-tile.tsx`,

@@ -34,3 +34,15 @@ export function formatDayMonth(isoDate: string): string {
     month: "short",
   }).format(new Date(`${isoDate}T00:00:00Z`));
 }
+
+/** One-letter weekday for a 'YYYY-MM-DD' string: "L", "M", "X", "J", "V", "S", "D". */
+export function formatWeekdayNarrow(isoDate: string): string {
+  return new Intl.DateTimeFormat(APP_LOCALE, { timeZone: "UTC", weekday: "narrow" }).format(
+    new Date(`${isoDate}T00:00:00Z`),
+  );
+}
+
+/** Day of the month of a 'YYYY-MM-DD' string, as a number (no timezone involved). */
+export function dayOfMonth(isoDate: string): number {
+  return Number(isoDate.slice(8, 10));
+}

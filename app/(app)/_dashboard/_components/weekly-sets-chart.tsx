@@ -14,7 +14,17 @@ import {
 
 const MIN_BAR_PERCENT = 3;
 
-export function WeeklySetsChart({ weeks }: { weeks: WeekBucket[] }) {
+/**
+ * Sets per week for the last 8 weeks, current week highlighted. The note shows
+ * the average of complete weeks (this week is already in the week tile).
+ */
+export function WeeklySetsChart({
+  weeks,
+  average,
+}: {
+  weeks: WeekBucket[];
+  average: number | null;
+}) {
   const max = Math.max(...weeks.map((week) => week.sets), 0);
   const current = weeks.at(-1);
 
@@ -23,7 +33,9 @@ export function WeeklySetsChart({ weeks }: { weeks: WeekBucket[] }) {
       <div className={SPLIT_ROW}>
         <TileLabel id="chart-label">{t("dashboard.weeklySets.label")}</TileLabel>
         <p className={`${HEADER_NOTE_TEXT} text-muted-foreground tabular-nums`}>
-          {tn("dashboard.weeklySets.thisWeek", current?.sets ?? 0)}
+          {average === null
+            ? tn("dashboard.weeklySets.thisWeek", current?.sets ?? 0)
+            : t("dashboard.weeklySets.average", { count: average })}
         </p>
       </div>
 
