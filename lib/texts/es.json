@@ -11,8 +11,14 @@
     "setsAndExercises": "{sets} · {exercises}"
   },
   "units": {
-    "set": { "one": "{count} serie", "other": "{count} series" },
-    "exercise": { "one": "{count} ejercicio", "other": "{count} ejercicios" }
+    "set": {
+      "one": "{count} serie",
+      "other": "{count} series"
+    },
+    "exercise": {
+      "one": "{count} ejercicio",
+      "other": "{count} ejercicios"
+    }
   },
   "nav": {
     "label": "Principal",
@@ -90,25 +96,12 @@
     "unavailable": "Tu resumen no está disponible ahora mismo. Inténtalo de nuevo en un momento.",
     "week": {
       "label": "Esta semana",
-      "range": "{from} – {to}",
-      "daysLabel": "Días de esta semana",
-      "dayTrained": "{date}: entrenado",
-      "dayMissed": "{date}: sin entrenar",
-      "dayUpcoming": "{date}: por llegar",
-      "sessions": "Sesiones",
-      "sets": "Series",
-      "records": "Récords",
-      "paceAhead": {
-        "one": "Llevas {count} serie más que a estas alturas de la semana pasada.",
-        "other": "Llevas {count} series más que a estas alturas de la semana pasada."
+      "today": "Hoy",
+      "daysAgo": {
+        "one": "Hace 1 día",
+        "other": "Hace {count} días"
       },
-      "paceBehind": {
-        "one": "Llevas {count} serie menos que a estas alturas de la semana pasada.",
-        "other": "Llevas {count} series menos que a estas alturas de la semana pasada."
-      },
-      "paceEqual": "Llevas las mismas series que a estas alturas de la semana pasada.",
-      "paceNoBaseline": "La semana pasada a estas alturas aún no habías registrado series.",
-      "paceEmpty": "Aún no hay series esta semana."
+      "noWorkouts": "Aún no hay entrenamientos registrados."
     },
     "streak": {
       "label": "Racha semanal",
@@ -269,7 +262,9 @@
     "emptyDay": "Este día no tiene ejercicios. Añádelos en tu rutina.",
     "emptyFree": "Aún no hay ejercicios. Añade los que vayas a hacer.",
     "completedLabel": "Completados",
-    "added": { "badge": "Añadido" },
+    "added": {
+      "badge": "Añadido"
+    },
     "addExercise": {
       "trigger": "Añadir ejercicio",
       "title": "Añadir al entrenamiento",
@@ -311,14 +306,20 @@
       "submit": "Añadir serie"
     },
     "counter": {
-      "aria": { "one": "{count} serie registrada", "other": "{count} series registradas" },
+      "aria": {
+        "one": "{count} serie registrada",
+        "other": "{count} series registradas"
+      },
       "ariaPlan": {
         "one": "{count} serie registrada de {planned} planificadas",
         "other": "{count} series registradas de {planned} planificadas"
       }
     },
     "plan": {
-      "label": { "one": "Plan: {count} serie", "other": "Plan: {count} series" },
+      "label": {
+        "one": "Plan: {count} serie",
+        "other": "Plan: {count} series"
+      },
       "progress": "{logged} de {planned}",
       "done": "Plan cumplido",
       "aria": {
@@ -392,7 +393,10 @@
     },
     "prevMonth": "Mes anterior",
     "nextMonth": "Mes siguiente",
-    "legend": { "trained": "Entrenado", "today": "Hoy" },
+    "legend": {
+      "trained": "Entrenado",
+      "today": "Hoy"
+    },
     "dayTrained": "{date}, entrenado",
     "dayWorkouts": "{date}, {count} entrenamientos",
     "workouts": "Entrenamientos",
@@ -407,7 +411,13 @@
       "exercise": "Ejercicio",
       "range": "Rango"
     },
-    "ranges": { "30": "1M", "90": "3M", "180": "6M", "365": "1A", "all": "Todo" },
+    "ranges": {
+      "30": "1M",
+      "90": "3M",
+      "180": "6M",
+      "365": "1A",
+      "all": "Todo"
+    },
     "stats": {
       "best": "Mejor",
       "latest": "Último",
@@ -420,7 +430,10 @@
       "caption": "Peso máximo por día · {range}",
       "rangeAll": "Todo el historial",
       "rangeDays": "Últimos {days} días ({label})",
-      "sessions": { "one": "{count} sesión", "other": "{count} sesiones" },
+      "sessions": {
+        "one": "{count} sesión",
+        "other": "{count} sesiones"
+      },
       "summary": "{exercise}, peso máximo por día: {sessions}, del {from} al {to}. Mejor: {best} kg, último: {latest} kg.",
       "bestLabel": "Mejor {weight} kg",
       "tableCaption": "Peso máximo por día, {exercise}",

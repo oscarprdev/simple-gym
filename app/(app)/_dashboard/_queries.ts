@@ -14,7 +14,6 @@ import {
   addDays,
   averageWeeklySets,
   bucketWeeks,
-  buildWeekDays,
   compareWeekPace,
   countRecordExercises,
   monthTotals,
@@ -26,7 +25,6 @@ import {
   type PersonalRecord,
   type StrengthTrend,
   type WeekBucket,
-  type WeekDay,
   type WeekPace,
 } from "@/lib/stats";
 import { getGoalProgress, type GoalProgress } from "../workout/[id]/_utils";
@@ -49,8 +47,8 @@ export type DashboardGoal = {
 
 export type DashboardData = {
   week: {
-    /** Monday to Sunday of the current week. */
-    days: WeekDay[];
+    /** Last workout date, or null if no workouts. */
+    lastDate: string | null;
     /** Workouts with at least one set this week. */
     sessions: number;
     /** Routine days: the weekly session plan (0 without a routine). */
@@ -266,10 +264,7 @@ export async function getDashboardData(today: string): Promise<DashboardData> {
 
   return {
     week: {
-      days: buildWeekDays(
-        today,
-        aggregates.map((row) => row.date),
-      ),
+      lastDate: aggregates.length > 0 ? aggregates[aggregates.length - 1].date : null,
       sessions: weeks.at(-1)?.sessions ?? 0,
       plannedSessions: dayCount[0]?.value ?? 0,
       pace: compareWeekPace(aggregates, today),

@@ -2,8 +2,6 @@ import { ChevronRight, Flame, Target, Trophy } from "lucide-react";
 import { Bento, BentoCard, BentoLabel, bentoCardVariants } from "@/components/ui/bento";
 import { PROGRESS_TRACK } from "@/components/ui/control-sizes";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatWeekdayNarrow } from "@/lib/date";
-import { addDays } from "@/lib/stats";
 import { t, tn } from "@/lib/texts";
 import { cn } from "@/lib/utils";
 import { STRENGTH_WEEKS } from "../_config";
@@ -40,15 +38,9 @@ import {
   TILE_BODY,
   TILE_DETAIL_TEXT,
   TILE_HEADER,
-  WEEK_DAY,
-  WEEK_DAY_DOT,
-  WEEK_DAY_LETTER,
-  WEEK_STRIP,
 } from "./tile-layout";
 
 /** Weekday letters are static (weeks always start on Monday): 2024-01-01 is a Monday. */
-const WEEK_LETTERS = Array.from({ length: 7 }, (_, i) => formatWeekdayNarrow(addDays("2024-01-01", i)));
-
 /** Weekly bars are decorative placeholders; only their count (8) and area height matter. */
 const CHART_BAR_HEIGHTS = ["h-1/3", "h-1/2", "h-2/5", "h-3/4", "h-3/5", "h-4/5", "h-1/2", "h-2/3"];
 
@@ -93,29 +85,11 @@ export function DashboardTilesSkeleton() {
         <BentoCard as="div">
           <div className={SPLIT_ROW}>
             <TileLabel>{t("dashboard.week.label")}</TileLabel>
-            <Skeleton className={cn("h-lh w-28", HEADER_NOTE_TEXT)} />
+            <Skeleton className={cn("h-lh w-16", HEADER_NOTE_TEXT)} />
           </div>
-          <div aria-hidden className={WEEK_STRIP}>
-            {WEEK_LETTERS.map((letter, index) => (
-              <div key={index} className={WEEK_DAY}>
-                <span className={cn(WEEK_DAY_LETTER, "text-muted-foreground")}>{letter}</span>
-                <Skeleton className={WEEK_DAY_DOT} />
-              </div>
-            ))}
-          </div>
-          <div className={METRIC_GRID}>
-            {[t("dashboard.week.sessions"), t("dashboard.week.sets"), t("dashboard.week.records")].map(
-              (label) => (
-                <div key={label} className={METRIC}>
-                  <Skeleton className={cn("h-lh w-12", METRIC_VALUE_TEXT)} />
-                  <span className={cn(METRIC_CAPTION, "text-muted-foreground")}>{label}</span>
-                </div>
-              ),
-            )}
-          </div>
-          <div className={cn(PACE_TEXT, "flex flex-col")}>
-            <Skeleton className="h-lh w-full" />
-            <Skeleton className="h-lh w-1/2" />
+          <div className={TILE_BODY}>
+            <Skeleton className={cn("h-lh w-24", ROW_PRIMARY_TEXT)} />
+            <Skeleton className={cn("h-lh w-20", TILE_DETAIL_TEXT)} />
           </div>
         </BentoCard>
 

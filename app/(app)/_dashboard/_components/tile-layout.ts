@@ -7,23 +7,6 @@
 /** Tile title row: label on the left, decorative icon on the right. */
 export const TILE_HEADER = "flex items-center justify-between";
 
-/**
- * This week: 7 day columns (Monday first). 32px circles so the strip fits at
- * 320px: 7 x 32 + 6 x 4 = 248 <= 320 - 32 page - 40 tile padding.
- */
-export const WEEK_STRIP = "grid grid-cols-7 gap-1";
-export const WEEK_DAY = "flex flex-col items-center gap-1.5";
-export const WEEK_DAY_LETTER = "text-xs leading-none";
-export const WEEK_DAY_DOT =
-  "relative flex size-8 items-center justify-center rounded-full text-sm tabular-nums";
-/** Three week metrics in a row: big number over a small caption. */
-export const METRIC_GRID = "grid grid-cols-3 gap-3";
-export const METRIC = "flex flex-col";
-export const METRIC_VALUE_TEXT = "text-2xl leading-none font-semibold";
-export const METRIC_CAPTION = "mt-1 text-xs";
-/** Pace sentence under the week metrics: pulled up to 12px from them (the tile gap is 20px). */
-export const PACE_TEXT = "-mt-2 text-sm";
-
 /** Streak and month tiles. */
 export const STAT_VALUE_TEXT = "text-3xl leading-none font-semibold";
 export const TILE_BODY = "flex flex-col gap-1";
