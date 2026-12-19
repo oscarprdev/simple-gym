@@ -4,7 +4,6 @@ import {
   exerciseGoals,
   exercises,
   routineDayExercises,
-  routineDays,
   workoutSets,
   workouts,
 } from "@/db/schema";
@@ -14,8 +13,7 @@ import {
   addDays,
   averageWeeklySets,
   bucketWeeks,
-  compareWeekPace,
-  countRecordExercises,
+  daysBetween,
   monthTotals,
   pickRecentRecords,
   rankGoals,
@@ -25,7 +23,6 @@ import {
   type PersonalRecord,
   type StrengthTrend,
   type WeekBucket,
-  type WeekPace,
 } from "@/lib/stats";
 import { getGoalProgress, type GoalProgress } from "../workout/[id]/_utils";
 import { CHART_WEEKS, STRENGTH_WEEKS } from "./_config";
@@ -47,15 +44,10 @@ export type DashboardGoal = {
 
 export type DashboardData = {
   week: {
-    /** Last workout date, or null if no workouts. */
+    /** Date of the most recent workout with sets, or null without any. */
     lastDate: string | null;
-    /** Workouts with at least one set this week. */
-    sessions: number;
-    /** Routine days: the weekly session plan (0 without a routine). */
-    plannedSessions: number;
-    pace: WeekPace;
-    /** Exercises with a new record this week. */
-    records: number;
+    /** Whole days from that workout to today. */
+    daysSince: number;
   };
   /** Current month ('YYYY-MM') up to today. */
   month: { month: string; sessions: number; sets: number };
@@ -227,13 +219,12 @@ async function getStrengthRows(since: string): Promise<StrengthTrend[]> {
 const creditByGroup = (rows: { muscleGroup: string; sets: number }[]) =>
   computeMuscleSets(Object.fromEntries(rows.map((row) => [row.muscleGroup, row.sets])));
 
-/** Everything the home dashboard shows: 7 aggregate queries in one parallel batch. */
+/** Everything the home dashboard shows: 6 aggregate queries in one parallel batch. */
 export async function getDashboardData(today: string): Promise<DashboardData> {
   const currentWeek = weekStart(today);
-  const [aggregates, dayCount, goalRows, recordRows, muscleRows, plannedRows, strength] =
+  const [aggregates, goalRows, recordRows, muscleRows, plannedRows, strength] =
     await Promise.all([
       getWorkoutAggregates(),
-      db.select({ value: count() }).from(routineDays),
       getGoalRows(),
       getRecordRows(addDays(today, -RECORD_WINDOW_DAYS)),
       getMuscleSetRows(currentWeek),
@@ -262,13 +253,16 @@ export async function getDashboardData(today: string): Promise<DashboardData> {
     };
   });
 
+  // The aggregate query has no ORDER BY: take the newest date explicitly.
+  const lastDate = aggregates.reduce<string | null>(
+    (latest, row) => (latest === null || row.date > latest ? row.date : latest),
+    null,
+  );
+
   return {
     week: {
-      lastDate: aggregates.length > 0 ? aggregates[aggregates.length - 1].date : null,
-      sessions: weeks.at(-1)?.sessions ?? 0,
-      plannedSessions: dayCount[0]?.value ?? 0,
-      pace: compareWeekPace(aggregates, today),
-      records: countRecordExercises(records, currentWeek),
+      lastDate,
+      daysSince: lastDate === null ? 0 : daysBetween(lastDate, today),
     },
     month: { month: today.slice(0, 7), ...monthTotals(aggregates, today) },
     streak: trainingStreaks(

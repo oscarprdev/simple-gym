@@ -95,7 +95,7 @@
     "loadingSummary": "Cargando resumen",
     "unavailable": "Tu resumen no está disponible ahora mismo. Inténtalo de nuevo en un momento.",
     "week": {
-      "label": "Esta semana",
+      "label": "Último entrenamiento",
       "today": "Hoy",
       "daysAgo": {
         "one": "Hace 1 día",

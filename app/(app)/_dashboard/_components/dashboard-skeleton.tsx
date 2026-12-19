@@ -16,16 +16,11 @@ import {
   GOAL_TARGET_TEXT,
   HEADER_NOTE_TEXT,
   HINT_TEXT,
-  METRIC,
-  METRIC_CAPTION,
-  METRIC_GRID,
-  METRIC_VALUE_TEXT,
   MUSCLE_BAR_TRACK,
   MUSCLE_LABEL_TEXT,
   MUSCLE_LIST,
   MUSCLE_ROW,
   MUSCLE_VALUE_TEXT,
-  PACE_TEXT,
   RECORD_LIST,
   RECORD_TEXT_STACK,
   RECORD_VALUE_STACK,
@@ -40,7 +35,6 @@ import {
   TILE_HEADER,
 } from "./tile-layout";
 
-/** Weekday letters are static (weeks always start on Monday): 2024-01-01 is a Monday. */
 /** Weekly bars are decorative placeholders; only their count (8) and area height matter. */
 const CHART_BAR_HEIGHTS = ["h-1/3", "h-1/2", "h-2/5", "h-3/4", "h-3/5", "h-4/5", "h-1/2", "h-2/3"];
 
@@ -82,10 +76,9 @@ export function DashboardTilesSkeleton() {
     <section className="flex flex-col gap-3">
       <BentoLabel>{t("dashboard.summary")}</BentoLabel>
       <Bento>
-        <BentoCard as="div">
-          <div className={SPLIT_ROW}>
+        <BentoCard as="div" size="compact">
+          <div className={TILE_HEADER}>
             <TileLabel>{t("dashboard.week.label")}</TileLabel>
-            <Skeleton className={cn("h-lh w-16", HEADER_NOTE_TEXT)} />
           </div>
           <div className={TILE_BODY}>
             <Skeleton className={cn("h-lh w-24", ROW_PRIMARY_TEXT)} />

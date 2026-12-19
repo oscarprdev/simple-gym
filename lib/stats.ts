@@ -17,6 +17,11 @@ export function addDays(date: string, days: number): string {
   return fromUtc(toUtc(date) + days * DAY_MS);
 }
 
+/** Whole days from `from` to `to` (negative when `to` is earlier). */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((toUtc(to) - toUtc(from)) / DAY_MS);
+}
+
 /** Monday of the week containing `date`. */
 export function weekStart(date: string): string {
   // getUTCDay: 0 = Sunday; shift so Monday = 0.

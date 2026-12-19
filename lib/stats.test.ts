@@ -6,6 +6,7 @@ import {
   buildWeekDays,
   compareWeekPace,
   countRecordExercises,
+  daysBetween,
   monthTotals,
   pickRecentRecords,
   rankGoals,
@@ -390,5 +391,14 @@ describe("toStrengthTrend", () => {
 
   it("has no change with a single session", () => {
     expect(toStrengthTrend({ ...row, sessions: 1 }).change).toBeNull();
+  });
+});
+
+describe("daysBetween", () => {
+  it("counts whole days across month boundaries and DST", () => {
+    expect(daysBetween("2026-12-04", "2026-12-04")).toBe(0);
+    expect(daysBetween("2026-12-04", "2026-12-19")).toBe(15);
+    expect(daysBetween("2026-10-24", "2026-10-26")).toBe(2);
+    expect(daysBetween("2026-12-19", "2026-12-04")).toBe(-15);
   });
 });
