@@ -8,7 +8,7 @@ import { GoalRow } from "./goal-row";
 import { LoggedSets } from "./logged-sets";
 import { PlanLine } from "./plan-line";
 import { PrBadge } from "./pr-badge";
-import { RemoveAddedExerciseDialog } from "./remove-added-exercise-dialog";
+import { RemoveExerciseDialog } from "./remove-exercise-dialog";
 import { SetsCounter } from "./sets-counter";
 import { ACTIONS_STACK, TILE_HEADER, TILE_TITLE_ROW, TILE_TITLE_TEXT } from "./workout-layout";
 import { PreviousSessions } from "./previous-sessions";
@@ -60,14 +60,12 @@ export function ExerciseTile({
           exerciseId={exercise.exerciseId}
           disabled={exercise.sets.length === 0}
         />
-        {exercise.added ? (
-          <RemoveAddedExerciseDialog
-            workoutId={workoutId}
-            exerciseId={exercise.exerciseId}
-            name={exercise.name}
-            sets={exercise.sets.length}
-          />
-        ) : null}
+        <RemoveExerciseDialog
+          workoutId={workoutId}
+          exerciseId={exercise.exerciseId}
+          name={exercise.name}
+          sets={exercise.sets.length}
+        />
       </div>
     </BentoCard>
   );

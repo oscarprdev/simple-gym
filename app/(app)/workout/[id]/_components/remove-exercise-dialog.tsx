@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { FormError } from "@/components/ui/form-error";
 import { useActionForm } from "@/hooks/use-action-form";
 import { t, tn } from "@/lib/texts";
-import { removeAddedExercise } from "../actions";
+import { removeWorkoutExercise } from "../actions";
 
 function RemoveForm({
   workoutId,
@@ -25,7 +25,7 @@ function RemoveForm({
   exerciseId: string;
   onDone: () => void;
 }) {
-  const { error, formAction, pending } = useActionForm(removeAddedExercise, onDone);
+  const { error, formAction, pending } = useActionForm(removeWorkoutExercise, onDone);
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
@@ -35,7 +35,7 @@ function RemoveForm({
       <div className="flex flex-col gap-3">
         <Button type="submit" variant="destructive" disabled={pending}>
           <Trash2 aria-hidden />
-          {t("workout.removeAdded.confirm")}
+          {t("workout.removeExercise.confirm")}
         </Button>
         <AlertDialogClose render={<Button variant="secondary" />}>
           {t("common.cancel")}
@@ -46,11 +46,11 @@ function RemoveForm({
 }
 
 /**
- * Removes an exercise that was added during this workout, after a confirmation
- * that states the sets that will be lost. Routine exercises never get this
- * control here: they are removed (with their own confirmation) in /routine.
+ * Removes any exercise (routine or added) from THIS workout only, after a
+ * confirmation that states the sets that will be lost. The routine itself never
+ * changes here: its exercises are removed for good only in /routine.
  */
-export function RemoveAddedExerciseDialog({
+export function RemoveExerciseDialog({
   workoutId,
   exerciseId,
   name,
@@ -68,15 +68,15 @@ export function RemoveAddedExerciseDialog({
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger render={<Button variant="ghost" />}>
         <X aria-hidden />
-        {t("workout.removeAdded.trigger")}
+        {t("workout.removeExercise.trigger")}
       </AlertDialogTrigger>
       <AlertDialogContent>
         <div className="flex flex-col gap-2">
-          <AlertDialogTitle>{t("workout.removeAdded.title", { name })}</AlertDialogTitle>
+          <AlertDialogTitle>{t("workout.removeExercise.title", { name })}</AlertDialogTitle>
           <AlertDialogDescription>
             {sets > 0
-              ? tn("workout.removeAdded.descriptionSets", sets, { name })
-              : t("workout.removeAdded.description", { name })}
+              ? tn("workout.removeExercise.descriptionSets", sets, { name })
+              : t("workout.removeExercise.description", { name })}
           </AlertDialogDescription>
         </div>
         <RemoveForm workoutId={workoutId} exerciseId={exerciseId} onDone={() => setOpen(false)} />

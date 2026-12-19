@@ -8,6 +8,7 @@ import {
   routineDayExercises,
   workoutAddedExercises,
   workoutExercises,
+  workoutRemovedExercises,
   workoutSets,
   workouts,
 } from "@/db/schema";
@@ -20,6 +21,7 @@ import {
 } from "@/lib/actions";
 import { requireSession } from "@/lib/session";
 import { t } from "@/lib/texts";
+import { planAddExercises } from "./_utils";
 import { REPS_MAX, WEIGHT_MAX, parseReps, parseWeight } from "./_validation";
 
 export async function addSet(
@@ -240,7 +242,8 @@ const MAX_ADDED_PER_REQUEST = 50;
 /**
  * Adds exercises to THIS workout only (never the routine template). Rejects the
  * whole request when any exercise is already in the workout (template or added)
- * so a stale picker cannot create duplicates.
+ * so a stale picker cannot create duplicates. A routine exercise removed from
+ * this workout is restored (its removal row is cleared) instead of added.
  */
 export async function addWorkoutExercises(
   _prev: ActionState,
@@ -262,7 +265,7 @@ export async function addWorkoutExercises(
       .where(eq(workouts.id, workoutId));
     if (!workout) return { error: t("errors.workoutNotFound") };
 
-    const [inTemplate, alreadyAdded, [{ last }]] = await Promise.all([
+    const [inTemplate, alreadyAdded, removed, [{ last }]] = await Promise.all([
       workout.dayId
         ? db
             .select({ id: routineDayExercises.exerciseId })
@@ -284,22 +287,50 @@ export async function addWorkoutExercises(
           ),
         ),
       db
+        .select({ id: workoutRemovedExercises.exerciseId })
+        .from(workoutRemovedExercises)
+        .where(
+          and(
+            eq(workoutRemovedExercises.workoutId, workoutId),
+            inArray(workoutRemovedExercises.exerciseId, exerciseIds),
+          ),
+        ),
+      db
         .select({ last: max(workoutAddedExercises.position) })
         .from(workoutAddedExercises)
         .where(eq(workoutAddedExercises.workoutId, workoutId)),
     ]);
-    if (inTemplate.length > 0 || alreadyAdded.length > 0) {
-      return { error: t("errors.exerciseAlreadyInWorkout") };
-    }
+    const ids = (rows: { id: string }[]) => rows.map((row) => row.id);
+    const plan = planAddExercises({
+      requested: exerciseIds,
+      inTemplate: ids(inTemplate),
+      added: ids(alreadyAdded),
+      removed: ids(removed),
+    });
+    if (plan.conflict) return { error: t("errors.exerciseAlreadyInWorkout") };
 
-    const start = (last ?? -1) + 1;
-    await db.insert(workoutAddedExercises).values(
-      exerciseIds.map((exerciseId, index) => ({
-        workoutId,
-        exerciseId,
-        position: start + index,
-      })),
-    );
+    // Insert first: an unknown exercise id fails the foreign key before any
+    // removal row is cleared.
+    if (plan.insert.length > 0) {
+      const start = (last ?? -1) + 1;
+      await db.insert(workoutAddedExercises).values(
+        plan.insert.map((exerciseId, index) => ({
+          workoutId,
+          exerciseId,
+          position: start + index,
+        })),
+      );
+    }
+    if (plan.restore.length > 0) {
+      await db
+        .delete(workoutRemovedExercises)
+        .where(
+          and(
+            eq(workoutRemovedExercises.workoutId, workoutId),
+            inArray(workoutRemovedExercises.exerciseId, plan.restore),
+          ),
+        );
+    }
   });
   // Unknown workout or exercise ids violate a foreign key (reported as generic).
   if (result.error) return result;
@@ -309,12 +340,15 @@ export async function addWorkoutExercises(
 }
 
 /**
- * Removes an ADDED exercise from this workout with everything logged for it
- * here. Routine (template) exercises are refused: they are removed in /routine.
- * neon-http has no transactions, so the added row goes last: a failure midway
- * leaves a retryable, still-visible exercise instead of orphaned sets.
+ * Removes any exercise from THIS workout only, with everything logged for it
+ * here. The routine template is never touched: a template exercise gets a
+ * `workout_removed_exercises` row that hides it in this workout alone, an added
+ * one loses its `workout_added_exercises` row, and a leftover (sets only, e.g.
+ * the day was deleted) disappears with its sets. neon-http has no transactions,
+ * so the hiding writes go last: a failure midway leaves a retryable,
+ * still-visible exercise instead of hidden orphaned sets.
  */
-export async function removeAddedExercise(
+export async function removeWorkoutExercise(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
@@ -324,25 +358,48 @@ export async function removeAddedExercise(
   if (!workoutId || !exerciseId) return invalidRequest;
 
   const result = await run(async () => {
-    const [added] = await db
-      .select({ id: workoutAddedExercises.id })
-      .from(workoutAddedExercises)
-      .where(
-        and(
-          eq(workoutAddedExercises.workoutId, workoutId),
-          eq(workoutAddedExercises.exerciseId, exerciseId),
-        ),
-      );
-    if (!added) return { error: t("errors.exerciseNotAdded") };
+    const [workout] = await db
+      .select({ dayId: workouts.dayId })
+      .from(workouts)
+      .where(eq(workouts.id, workoutId));
+    if (!workout) return { error: t("errors.workoutNotFound") };
 
-    const [template] = await db
-      .select({ id: routineDayExercises.id })
-      .from(routineDayExercises)
-      .innerJoin(workouts, eq(workouts.dayId, routineDayExercises.dayId))
-      .where(
-        and(eq(workouts.id, workoutId), eq(routineDayExercises.exerciseId, exerciseId)),
-      );
-    if (template) return { error: t("errors.exerciseInRoutine") };
+    const [[template], [added], [logged], [completion]] = await Promise.all([
+      workout.dayId
+        ? db
+            .select({ id: routineDayExercises.id })
+            .from(routineDayExercises)
+            .where(
+              and(
+                eq(routineDayExercises.dayId, workout.dayId),
+                eq(routineDayExercises.exerciseId, exerciseId),
+              ),
+            )
+        : Promise.resolve([]),
+      db
+        .select({ id: workoutAddedExercises.id })
+        .from(workoutAddedExercises)
+        .where(
+          and(
+            eq(workoutAddedExercises.workoutId, workoutId),
+            eq(workoutAddedExercises.exerciseId, exerciseId),
+          ),
+        ),
+      db
+        .select({ id: workoutSets.id })
+        .from(workoutSets)
+        .where(and(eq(workoutSets.workoutId, workoutId), eq(workoutSets.exerciseId, exerciseId)))
+        .limit(1),
+      db
+        .select({ id: workoutExercises.id })
+        .from(workoutExercises)
+        .where(
+          and(eq(workoutExercises.workoutId, workoutId), eq(workoutExercises.exerciseId, exerciseId)),
+        ),
+    ]);
+    if (!template && !added && !logged && !completion) {
+      return { error: t("errors.exerciseNotInWorkout") };
+    }
 
     await db
       .delete(workoutSets)
@@ -352,7 +409,18 @@ export async function removeAddedExercise(
       .where(
         and(eq(workoutExercises.workoutId, workoutId), eq(workoutExercises.exerciseId, exerciseId)),
       );
-    await db.delete(workoutAddedExercises).where(eq(workoutAddedExercises.id, added.id));
+    if (template) {
+      // Idempotent: a double submit keeps the first removal.
+      await db
+        .insert(workoutRemovedExercises)
+        .values({ workoutId, exerciseId })
+        .onConflictDoNothing({
+          target: [workoutRemovedExercises.workoutId, workoutRemovedExercises.exerciseId],
+        });
+    }
+    if (added) {
+      await db.delete(workoutAddedExercises).where(eq(workoutAddedExercises.id, added.id));
+    }
   });
   if (result.error) return result;
 

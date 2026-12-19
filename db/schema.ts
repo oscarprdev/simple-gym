@@ -195,6 +195,25 @@ export const workoutAddedExercises = pgTable(
   (table) => [unique().on(table.workoutId, table.exerciseId)],
 );
 
+// Routine (template) exercises hidden from ONE workout only. The routine day
+// keeps them; other workouts of the same day still show them.
+export const workoutRemovedExercises = pgTable(
+  "workout_removed_exercises",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    workoutId: text("workout_id")
+      .notNull()
+      .references(() => workouts.id, { onDelete: "cascade" }),
+    exerciseId: text("exercise_id")
+      .notNull()
+      .references(() => exercises.id),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [unique().on(table.workoutId, table.exerciseId)],
+);
+
 // One goal per exercise (single user): target weight x target reps.
 export const exerciseGoals = pgTable("exercise_goals", {
   id: text("id")
