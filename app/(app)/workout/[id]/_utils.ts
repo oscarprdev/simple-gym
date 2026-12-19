@@ -36,16 +36,21 @@ type BaseExercise = { exerciseId: string; name: string; muscleGroup: MuscleGroup
  * sets or a completion but are in neither list (e.g. the day was deleted), so
  * logged data never disappears. Each exercise appears once; an exercise that is
  * both in the template and in the added list counts as a template one.
+ * `removed` hides template exercises dropped from THIS workout only (the
+ * routine keeps them); added and logged entries are never hidden by it.
  */
 export function mergeWorkoutExercises({
   template,
   added,
   extra,
+  removed = [],
 }: {
   template: BaseExercise[];
   added: BaseExercise[];
   extra: BaseExercise[];
+  removed?: string[];
 }): (BaseExercise & { added: boolean })[] {
+  const hidden = new Set(removed);
   const seen = new Set<string>();
   const merged: (BaseExercise & { added: boolean })[] = [];
   const push = (list: BaseExercise[], isAdded: boolean) => {
@@ -55,10 +60,44 @@ export function mergeWorkoutExercises({
       merged.push({ exerciseId, name, muscleGroup, added: isAdded });
     }
   };
-  push(template, false);
+  push(
+    template.filter((entry) => !hidden.has(entry.exerciseId)),
+    false,
+  );
   push(added, true);
   push(extra, false);
   return merged;
+}
+
+/**
+ * What adding `requested` exercises to a workout does. Still in the template or
+ * already added = conflict (nothing is written). Otherwise every removal row
+ * for them is cleared (`restore`: a removed template exercise comes back as a
+ * template one) and the ones outside the template are inserted as added.
+ */
+export function planAddExercises({
+  requested,
+  inTemplate,
+  added,
+  removed,
+}: {
+  requested: string[];
+  inTemplate: string[];
+  added: string[];
+  removed: string[];
+}): { conflict: boolean; restore: string[]; insert: string[] } {
+  const template = new Set(inTemplate);
+  const removedSet = new Set(removed);
+  const addedSet = new Set(added);
+  const conflict = requested.some(
+    (id) => addedSet.has(id) || (template.has(id) && !removedSet.has(id)),
+  );
+  if (conflict) return { conflict, restore: [], insert: [] };
+  return {
+    conflict,
+    restore: requested.filter((id) => removedSet.has(id)),
+    insert: requested.filter((id) => !template.has(id)),
+  };
 }
 
 /** Pending exercises keep template order; completed ones follow completion order. */

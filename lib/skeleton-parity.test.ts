@@ -33,7 +33,11 @@ const SETS = [
   {
     name: "home today card",
     layout: `${app}/_components/today-card-layout.ts`,
-    real: [`${app}/_components/start-day-form.tsx`],
+    real: [
+      `${app}/_components/start-day-form.tsx`,
+      `${app}/_components/free-workout-form.tsx`,
+      `${app}/_components/today-card.tsx`,
+    ],
     skeletons: [`${app}/_components/home-skeleton.tsx`],
   },
   {

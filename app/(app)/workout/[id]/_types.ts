@@ -43,6 +43,8 @@ export type WorkoutExercise = {
 export type WorkoutDetail = {
   id: string;
   dayName: string;
+  /** False for a free workout or one whose routine day was deleted. */
+  fromRoutine: boolean;
   date: string;
   exercises: WorkoutExercise[];
   /** Every exercise already in this workout (template, added, logged): the picker offers none of them. */

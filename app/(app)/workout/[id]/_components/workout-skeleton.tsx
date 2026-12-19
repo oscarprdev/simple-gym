@@ -1,6 +1,7 @@
 import { CalendarDays, Target } from "lucide-react";
 import { Bento, BentoCard } from "@/components/ui/bento";
 import {
+  BUTTON_HEIGHT,
   BUTTON_ICON_SIZE,
   PROGRESS_TRACK,
 } from "@/components/ui/control-sizes";
@@ -55,7 +56,8 @@ const SESSIONS = [0, 1, 2];
  * - Tile (~674px): title 28 + plan line 20 (8 gap), goal row 70 (90 when its detail wraps), history
  *   list of 3 sessions 188 (a first-time lift is a single 20px line), "No sets
  *   logged yet" 20 (a tile with sets grows by 24 + 44 per set), add-set row
- *   76 and Complete exercise 48, with 20px gaps and padding.
+ *   76, Complete exercise 48 and the ghost Remove exercise button 44 (12 gap),
+ *   with 20px gaps and padding.
  * Text placeholders are `h-lh` blocks using the real text classes.
  */
 export function WorkoutSkeleton() {
@@ -126,6 +128,8 @@ export function WorkoutSkeleton() {
                 </div>
               </div>
               <Skeleton className={cn(ACTION_BUTTON_HEIGHT, "rounded-full")} />
+              {/* Ghost button: no surface, so only its centred label pulses. */}
+              <Skeleton className={cn(BUTTON_HEIGHT, "mx-auto w-40 rounded-full")} />
             </div>
           </BentoCard>
         ))}

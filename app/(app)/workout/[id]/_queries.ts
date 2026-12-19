@@ -6,6 +6,7 @@ import {
   routineDayExercises,
   workoutAddedExercises,
   workoutExercises,
+  workoutRemovedExercises,
   workoutSets,
   workouts,
 } from "@/db/schema";
@@ -165,7 +166,7 @@ export async function getWorkoutDetail(
   const [workout] = await db.select().from(workouts).where(eq(workouts.id, id));
   if (!workout) return null;
 
-  const [template, added, sets, completions, history, goalsAndStats] = await Promise.all([
+  const [template, added, removed, sets, completions, history, goalsAndStats] = await Promise.all([
     workout.dayId
       ? db
           .select({
@@ -189,6 +190,10 @@ export async function getWorkoutDetail(
       .innerJoin(exercises, eq(exercises.id, workoutAddedExercises.exerciseId))
       .where(eq(workoutAddedExercises.workoutId, id))
       .orderBy(asc(workoutAddedExercises.position), asc(workoutAddedExercises.createdAt)),
+    db
+      .select({ exerciseId: workoutRemovedExercises.exerciseId })
+      .from(workoutRemovedExercises)
+      .where(eq(workoutRemovedExercises.workoutId, id)),
     db
       .select({
         id: workoutSets.id,
@@ -216,12 +221,14 @@ export async function getWorkoutDetail(
     getGoalsAndStats(id, workout.dayId),
   ]);
 
-  // Template first, then added exercises; logged or completed leftovers (e.g.
-  // the day was deleted) come last so logged data never disappears.
+  // Template first (minus the ones removed from this workout), then added
+  // exercises; logged or completed leftovers (e.g. the day was deleted) come
+  // last so logged data never disappears.
   const base = mergeWorkoutExercises({
     template,
     added,
     extra: [...sets, ...completions],
+    removed: removed.map((row) => row.exerciseId),
   });
   const plannedSets = new Map(
     template.map((entry) => [entry.exerciseId, entry.plannedSets]),
@@ -233,6 +240,7 @@ export async function getWorkoutDetail(
   return {
     id: workout.id,
     dayName: workout.dayName,
+    fromRoutine: workout.dayId !== null,
     date: workout.date,
     presentExerciseIds: base.map((exercise) => exercise.exerciseId),
     exercises: base.map(({ exerciseId, name, muscleGroup, added }) => ({

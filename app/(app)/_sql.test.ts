@@ -33,6 +33,13 @@ describe("workout subquery fragments", () => {
     expectQualified(compiled);
   });
 
+  it("leave out template exercises removed from the workout", () => {
+    const { sql: compiled } = db.select({ total: workoutExerciseTotal }).from(workouts).toSQL();
+    expect(compiled).toMatch(
+      /not exists \(\s*select 1 from workout_removed_exercises wr\s+where wr\.workout_id = "workouts"\."id" and wr\.exercise_id = re\.exercise_id/,
+    );
+  });
+
   it("do not depend on the select mode", () => {
     const { sql: compiled } = db
       .select({ id: workouts.id })

@@ -9,6 +9,7 @@ import {
   getLoggedMuscleSets,
   mergeWorkoutExercises,
   isNewPr,
+  planAddExercises,
   splitExercises,
 } from "./_utils";
 
@@ -282,5 +283,64 @@ describe("mergeWorkoutExercises", () => {
 
   it("works with no template (the day was deleted)", () => {
     expect(mergeWorkoutExercises({ template: [], added: [entry("B")], extra: [] })).toHaveLength(1);
+  });
+
+  it("hides template exercises removed from this workout, keeping the rest in order", () => {
+    const merged = mergeWorkoutExercises({
+      template: [entry("A"), entry("B"), entry("C")],
+      added: [entry("D")],
+      extra: [],
+      removed: ["B"],
+    });
+    expect(merged.map((e) => [e.exerciseId, e.added])).toEqual([
+      ["A", false],
+      ["C", false],
+      ["D", true],
+    ]);
+  });
+
+  it("only hides template entries: added or logged ones always show", () => {
+    const merged = mergeWorkoutExercises({
+      template: [entry("A")],
+      added: [entry("B")],
+      extra: [entry("C")],
+      removed: ["A", "B", "C"],
+    });
+    expect(merged.map((e) => [e.exerciseId, e.added])).toEqual([
+      ["B", true],
+      ["C", false],
+    ]);
+  });
+});
+
+describe("planAddExercises", () => {
+  it("inserts exercises that are neither in the template nor added", () => {
+    expect(
+      planAddExercises({ requested: ["X", "Y"], inTemplate: ["A"], added: [], removed: [] }),
+    ).toEqual({ conflict: false, restore: [], insert: ["X", "Y"] });
+  });
+
+  it("restores a template exercise removed from this workout instead of adding it", () => {
+    expect(
+      planAddExercises({ requested: ["A", "X"], inTemplate: ["A"], added: [], removed: ["A"] }),
+    ).toEqual({ conflict: false, restore: ["A"], insert: ["X"] });
+  });
+
+  it("conflicts when an exercise is still in the template", () => {
+    expect(
+      planAddExercises({ requested: ["A", "X"], inTemplate: ["A"], added: [], removed: [] }),
+    ).toMatchObject({ conflict: true });
+  });
+
+  it("conflicts when an exercise was already added", () => {
+    expect(
+      planAddExercises({ requested: ["X"], inTemplate: [], added: ["X"], removed: [] }),
+    ).toMatchObject({ conflict: true });
+  });
+
+  it("clears a stale removal of an exercise no longer in the template and adds it", () => {
+    expect(
+      planAddExercises({ requested: ["B"], inTemplate: [], added: [], removed: ["B"] }),
+    ).toEqual({ conflict: false, restore: ["B"], insert: ["B"] });
   });
 });
