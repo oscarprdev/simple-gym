@@ -30,10 +30,7 @@ export const MUSCLE_LABELS = Object.fromEntries(
 
 export type MuscleSets = Record<MuscleGroup, number>;
 
-export type MuscleSetsComparison = Record<
-  MuscleGroup,
-  { sets: number; previousSets: number; delta: number }
->;
+export type MusclePlan = Record<MuscleGroup, { sets: number; planned: number }>;
 
 function emptyMuscleSets(): MuscleSets {
   return Object.fromEntries(MUSCLE_GROUPS.map((group) => [group, 0])) as MuscleSets;
@@ -55,31 +52,16 @@ export function computeMuscleSets(setsByGroup: Record<string, number>): MuscleSe
   return credited;
 }
 
-export function compareMuscleSets(
-  current: MuscleSets,
-  previous: MuscleSets,
-): MuscleSetsComparison {
+/** Done vs planned credited sets per group (both from `computeMuscleSets`). */
+export function pairWithPlan(done: MuscleSets, planned: MuscleSets): MusclePlan {
   return Object.fromEntries(
-    MUSCLE_GROUPS.map((group) => [
-      group,
-      {
-        sets: current[group],
-        previousSets: previous[group],
-        delta: current[group] - previous[group],
-      },
-    ]),
-  ) as MuscleSetsComparison;
+    MUSCLE_GROUPS.map((group) => [group, { sets: done[group], planned: planned[group] }]),
+  ) as MusclePlan;
 }
 
 /** 12.5 -> "12,5", 12 -> "12". */
 export function formatSets(value: number): string {
   return formatDecimal(value, 1);
-}
-
-/** "+2", "−1,5" (true minus sign) or "=" when unchanged. */
-export function formatSetsDelta(delta: number): string {
-  if (delta === 0) return "=";
-  return `${delta > 0 ? "+" : "−"}${formatSets(Math.abs(delta))}`;
 }
 
 export type PlannedPoint = { group: MuscleGroup; points: number };

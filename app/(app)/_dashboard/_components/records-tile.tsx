@@ -10,6 +10,7 @@ import { TileLabel } from "./tile-label";
 import {
   RECORD_LIST,
   RECORD_TEXT_STACK,
+  RECORD_VALUE_STACK,
   RECORD_VALUE_TEXT,
   ROW_PRIMARY_TEXT,
   ROW_SECONDARY_TEXT,
@@ -17,6 +18,7 @@ import {
   TILE_HEADER,
 } from "./tile-layout";
 
+/** New heaviest lifts in the last 30 days, with the gain over the previous best. */
 export function RecordsTile({ records }: { records: PersonalRecord[] }) {
   return (
     <BentoCard as="section" span="stack" size="compact" aria-labelledby="records-label">
@@ -42,9 +44,16 @@ export function RecordsTile({ records }: { records: PersonalRecord[] }) {
                   {formatDayMonth(record.date)}
                 </span>
               </div>
-              <span className={`${RECORD_VALUE_TEXT} tabular-nums`}>
-                {t("dashboard.records.weight", { weight: formatDecimal(record.weight) })}
-              </span>
+              <div className={RECORD_VALUE_STACK}>
+                <span className={`${RECORD_VALUE_TEXT} tabular-nums`}>
+                  {t("dashboard.records.weight", { weight: formatDecimal(record.weight) })}
+                </span>
+                <span className={`${ROW_SECONDARY_TEXT} text-muted-foreground tabular-nums`}>
+                  {t("dashboard.records.gain", {
+                    weight: formatDecimal(record.weight - record.previous),
+                  })}
+                </span>
+              </div>
             </li>
           ))}
         </ul>

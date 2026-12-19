@@ -2,11 +2,10 @@ import { describe, expect, it } from "vitest";
 import { MUSCLE_GROUPS } from "@/db/exercises";
 import {
   MUSCLE_CONTRIBUTIONS,
-  compareMuscleSets,
   computeMuscleSets,
   computePlannedPoints,
   formatSets,
-  formatSetsDelta,
+  pairWithPlan,
 } from "./muscle-load";
 
 describe("MUSCLE_CONTRIBUTIONS", () => {
@@ -56,15 +55,15 @@ describe("computeMuscleSets", () => {
   });
 });
 
-describe("compareMuscleSets", () => {
-  it("reports sets, previous sets and delta per group", () => {
-    const current = computeMuscleSets({ chest: 4 });
-    const previous = computeMuscleSets({ chest: 2, back: 3 });
-    const result = compareMuscleSets(current, previous);
-    expect(result.chest).toEqual({ sets: 4, previousSets: 2, delta: 2 });
-    expect(result.triceps).toEqual({ sets: 2, previousSets: 1, delta: 1 });
-    expect(result.back).toEqual({ sets: 0, previousSets: 3, delta: -3 });
-    expect(result.legs).toEqual({ sets: 0, previousSets: 0, delta: 0 });
+describe("pairWithPlan", () => {
+  it("pairs credited sets with the credited weekly plan per group", () => {
+    const done = computeMuscleSets({ chest: 4 });
+    const planned = computeMuscleSets({ chest: 10, back: 8 });
+    const result = pairWithPlan(done, planned);
+    expect(result.chest).toEqual({ sets: 4, planned: 10 });
+    expect(result.triceps).toEqual({ sets: 2, planned: 5 });
+    expect(result.back).toEqual({ sets: 0, planned: 8 });
+    expect(result.legs).toEqual({ sets: 0, planned: 0 });
   });
 });
 
@@ -73,14 +72,6 @@ describe("formatSets", () => {
     expect(formatSets(12.5)).toBe("12,5");
     expect(formatSets(12)).toBe("12");
     expect(formatSets(0)).toBe("0");
-  });
-});
-
-describe("formatSetsDelta", () => {
-  it("signs changes and marks no change with =", () => {
-    expect(formatSetsDelta(2)).toBe("+2");
-    expect(formatSetsDelta(-1.5)).toBe("−1,5");
-    expect(formatSetsDelta(0)).toBe("=");
   });
 });
 
